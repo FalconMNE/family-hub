@@ -7,8 +7,12 @@
 // izmedju stranica, sto tjera browser da uvijek povuce svjezu verziju umjesto stare
 // keširane (npr. Opera je znala da posluzi zastarjelu stranicu bez ovoga).
 (function () {
-  var NAV_VER = "20261208";
+  var NAV_VER = "20261209";
   var ICONS = {
+    sun:
+      '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
+    moon:
+      '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
     calculator:
       '<rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/>' +
       '<line x1="8" y1="11" x2="8" y2="11"/><line x1="12" y1="11" x2="12" y2="11"/><line x1="16" y1="11" x2="16" y2="11"/>' +
@@ -43,38 +47,23 @@
     { label: "Kupovina", icon: svgIcon(ICONS.cart),     file: "shopping-list.html",  enabled: true },
     { label: "Recepti",  icon: svgIcon(ICONS.chefHat),  file: "recepti.html",        enabled: true },
     { label: "Raspored", icon: svgIcon(ICONS.calendar), file: "raspored.html",       enabled: true },
-    { label: "Voda",     icon: svgIcon(ICONS.droplets), file: "potrosnja-vode.html", enabled: true }
+    { label: "Voda",     icon: svgIcon(ICONS.droplets), file: "potrosnja-vode.html", enabled: true },
+    // Kalkulator cijene (3D štampa i laser): samo roditelji (appsForRole ispod).
+    { label: "Kalkulator", icon: svgIcon(ICONS.calculator), file: "kalkulator.html", enabled: true }
   ];
   // Backup je odvojen od glavnih tabova (nije "peti ravnopravan tab") - na telefonu živi
   // gore pored dugmeta za odjavu, na računaru u bočnoj traci odmah iznad Odjave. Ionako je
   // to sporedna/administrativna radnja, a ne nešto što se koristi svakodnevno kao ostale.
   var BACKUP_APP = { label: "Backup", icon: svgIcon(ICONS.cloudBackup), file: "backup.html", enabled: true };
-  // Kalkulator cijene (3D štampa i laser) stoji uz Backup, samo za roditelje.
-  var CALC_APP = { label: "Kalkulator", icon: svgIcon(ICONS.calculator), file: "kalkulator.html", enabled: true };
 
   var currentFile = (location.pathname.split("/").pop() || "index.html");
 
-  // --- Prepoznavanje tamne/svijetle teme na osnovu stvarne pozadine stranice ---
-  function luminance(rgbStr) {
-    var m = /rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(rgbStr || "");
-    if (!m) return 255;
-    var r = +m[1], g = +m[2], b = +m[3];
-    return 0.299 * r + 0.587 * g + 0.114 * b;
-  }
-  function isTransparent(rgbStr) {
-    return !rgbStr || rgbStr === "transparent" || /rgba\(\s*0,\s*0,\s*0,\s*0\s*\)/.test(rgbStr);
-  }
-  var bodyBg = getComputedStyle(document.body).backgroundColor;
-  if (isTransparent(bodyBg)) bodyBg = getComputedStyle(document.documentElement).backgroundColor;
-  var isDark = luminance(bodyBg) < 128;
-
-  var theme = isDark
-    ? { bg: "#1c1c1c", border: "#333333", text: "#9a9a96", active: "#2383e2",
-        activeBg: "#232323", shadow: "rgba(0,0,0,0.35)", soonBg: "#3a3a3a", soonText: "#cfcfcf",
-        headerText: "#e8e8e6" }
-    : { bg: "#FAF8F4", border: "#E6E1D8", text: "#8A8578", active: "#007991",
-        activeBg: "#DEE9E3", shadow: "rgba(15,34,43,0.10)", soonBg: "#D6D1C6", soonText: "#ffffff",
-        headerText: "#0F222B" };
+  // Boje trake su CSS promjenljive (--fh-*): svijetle su zadane, tamne vrijede kad je na <html> data-theme="dark".
+  var theme = { bg: "var(--fh-bg)", border: "var(--fh-line)", text: "var(--fh-text)", active: "var(--fh-active)",
+    activeBg: "var(--fh-activebg)", shadow: "var(--fh-shadow)", soonBg: "var(--fh-soonbg)", soonText: "#ffffff",
+    headerText: "var(--fh-head)" };
+  // Dugme za temu se prikazuje samo na stranicama koje podržavaju tamnu temu (imaju data-dark-ready na <html>).
+  var themeReady = document.documentElement.hasAttribute("data-dark-ready");
 
   function tabsHtml(mode, list) {
     // mode: "bottom" (icon over label, stacked) or "side" (icon beside label, row)
@@ -122,7 +111,7 @@
     // browseru ili odjavom.
     '<a class="fh-top-title" href="index.html?v=' + NAV_VER + '" aria-label="Početna strana">Family Hub</a>' +
     '<div class="fh-top-actions">' +
-      '<a class="fh-top-backup' + (CALC_APP.file === currentFile ? ' active' : '') + '" id="fhTopCalcLink" href="' + CALC_APP.file + '?v=' + NAV_VER + '" aria-label="Kalkulator" style="' + backupDisplay0 + '">' + CALC_APP.icon + '</a>' +
+      '<button class="fh-top-logout" id="fhThemeTop" aria-label="Promijeni temu" style="' + (themeReady ? '' : 'display:none;') + '"></button>' +
       '<a class="fh-top-backup' + (BACKUP_APP.file === currentFile ? ' active' : '') + '" id="fhTopBackupLink" href="' + BACKUP_APP.file + '?v=' + NAV_VER + '" aria-label="Backup" style="' + backupDisplay0 + '">' + BACKUP_APP.icon + '</a>' +
       '<button class="fh-top-logout" id="fhLogoutBtnTop" aria-label="Odjava">' + svgIcon(ICONS.logOut) + '</button>' +
     '</div>';
@@ -136,7 +125,10 @@
   sideBar.innerHTML =
     '<a class="fh-side-header" href="index.html?v=' + NAV_VER + '" aria-label="Početna strana"><img class="fh-side-logo" src="icons/sidebar-logo.png" alt="Family Hub" /><span class="fh-side-title">Family Hub</span></a>' +
     '<div class="fh-side-tabs">' + tabsHtml("side", appsForRole(pocetnaUloga)) + '</div>' +
-    '<div class="fh-side-secondary" id="fhSideSecondary" style="' + backupDisplay0 + '">' + tabsHtml("side", [CALC_APP, BACKUP_APP]) + '</div>' +
+    '<div class="fh-side-secondary" id="fhSideSecondary" style="' + ((themeReady || !backupDisplay0) ? '' : 'display:none;') + '">' +
+      '<div id="fhSideBackupWrap" style="display:' + (backupDisplay0 ? 'none' : 'contents') + ';">' + tabsHtml("side", [BACKUP_APP]) + '</div>' +
+      '<button class="fh-logout-btn" id="fhThemeSide" style="' + (themeReady ? '' : 'display:none;') + '"></button>' +
+    '</div>' +
     '<button class="fh-logout-btn" id="fhLogoutBtn">' +
       '<span class="fh-icon">' + svgIcon(ICONS.logOut) + '</span>' +
       '<span class="fh-label">Odjava</span>' +
@@ -147,7 +139,11 @@
     /* Forsira svijetlu temu za nativne form kontrole (select liste, date picker) na SVIM
        stranicama - sprječava da telefoni sa tamnim režimom prikažu crnu/nevidljivu padajuću
        listu ili datumsko polje preko inače svijetlog dizajna aplikacije. */
-    ':root{color-scheme:light;}' +
+    ':root{color-scheme:light;--fh-bg:#FAF8F4;--fh-line:#E6E1D8;--fh-text:#8A8578;--fh-active:#007991;--fh-activebg:#DEE9E3;' +
+      '--fh-shadow:rgba(15,34,43,0.10);--fh-soonbg:#D6D1C6;--fh-head:#0F222B;}' +
+    ':root[data-theme="dark"]{color-scheme:dark;--fh-bg:#0b1118;--fh-line:rgba(148,163,184,.18);--fh-text:#94a3b8;--fh-active:#4fd1e8;' +
+      '--fh-activebg:rgba(79,209,232,.13);--fh-shadow:rgba(0,0,0,.45);--fh-soonbg:#2a3644;--fh-head:#eef2f8;}' +
+    ':root{--bd-e6e1d8:#e6e1d8; --bd-f0ede5:#f0ede5; --bg-00636f:#00636f; --bg-007991:#007991; --bg-dee9e3:#dee9e3; --bg-f0ede5:#f0ede5; --bg-faf8f4:#faf8f4; --bg-ffffff:#ffffff; --tx-007991:#007991; --tx-0f222b:#0f222b; --tx-657278:#657278; --tx-8a8578:#8a8578; --tx-a8a296:#a8a296; --tx-b0524a:#b0524a; --tx-d6d1c6:#d6d1c6; --tx-ffffff:#ffffff;}:root[data-theme="dark"]{--bd-e6e1d8:#27323a; --bd-f0ede5:#29353e; --bg-dee9e3:#0b0f12; --bg-f0ede5:#0e1317; --bg-faf8f4:#162026; --bg-ffffff:#1f2c35; --tx-007991:#a2d9e4; --tx-0f222b:#cee3ee; --tx-657278:#9fadb7; --tx-8a8578:#92a2ad; --tx-b0524a:#c8827c; color-scheme:dark;}' +
     /* shared tab look */
     '.fh-tab{display:flex;text-decoration:none;color:' + theme.text + ';border-radius:10px;position:relative;}' +
     '.fh-tab.active{color:' + theme.active + ';background:' + theme.activeBg + ';}' +
@@ -231,6 +227,34 @@
     document.fonts.ready.then(syncBodyOffsets); // fontovi se ucitaju kasnije i mogu blago promijeniti visinu
   }
 
+  // --- Tamna / svijetla tema (pamti se po uređaju u localStorage "fhTheme") ---
+  function themeIsDark() { return document.documentElement.getAttribute("data-theme") === "dark"; }
+  function refreshThemeButtons() {
+    var dark = themeIsDark();
+    var label = dark ? "Svijetla tema" : "Tamna tema";
+    var icon = svgIcon(dark ? ICONS.sun : ICONS.moon);
+    var top = document.getElementById("fhThemeTop");
+    if (top) { top.innerHTML = icon; top.setAttribute("aria-label", label); top.title = label; }
+    var side = document.getElementById("fhThemeSide");
+    if (side) side.innerHTML = '<span class="fh-icon">' + icon + '</span><span class="fh-label">' + label + '</span>';
+  }
+  function setTheme(t) {
+    var r = document.documentElement;
+    r.setAttribute("data-theme", t === "dark" ? "dark" : "light");
+    try { localStorage.setItem("fhTheme", t === "dark" ? "dark" : "light"); } catch (e) {}
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.content = t === "dark" ? "#0b1118" : "#F5F3EE";
+    refreshThemeButtons();
+    try { window.dispatchEvent(new Event("fhthemechange")); } catch (e) {}
+  }
+  window.fhSetTheme = setTheme;
+  ["fhThemeTop", "fhThemeSide"].forEach(function (id) {
+    var b = document.getElementById(id);
+    if (b) b.addEventListener("click", function () { setTheme(themeIsDark() ? "light" : "dark"); });
+  });
+  window.addEventListener("fhthemechange", refreshThemeButtons);
+  refreshThemeButtons();
+
   function doLogout() {
     try { localStorage.removeItem("fhRole"); } catch (e) {}
     if (typeof window.fhLogout === "function") {
@@ -256,10 +280,10 @@
     var showBackup = showBackupForRole(role);
     var topBackupEl = document.getElementById("fhTopBackupLink");
     if (topBackupEl) topBackupEl.style.display = showBackup ? "" : "none";
-    var topCalcEl = document.getElementById("fhTopCalcLink");
-    if (topCalcEl) topCalcEl.style.display = showBackup ? "" : "none";
+    var backupWrapEl = document.getElementById("fhSideBackupWrap");
+    if (backupWrapEl) backupWrapEl.style.display = showBackup ? "contents" : "none";
     var sideSecondaryEl = document.getElementById("fhSideSecondary");
-    if (sideSecondaryEl) sideSecondaryEl.style.display = showBackup ? "" : "none";
+    if (sideSecondaryEl) sideSecondaryEl.style.display = (showBackup || themeReady) ? "" : "none";
   }
 
   window.fhApplyRole = function (role) {
@@ -316,8 +340,8 @@
        polja umjesto da bude bez okvira. Stranicin CSS (npr. .day-select, .period-select) i dalje
        ima prednost jer je konkretniji (dvije klase) i automatski nadjačava ovo. */
     '.fh-csel,.fh-cdate,.fh-ctime{position:relative;display:inline-flex;box-sizing:border-box;' +
-      'border:1px solid #E6E1D8;border-radius:9px;padding:8px 10px;background:#FAF8F4;' +
-      'font-size:14px;color:#0F222B;}' +
+      'border:1px solid var(--bd-e6e1d8);border-radius:9px;padding:8px 10px;background:var(--bg-faf8f4);' +
+      'font-size:14px;color:var(--tx-0f222b);}' +
     '.fh-csel-native,.fh-cdate-native,.fh-ctime-native{display:none !important;}' +
     /* Selektori dole namjerno ponavljaju roditeljsku klasu (npr. ".fh-csel .fh-csel-btn" umjesto
        samo ".fh-csel-btn") da bi specificnost bila dovoljno visoka - stranice cesto imaju opsta
@@ -326,56 +350,56 @@
     '.fh-csel .fh-csel-btn,.fh-cdate .fh-cdate-btn{all:unset;display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;cursor:pointer;box-sizing:border-box;}' +
     '.fh-csel .fh-csel-btn svg,.fh-cdate .fh-cdate-btn svg{flex:0 0 auto;opacity:.55;}' +
     '.fh-csel .fh-csel-btn .fh-csel-label,.fh-cdate .fh-cdate-btn .fh-cdate-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}' +
-    '.fh-cdate-label.placeholder{color:#A8A296;font-weight:500;}' +
+    '.fh-cdate-label.placeholder{color:var(--tx-a8a296);font-weight:500;}' +
 
     '.fh-csel-popup{position:absolute;top:calc(100% + 6px);left:0;min-width:100%;width:max-content;max-width:240px;' +
-      'max-height:280px;overflow-y:auto;background:#fff;border:1px solid #E6E1D8;border-radius:12px;' +
+      'max-height:280px;overflow-y:auto;background:var(--bg-ffffff);border:1px solid var(--bd-e6e1d8);border-radius:12px;' +
       'box-shadow:0 10px 30px -8px rgba(15,34,43,0.28);padding:6px;z-index:400;display:none;' +
       'font-family:"Public Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;}' +
     '.fh-csel-popup.open{display:block;}' +
-    '.fh-csel-opt{padding:9px 12px;border-radius:8px;font-size:14px;font-weight:600;color:#0F222B;cursor:pointer;white-space:nowrap;}' +
-    '.fh-csel-opt:hover{background:#F0EDE5;}' +
-    '.fh-csel-opt.sel{background:#DEE9E3;color:#007991;}' +
+    '.fh-csel-opt{padding:9px 12px;border-radius:8px;font-size:14px;font-weight:600;color:var(--tx-0f222b);cursor:pointer;white-space:nowrap;}' +
+    '.fh-csel-opt:hover{background:var(--bg-f0ede5);}' +
+    '.fh-csel-opt.sel{background:var(--bg-dee9e3);color:var(--tx-007991);}' +
 
-    '.fh-cdate-popup{position:absolute;top:calc(100% + 6px);left:0;width:264px;max-width:88vw;background:#fff;' +
-      'border:1px solid #E6E1D8;border-radius:14px;box-shadow:0 10px 30px -8px rgba(15,34,43,0.28);padding:10px;' +
+    '.fh-cdate-popup{position:absolute;top:calc(100% + 6px);left:0;width:264px;max-width:88vw;background:var(--bg-ffffff);' +
+      'border:1px solid var(--bd-e6e1d8);border-radius:14px;box-shadow:0 10px 30px -8px rgba(15,34,43,0.28);padding:10px;' +
       'z-index:400;display:none;font-family:"Public Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;' +
       'max-height:calc(100vh - 24px);overflow-y:auto;box-sizing:border-box;}' +
     '.fh-cdate-popup.open{display:block;}' +
     '.fh-cdate-cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}' +
-    '.fh-cdate-cal-title{font-weight:700;font-size:13.5px;color:#0F222B;}' +
-    '.fh-cdate-popup .fh-cdate-cal-nav{background:none;border:none;cursor:pointer;color:#657278;padding:4px;display:flex;' +
+    '.fh-cdate-cal-title{font-weight:700;font-size:13.5px;color:var(--tx-0f222b);}' +
+    '.fh-cdate-popup .fh-cdate-cal-nav{background:none;border:none;cursor:pointer;color:var(--tx-657278);padding:4px;display:flex;' +
       'align-items:center;justify-content:center;border-radius:6px;}' +
-    '.fh-cdate-popup .fh-cdate-cal-nav:hover{background:#F0EDE5;}' +
+    '.fh-cdate-popup .fh-cdate-cal-nav:hover{background:var(--bg-f0ede5);}' +
     '.fh-cdate-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;}' +
-    '.fh-cdate-dow{font-size:10.5px;font-weight:700;color:#8A8578;text-align:center;padding:4px 0;}' +
-    '.fh-cdate-day{font-size:13px;font-weight:600;color:#0F222B;text-align:center;padding:7px 0;border-radius:8px;cursor:pointer;}' +
-    '.fh-cdate-day:hover{background:#F0EDE5;}' +
+    '.fh-cdate-dow{font-size:10.5px;font-weight:700;color:var(--tx-8a8578);text-align:center;padding:4px 0;}' +
+    '.fh-cdate-day{font-size:13px;font-weight:600;color:var(--tx-0f222b);text-align:center;padding:7px 0;border-radius:8px;cursor:pointer;}' +
+    '.fh-cdate-day:hover{background:var(--bg-f0ede5);}' +
     '.fh-cdate-day.today{box-shadow:inset 0 0 0 1.5px #007991;}' +
-    '.fh-cdate-day.sel{background:#007991;color:#fff;}' +
-    '.fh-cdate-day.other{color:#D6D1C6;}' +
-    '.fh-cdate-foot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid #F0EDE5;}' +
+    '.fh-cdate-day.sel{background:var(--bg-007991);color:var(--tx-ffffff);}' +
+    '.fh-cdate-day.other{color:var(--tx-d6d1c6);}' +
+    '.fh-cdate-foot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid var(--bd-f0ede5);}' +
     '.fh-cdate-popup .fh-cdate-clear,.fh-cdate-popup .fh-cdate-today{background:none;border:none;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;padding:4px 2px;}' +
-    '.fh-cdate-popup .fh-cdate-clear{color:#B0524A;}' +
-    '.fh-cdate-popup .fh-cdate-today{color:#007991;}' +
+    '.fh-cdate-popup .fh-cdate-clear{color:var(--tx-b0524a);}' +
+    '.fh-cdate-popup .fh-cdate-today{color:var(--tx-007991);}' +
 
     '.fh-ctime .fh-ctime-btn{all:unset;display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;cursor:pointer;box-sizing:border-box;}' +
     '.fh-ctime .fh-ctime-btn svg{flex:0 0 auto;opacity:.55;}' +
-    '.fh-ctime-label.placeholder{color:#A8A296;font-weight:500;}' +
-    '.fh-ctime-popup{position:absolute;top:calc(100% + 6px);left:0;width:172px;max-width:88vw;background:#fff;' +
-      'border:1px solid #E6E1D8;border-radius:14px;box-shadow:0 10px 30px -8px rgba(15,34,43,0.28);padding:10px;' +
+    '.fh-ctime-label.placeholder{color:var(--tx-a8a296);font-weight:500;}' +
+    '.fh-ctime-popup{position:absolute;top:calc(100% + 6px);left:0;width:172px;max-width:88vw;background:var(--bg-ffffff);' +
+      'border:1px solid var(--bd-e6e1d8);border-radius:14px;box-shadow:0 10px 30px -8px rgba(15,34,43,0.28);padding:10px;' +
       'z-index:400;display:none;font-family:"Public Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;}' +
     '.fh-ctime-popup.open{display:block;}' +
     '.fh-ctime-cols{display:flex;gap:4px;}' +
     '.fh-ctime-col{flex:1;max-height:170px;overflow-y:auto;scroll-snap-type:y proximity;}' +
-    '.fh-ctime-col-sep{display:flex;align-items:flex-start;justify-content:center;padding-top:6px;font-weight:700;color:#8A8578;}' +
-    '.fh-ctime-opt{padding:6px 0;text-align:center;font-size:13.5px;font-weight:600;color:#0F222B;border-radius:7px;cursor:pointer;scroll-snap-align:center;}' +
-    '.fh-ctime-opt:hover{background:#F0EDE5;}' +
-    '.fh-ctime-opt.sel{background:#007991;color:#fff;}' +
-    '.fh-ctime-foot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid #F0EDE5;}' +
-    '.fh-ctime-popup .fh-ctime-clear{background:none;border:none;color:#B0524A;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;padding:4px 2px;}' +
-    '.fh-ctime-popup .fh-ctime-done{background:#007991;color:#fff;border:none;border-radius:8px;padding:6px 14px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;}' +
-    '.fh-ctime-popup .fh-ctime-done:hover{background:#00636F;}';
+    '.fh-ctime-col-sep{display:flex;align-items:flex-start;justify-content:center;padding-top:6px;font-weight:700;color:var(--tx-8a8578);}' +
+    '.fh-ctime-opt{padding:6px 0;text-align:center;font-size:13.5px;font-weight:600;color:var(--tx-0f222b);border-radius:7px;cursor:pointer;scroll-snap-align:center;}' +
+    '.fh-ctime-opt:hover{background:var(--bg-f0ede5);}' +
+    '.fh-ctime-opt.sel{background:var(--bg-007991);color:var(--tx-ffffff);}' +
+    '.fh-ctime-foot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid var(--bd-f0ede5);}' +
+    '.fh-ctime-popup .fh-ctime-clear{background:none;border:none;color:var(--tx-b0524a);font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;padding:4px 2px;}' +
+    '.fh-ctime-popup .fh-ctime-done{background:var(--bg-007991);color:var(--tx-ffffff);border:none;border-radius:8px;padding:6px 14px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;}' +
+    '.fh-ctime-popup .fh-ctime-done:hover{background:var(--bg-00636f);}';
   document.head.appendChild(style);
 
   function closeAllPopups() {

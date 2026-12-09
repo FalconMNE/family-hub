@@ -13,12 +13,22 @@
 <link rel="manifest" href="manifest.json" />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#F5F3EE" />
+<script>
+  // Tamna tema Family Huba: izbor se pamti po uređaju (fhTheme). Postavlja se prije iscrtavanja da ne bljesne svijetla.
+  (function () { var r = document.documentElement; r.setAttribute('data-dark-ready', '');
+    try { if (localStorage.getItem('fhTheme') === 'dark') { r.setAttribute('data-theme', 'dark');
+      var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = '#0b1118'; } } catch (e) {} })();
+</script>
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="Shopping List" />
 <meta name="mobile-web-app-capable" content="yes" />
+<style id="fh-theme-vars">
+:root{--bd-007991:#007991; --bd-9fc6c9:#9fc6c9; --bd-c4ded7:#c4ded7; --bd-d6e4e0:#d6e4e0; --bd-dce6e2:#dce6e2; --bd-dce7e3:#dce7e3; --bd-dde7e4:#dde7e4; --bd-dfe8e4:#dfe8e4; --bd-e0e8e5:#e0e8e5; --bd-e1e7e3:#e1e7e3; --bd-e4dfd3:#e4dfd3; --bd-e5ebe7:#e5ebe7; --bd-e6e1d8:#e6e1d8; --bd-eae6dc:#eae6dc; --bd-ebc9c4:#ebc9c4; --bd-ebe6db:#ebe6db; --bd-edf1ef:#edf1ef; --bd-efeae0:#efeae0; --bg-007991:#007991; --bg-176a73:#176a73; --bg-176b76:#176b76; --bg-1f7a52:#1f7a52; --bg-24828a:#24828a; --bg-2d8a70:#2d8a70; --bg-8fd8f7:#8fd8f7; --bg-c34a43:#c34a43; --bg-dcecea:#dcecea; --bg-dcefeb:#dcefeb; --bg-dfe7e3:#dfe7e3; --bg-e4ece9:#e4ece9; --bg-e5f0ed:#e5f0ed; --bg-e6f0ed:#e6f0ed; --bg-eae6dc:#eae6dc; --bg-eef3f1:#eef3f1; --bg-eef5f2:#eef5f2; --bg-f0ede4:#f0ede4; --bg-f0f4f2:#f0f4f2; --bg-f3f1ea:#f3f1ea; --bg-f5f3ee:#f5f3ee; --bg-f5f8f7:#f5f8f7; --bg-f5f9f7:#f5f9f7; --bg-f7f9f7:#f7f9f7; --bg-f7faf8:#f7faf8; --bg-f8faf9:#f8faf9; --bg-f8fbfa:#f8fbfa; --bg-faf8f4:#faf8f4; --bg-fcf3f1:#fcf3f1; --bg-fff0ef:#fff0ef; --bg-ffffff:#ffffff; --tx-00707f:#00707f; --tx-007991:#007991; --tx-0f222b:#0f222b; --tx-16313a:#16313a; --tx-17252b:#17252b; --tx-176b76:#176b76; --tx-19363f:#19363f; --tx-287152:#287152; --tx-344b52:#344b52; --tx-4d5d63:#4d5d63; --tx-4e646a:#4e646a; --tx-52666c:#52666c; --tx-527078:#527078; --tx-5b6b70:#5b6b70; --tx-61747a:#61747a; --tx-63757a:#63757a; --tx-657278:#657278; --tx-6b6559:#6b6559; --tx-6b7c82:#6b7c82; --tx-748187:#748187; --tx-7a878c:#7a878c; --tx-7d898e:#7d898e; --tx-839095:#839095; --tx-849196:#849196; --tx-8a8578:#8a8578; --tx-9aa4a7:#9aa4a7; --tx-a39e90:#a39e90; --tx-a52f2f:#a52f2f; --tx-b04741:#b04741; --tx-b04d4d:#b04d4d; --tx-b0524a:#b0524a; --tx-b5afa0:#b5afa0; --tx-c9c3b5:#c9c3b5; --tx-ffffff:#ffffff;}
+:root[data-theme="dark"]{--bd-9fc6c9:#283435; --bd-c4ded7:#2c3a36; --bd-d6e4e0:#27323a; --bd-dce6e2:#27333b; --bd-dce7e3:#27333b; --bd-dde7e4:#27333b; --bd-dfe8e4:#28333c; --bd-e0e8e5:#28333c; --bd-e1e7e3:#28333c; --bd-e4dfd3:#263139; --bd-e5ebe7:#29343d; --bd-e6e1d8:#27323a; --bd-eae6dc:#28333b; --bd-ebc9c4:#412b27; --bd-ebe6db:#28333b; --bd-edf1ef:#2a363f; --bd-efeae0:#28343d; --bg-dcecea:#0b0f12; --bg-dcefeb:#0b1013; --bg-dfe7e3:#0b0f12; --bg-e4ece9:#0c1115; --bg-e5f0ed:#0e1317; --bg-e6f0ed:#0e1418; --bg-eae6dc:#0b0f12; --bg-eef3f1:#11181d; --bg-eef5f2:#12191e; --bg-f0ede4:#0d1317; --bg-f0f4f2:#121a1f; --bg-f3f1ea:#10161b; --bg-f5f3ee:#12191e; --bg-f5f8f7:#161f25; --bg-f5f9f7:#162026; --bg-f7f9f7:#172128; --bg-f7faf8:#182229; --bg-f8faf9:#182229; --bg-f8fbfa:#19232a; --bg-faf8f4:#162026; --bg-fcf3f1:#161f25; --bg-fff0ef:#162026; --bg-ffffff:#1f2c35; --tx-00707f:#aadfe6; --tx-007991:#a2d9e4; --tx-0f222b:#cee3ee; --tx-16313a:#c5e0e9; --tx-17252b:#d6dce0; --tx-176b76:#a4dde4; --tx-19363f:#c2dee7; --tx-287152:#a2dec5; --tx-344b52:#b9cdd3; --tx-4d5d63:#b0bdc2; --tx-4e646a:#acbdc2; --tx-52666c:#abbabf; --tx-527078:#a2bac0; --tx-5b6b70:#a6b3bc; --tx-61747a:#a2b1b5; --tx-63757a:#a2b0b4; --tx-657278:#9fadb7; --tx-6b6559:#a8b5be; --tx-6b7c82:#9eaaaf; --tx-748187:#95a4af; --tx-7a878c:#91a1ac; --tx-7d898e:#8f9fab; --tx-839095:#8b9ba7; --tx-849196:#8a9ba7; --tx-8a8578:#92a2ad; --tx-a39e90:#8193a0; --tx-a52f2f:#db8181; --tx-b04741:#ce807c; --tx-b04d4d:#c67d7d; --tx-b0524a:#c8827c; color-scheme:dark;}
+</style>
 <style>
-  html, body { margin:0; padding:0; background:#F5F3EE; height:100%; }
+  html, body { margin:0; padding:0; background:var(--bg-f5f3ee); height:100%; }
   #root { min-height:100%; }
   * { -webkit-tap-highlight-color: transparent; }
   @keyframes fhspin { to { transform: rotate(360deg); } }
@@ -172,7 +182,7 @@ const SAMPLE_ITEMS = [
 const DEFAULT_FAVORITES = ["Mlijeko", "Hljeb", "Jaja", "Jogurt", "Kafa"];
 
 function Tag({ label, color }) {
-  if (!label) return <span style={{ color: "#B5AFA0", fontSize: 13 }}>—</span>;
+  if (!label) return <span style={{ color: "var(--tx-b5afa0)", fontSize: 13 }}>—</span>;
   const c = color || { bg: "#EAE6DC", text: "#8A8578" };
   return (
     <span
@@ -247,8 +257,8 @@ function AutocompleteInput({ value, onChange, options, placeholder, style, onKey
             left: 0,
             right: 0,
             zIndex: 30,
-            background: "#fff",
-            border: "1px solid #E6E1D8",
+            background: "var(--bg-ffffff)",
+            border: "1px solid var(--bd-e6e1d8)",
             borderRadius: 8,
             marginTop: 3,
             maxHeight: 190,
@@ -268,10 +278,10 @@ function AutocompleteInput({ value, onChange, options, placeholder, style, onKey
               style={{
                 padding: "8px 10px",
                 fontSize: 13.5,
-                color: "#0F222B",
+                color: "var(--tx-0f222b)",
                 cursor: "pointer",
               }}
-              onMouseEnter={(e) => { e.currentTarget.style.background = "#FAF8F4"; }}
+              onMouseEnter={(e) => { e.currentTarget.style.background = "var(--bg-faf8f4)"; }}
               onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; }}
             >
               {o}
@@ -310,10 +320,10 @@ const PICKER_COLORS = [
 function IconCircle({ checked, color }) {
   return (
     <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
-      <circle cx="13" cy="13" r="11.5" fill={checked ? (color || "#007991") : "#FFFFFF"}
-        stroke={checked ? (color || "#007991") : "#C9C3B5"} strokeWidth="1.5" />
+      <circle cx="13" cy="13" r="11.5" fill={checked ? (color || "var(--bg-007991)") : "var(--bg-ffffff)"}
+        stroke={checked ? (color || "var(--tx-007991)") : "var(--tx-c9c3b5)"} strokeWidth="1.5" />
       {checked && (
-        <path d="M8 13.5l3 3 6-6.5" stroke="#FFFFFF" strokeWidth="2"
+        <path d="M8 13.5l3 3 6-6.5" stroke="var(--tx-ffffff)" strokeWidth="2"
           strokeLinecap="round" strokeLinejoin="round" fill="none" />
       )}
     </svg>
@@ -1036,7 +1046,7 @@ function SmartShoppingList() {
             height: 20,
             borderRadius: "50%",
             border: "1px solid rgba(0,0,0,0.15)",
-            background: (currentColor && currentColor.bg) || "#EAE6DC",
+            background: (currentColor && currentColor.bg) || "var(--bg-eae6dc)",
             cursor: "pointer",
             padding: 0,
             flexShrink: 0,
@@ -1049,8 +1059,8 @@ function SmartShoppingList() {
               top: 26,
               left: 0,
               zIndex: 30,
-              background: "#FFFFFF",
-              border: "1px solid #E6E1D8",
+              background: "var(--bg-ffffff)",
+              border: "1px solid var(--bd-e6e1d8)",
               borderRadius: 10,
               padding: 8,
               boxShadow: "0 6px 20px rgba(15,34,43,0.14)",
@@ -1075,7 +1085,7 @@ function SmartShoppingList() {
                   borderRadius: "50%",
                   border:
                     currentColor && currentColor.bg === c.bg
-                      ? "2px solid #0F222B"
+                      ? "2px solid " + "var(--tx-0f222b)"
                       : "1px solid rgba(0,0,0,0.12)",
                   background: c.bg,
                   cursor: "pointer",
@@ -1092,7 +1102,7 @@ function SmartShoppingList() {
   const inputStyle = {
     background: "transparent",
     border: "1px solid transparent",
-    color: "#0F222B",
+    color: "var(--tx-0f222b)",
     fontSize: 14,
     padding: "2px 4px",
     borderRadius: 4,
@@ -1102,9 +1112,9 @@ function SmartShoppingList() {
   };
 
   const selectStyle = {
-    background: "#F0EDE4",
-    border: "1px solid #E6E1D8",
-    color: "#0F222B",
+    background: "var(--bg-f0ede4)",
+    border: "1px solid var(--bd-e6e1d8)",
+    color: "var(--tx-0f222b)",
     fontSize: 12,
     padding: "3px 4px",
     borderRadius: 4,
@@ -1123,8 +1133,8 @@ function SmartShoppingList() {
         columnGap: 12,
         minWidth: ROW_MIN_WIDTH,
         padding: "6px 8px",
-        borderBottom: "1px solid #E6E1D8",
-        color: "#8A8578",
+        borderBottom: "1px solid var(--bd-e6e1d8)",
+        color: "var(--tx-8a8578)",
         fontSize: 12,
         fontWeight: 500,
       }}
@@ -1166,7 +1176,7 @@ function SmartShoppingList() {
           minWidth: ROW_MIN_WIDTH,
           alignItems: "center",
           padding: "7px 8px",
-          borderBottom: "1px solid #EAE6DC",
+          borderBottom: "1px solid var(--bd-eae6dc)",
           background: isDragging ? "rgba(35,131,226,0.12)" : over ? "rgba(224,70,70,0.08)" : "transparent",
           fontSize: 14,
           opacity: it.purchased ? 0.55 : 1,
@@ -1182,7 +1192,7 @@ function SmartShoppingList() {
               onClick={() => gore && moveItemTo(it.id, gore.id)}
               disabled={!gore}
               aria-label="Pomjeri gore"
-              style={{ width: 22, height: 15, border: "1px solid #E4DFD3", background: "#fff", borderRadius: 5, color: "#5B6B70", display: "flex", alignItems: "center", justifyContent: "center", padding: 0, cursor: gore ? "pointer" : "default", opacity: gore ? 1 : 0.3 }}
+              style={{ width: 22, height: 15, border: "1px solid var(--bd-e4dfd3)", background: "var(--bg-ffffff)", borderRadius: 5, color: "var(--tx-5b6b70)", display: "flex", alignItems: "center", justifyContent: "center", padding: 0, cursor: gore ? "pointer" : "default", opacity: gore ? 1 : 0.3 }}
             >
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
             </button>
@@ -1191,13 +1201,13 @@ function SmartShoppingList() {
               onClick={() => dolje && moveItemTo(it.id, dolje.id)}
               disabled={!dolje}
               aria-label="Pomjeri dolje"
-              style={{ width: 22, height: 15, border: "1px solid #E4DFD3", background: "#fff", borderRadius: 5, color: "#5B6B70", display: "flex", alignItems: "center", justifyContent: "center", padding: 0, cursor: dolje ? "pointer" : "default", opacity: dolje ? 1 : 0.3 }}
+              style={{ width: 22, height: 15, border: "1px solid var(--bd-e4dfd3)", background: "var(--bg-ffffff)", borderRadius: 5, color: "var(--tx-5b6b70)", display: "flex", alignItems: "center", justifyContent: "center", padding: 0, cursor: dolje ? "pointer" : "default", opacity: dolje ? 1 : 0.3 }}
             >
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6"/></svg>
             </button>
           </span>
         ) : (
-          <span style={{ color: "#B5AFA0", cursor: "grab", fontSize: 14, textAlign: "center" }}>⠿</span>
+          <span style={{ color: "var(--tx-b5afa0)", cursor: "grab", fontSize: 14, textAlign: "center" }}>⠿</span>
         )}
         <input
           type="checkbox"
@@ -1209,7 +1219,7 @@ function SmartShoppingList() {
           onClick={() => setEditingCell(`name-${it.id}`)}
           style={{
             textDecoration: it.purchased ? "line-through" : "none",
-            color: it.purchased ? "#A39E90" : "#0F222B",
+            color: it.purchased ? "var(--tx-a39e90)" : "var(--tx-0f222b)",
             cursor: "text",
             whiteSpace: "nowrap",
             overflow: "hidden",
@@ -1262,14 +1272,14 @@ function SmartShoppingList() {
           onChange={(e) => updateItem(it.id, { price: e.target.value === "" ? "" : Number(e.target.value) })}
           style={{ ...inputStyle, width: 70, textAlign: "right" }}
         />
-        <span style={{ textAlign: "right", color: over ? "#B0524A" : "#0F222B", fontWeight: over ? 600 : 400 }}>
+        <span style={{ textAlign: "right", color: over ? "var(--tx-b0524a)" : "var(--tx-0f222b)", fontWeight: over ? 600 : 400 }}>
           {fmtEUR(totalCost(it))}
         </span>
         <input
           value={it.note || ""}
           placeholder="napomena..."
           onChange={(e) => updateItem(it.id, { note: e.target.value })}
-          style={{ ...inputStyle, color: "#8A8578", fontSize: 13 }}
+          style={{ ...inputStyle, color: "var(--tx-8a8578)", fontSize: 13 }}
         />
         <button
           onClick={() => deleteItem(it.id)}
@@ -1277,7 +1287,7 @@ function SmartShoppingList() {
           style={{
             background: "transparent",
             border: "none",
-            color: "#A39E90",
+            color: "var(--tx-a39e90)",
             cursor: "pointer",
             fontSize: 16,
           }}
@@ -1314,8 +1324,8 @@ function SmartShoppingList() {
           alignItems: "flex-start",
           padding: "14px 14px",
           borderRadius: 14,
-          border: "1px solid " + (over ? "#EBC9C4" : "#EFEAE0"),
-          background: over ? "#FCF3F1" : done ? "#F3F1EA" : "#FFFFFF",
+          border: "1px solid " + (over ? "var(--bd-ebc9c4)" : "var(--bd-efeae0)"),
+          background: over ? "var(--bg-fcf3f1)" : done ? "var(--bg-f3f1ea)" : "var(--bg-ffffff)",
           marginBottom: 10,
           boxShadow: done ? "none" : "0 1px 2px rgba(15,34,43,0.04)",
           opacity: done ? 0.65 : 1,
@@ -1327,7 +1337,7 @@ function SmartShoppingList() {
           aria-label={done ? "Označi kao nekupljeno" : "Označi kao kupljeno"}
           style={{ background: "none", border: "none", padding: 0, cursor: "pointer", marginTop: 1, flexShrink: 0 }}
         >
-          <IconCircle checked={done} color={storeColor ? storeColor.text : "#007991"} />
+          <IconCircle checked={done} color={storeColor ? storeColor.text : "var(--tx-007991)"} />
         </button>
 
         <div style={{ flex: 1, minWidth: 0 }}>
@@ -1340,7 +1350,7 @@ function SmartShoppingList() {
                 minWidth: 0,
                 fontSize: 16,
                 fontWeight: 600,
-                color: done ? "#A39E90" : "#0F222B",
+                color: done ? "var(--tx-a39e90)" : "var(--tx-0f222b)",
                 textDecoration: done ? "line-through" : "none",
                 cursor: "text",
                 wordBreak: "break-word",
@@ -1367,7 +1377,7 @@ function SmartShoppingList() {
                 fontSize: 16,
                 fontWeight: 600,
                 whiteSpace: "nowrap",
-                color: over ? "#B0524A" : hasPrice ? "#0F222B" : "#B5AFA0",
+                color: over ? "var(--tx-b0524a)" : hasPrice ? "var(--tx-0f222b)" : "var(--tx-b5afa0)",
                 cursor: "text",
               }}
             >
@@ -1407,7 +1417,7 @@ function SmartShoppingList() {
             ) : (
               <span onClick={() => setEditingCell(`store-${it.id}`)} style={{ cursor: "pointer" }}>
                 {it.store ? <Tag label={it.store} color={storeColor} /> : (
-                  <span style={{ fontSize: 12, color: "#B5AFA0" }}>+ prodavnica</span>
+                  <span style={{ fontSize: 12, color: "var(--tx-b5afa0)" }}>+ prodavnica</span>
                 )}
               </span>
             )}
@@ -1428,12 +1438,12 @@ function SmartShoppingList() {
                 <Tag label={it.category} color={catMeta} />
               </span>
             ) : (
-              <span onClick={() => setEditingCell(`cat-${it.id}`)} style={{cursor:"pointer",fontSize:12,color:"#176b76"}}>+ kategorija</span>
+              <span onClick={() => setEditingCell(`cat-${it.id}`)} style={{cursor:"pointer",fontSize:12,color:"var(--tx-176b76)"}}>+ kategorija</span>
             )}
 
             <span
               onClick={() => setEditingCell(`qty-${it.id}`)}
-              style={{ fontSize: 13, color: "#8A8578", cursor: "text", display: "inline-flex", alignItems: "center", gap: 4 }}
+              style={{ fontSize: 13, color: "var(--tx-8a8578)", cursor: "text", display: "inline-flex", alignItems: "center", gap: 4 }}
             >
               {editingCell === `qty-${it.id}` ? (
                 <input
@@ -1464,12 +1474,12 @@ function SmartShoppingList() {
                 <div
                   onClick={() => setEditingCell(`note-${it.id}`)}
                   style={{
-                    background: "#F5F3EE",
-                    border: "1px solid #EBE6DB",
+                    background: "var(--bg-f5f3ee)",
+                    border: "1px solid var(--bd-ebe6db)",
                     borderRadius: 10,
                     padding: "8px 10px",
                     fontSize: 13,
-                    color: "#6B6559",
+                    color: "var(--tx-6b6559)",
                     cursor: "text",
                   }}
                 >
@@ -1481,7 +1491,7 @@ function SmartShoppingList() {
                       onChange={(e) => updateItem(it.id, { note: e.target.value })}
                       onBlur={() => setEditingCell(null)}
                       onKeyDown={(e) => e.key === "Enter" && e.target.blur()}
-                      style={{ ...inputStyle, color: "#6B6559", fontSize: 13 }}
+                      style={{ ...inputStyle, color: "var(--tx-6b6559)", fontSize: 13 }}
                     />
                   ) : (
                     it.note
@@ -1496,7 +1506,7 @@ function SmartShoppingList() {
                   style={{
                     background: "none",
                     border: "none",
-                    color: "#B5AFA0",
+                    color: "var(--tx-b5afa0)",
                     fontSize: 12,
                     cursor: "pointer",
                     padding: 0,
@@ -1511,7 +1521,7 @@ function SmartShoppingList() {
               type="button"
               onClick={() => deleteItem(it.id)}
               aria-label="Obriši stavku"
-              style={{ background: "none", border: "none", color: "#B5AFA0", cursor: "pointer", padding: 4, display: "inline-flex", flexShrink: 0 }}
+              style={{ background: "none", border: "none", color: "var(--tx-b5afa0)", cursor: "pointer", padding: 4, display: "inline-flex", flexShrink: 0 }}
             >
               <IconTrash />
             </button>
@@ -1525,7 +1535,7 @@ function SmartShoppingList() {
               onClick={() => gore && moveItemTo(it.id, gore.id)}
               disabled={!gore}
               aria-label="Pomjeri gore"
-              style={{ width: 30, height: 26, border: "1px solid #E4DFD3", background: "#fff", borderRadius: 8, color: "#5B6B70", display: "flex", alignItems: "center", justifyContent: "center", padding: 0, cursor: gore ? "pointer" : "default", opacity: gore ? 1 : 0.32 }}
+              style={{ width: 30, height: 26, border: "1px solid var(--bd-e4dfd3)", background: "var(--bg-ffffff)", borderRadius: 8, color: "var(--tx-5b6b70)", display: "flex", alignItems: "center", justifyContent: "center", padding: 0, cursor: gore ? "pointer" : "default", opacity: gore ? 1 : 0.32 }}
             >
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
             </button>
@@ -1534,7 +1544,7 @@ function SmartShoppingList() {
               onClick={() => dolje && moveItemTo(it.id, dolje.id)}
               disabled={!dolje}
               aria-label="Pomjeri dolje"
-              style={{ width: 30, height: 26, border: "1px solid #E4DFD3", background: "#fff", borderRadius: 8, color: "#5B6B70", display: "flex", alignItems: "center", justifyContent: "center", padding: 0, cursor: dolje ? "pointer" : "default", opacity: dolje ? 1 : 0.32 }}
+              style={{ width: 30, height: 26, border: "1px solid var(--bd-e4dfd3)", background: "var(--bg-ffffff)", borderRadius: 8, color: "var(--tx-5b6b70)", display: "flex", alignItems: "center", justifyContent: "center", padding: 0, cursor: dolje ? "pointer" : "default", opacity: dolje ? 1 : 0.32 }}
             >
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6"/></svg>
             </button>
@@ -1557,9 +1567,9 @@ function SmartShoppingList() {
         {label !== "Unassigned" && renderColorControl(pickerKey, meta, apply)}
         {kind === "cat" && meta?.emoji && <span>{meta.emoji}</span>}
         <Tag label={label === "Unassigned" ? "Bez oznake" : label} color={meta} />
-        <span style={{ color: "#A39E90", fontSize: 12 }}>{list.length}</span>
+        <span style={{ color: "var(--tx-a39e90)", fontSize: 12 }}>{list.length}</span>
         <span style={{ flex: 1 }} />
-        <span style={{ color: "#8A8578", fontSize: 12 }}>{fmtEUR(groupTotal)}</span>
+        <span style={{ color: "var(--tx-8a8578)", fontSize: 12 }}>{fmtEUR(groupTotal)}</span>
       </div>
     );
   };
@@ -1571,9 +1581,9 @@ function SmartShoppingList() {
   // da iskustvo bude jednoliko dok se ne poveže sa bazom.
   if (!loaded) {
     return (
-      <div style={{ position: "fixed", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 14, background: "#F5F3EE", fontFamily: "'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" }}>
-        <div style={{ width: 34, height: 34, border: "3px solid #DDE7E4", borderTopColor: "#007991", borderRadius: "50%", animation: "fhspin 0.8s linear infinite" }} />
-        <div style={{ fontSize: 14, fontWeight: 600, color: "#5B6B70" }}>Učitavanje…</div>
+      <div style={{ position: "fixed", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 14, background: "var(--bg-f5f3ee)", fontFamily: "'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" }}>
+        <div style={{ width: 34, height: 34, border: "3px solid var(--bd-dde7e4)", borderTopColor: "var(--bd-007991)", borderRadius: "50%", animation: "fhspin 0.8s linear infinite" }} />
+        <div style={{ fontSize: 14, fontWeight: 600, color: "var(--tx-5b6b70)" }}>Učitavanje…</div>
       </div>
     );
   }
@@ -1583,17 +1593,17 @@ function SmartShoppingList() {
   // (primljeniPodaci), pa ništa što se ovdje otkuca ne može pregaziti pravu listu u bazi.
   if (syncError) {
     return (
-      <div style={{ position: "fixed", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 14, padding: 24, textAlign: "center", background: "#F5F3EE", fontFamily: "'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" }}>
+      <div style={{ position: "fixed", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 14, padding: 24, textAlign: "center", background: "var(--bg-f5f3ee)", fontFamily: "'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" }}>
         <div style={{ fontSize: 40 }}>⚠️</div>
-        <div style={{ fontSize: 16, fontWeight: 700, color: "#0F222B" }}>Lista se nije učitala</div>
-        <div style={{ fontSize: 13.5, color: "#5B6B70", maxWidth: 340, lineHeight: 1.5 }}>
+        <div style={{ fontSize: 16, fontWeight: 700, color: "var(--tx-0f222b)" }}>Lista se nije učitala</div>
+        <div style={{ fontSize: 13.5, color: "var(--tx-5b6b70)", maxWidth: 340, lineHeight: 1.5 }}>
           Nema veze sa bazom, pa lista nije prikazana. <b>Ništa nije obrisano</b> — podaci su i dalje u bazi.
           Provjeri internet pa osvježi stranicu.
         </div>
         <button
           type="button"
           onClick={() => window.location.reload()}
-          style={{ marginTop: 4, background: "#007991", color: "#fff", border: "none", borderRadius: 10, padding: "11px 20px", fontWeight: 700, fontSize: 14, cursor: "pointer", fontFamily: "inherit" }}
+          style={{ marginTop: 4, background: "var(--bg-007991)", color: "var(--tx-ffffff)", border: "none", borderRadius: 10, padding: "11px 20px", fontWeight: 700, fontSize: 14, cursor: "pointer", fontFamily: "inherit" }}
         >
           Pokušaj ponovo
         </button>
@@ -1611,9 +1621,9 @@ function SmartShoppingList() {
         /* Same pairing as raspored.html: Public Sans for body text, Fraunces for
            headings — kept as variables so both files can be updated from one place. */
         :root{--app-font:'Public Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--app-display-font:'Fraunces',Georgia,serif;}
-        .app-shell{min-height:100vh;background:#eef3f1;color:#16313a;font-family:var(--app-font);padding-bottom:90px;overflow-x:hidden;}
+        .app-shell{min-height:100vh;background:var(--bg-eef3f1);color:var(--tx-16313a);font-family:var(--app-font);padding-bottom:90px;overflow-x:hidden;}
         .app-inner{width:100%;max-width:1120px;margin:0 auto;padding:0 24px;box-sizing:border-box;}
-        .app-hero{background:linear-gradient(135deg,#176a73 0%,#24828a 58%,#dcecea 100%);color:#fff;overflow:hidden;}
+        .app-hero{background:linear-gradient(135deg,var(--bg-176a73) 0%,var(--bg-24828a) 58%,var(--bg-dcecea) 100%);color:var(--tx-ffffff);overflow:hidden;}
         .hero-content{padding:26px 0 22px;box-sizing:border-box;}
         .eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.16em;opacity:.72;margin-bottom:6px;font-weight:800;}
         .hero-title{font-family:var(--app-display-font);font-size:32px;line-height:1.08;margin:0;font-weight:700;letter-spacing:-.02em;}
@@ -1624,53 +1634,53 @@ function SmartShoppingList() {
         .stat-value{font-size:21px;font-weight:800;margin-top:3px;}
         .main{padding:18px 0 45px;}
         .panel{background:transparent;border:0;border-radius:0;box-shadow:none;}
-        .budget-card{background:#fff;border:1px solid #dfe8e4;border-radius:17px;padding:13px 15px;margin-bottom:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;box-shadow:0 3px 16px rgba(25,57,63,.045);}
+        .budget-card{background:var(--bg-ffffff);border:1px solid var(--bd-dfe8e4);border-radius:17px;padding:13px 15px;margin-bottom:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;box-shadow:0 3px 16px rgba(25,57,63,.045);}
         .budget-title{font-family:var(--app-display-font);font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px;}
-        .budget-title svg{color:#176b76;}
-        .budget-input{width:100px!important;background:#f5f8f7!important;border:1px solid #dce6e2!important;border-radius:11px!important;padding:9px 10px!important;color:#16313a!important;}
-        .budget-track{height:7px;background:#e4ece9;border-radius:99px;overflow:hidden;min-width:150px;flex:1;}
+        .budget-title svg{color:var(--tx-176b76);}
+        .budget-input{width:100px!important;background:var(--bg-f5f8f7)!important;border:1px solid var(--bd-dce6e2)!important;border-radius:11px!important;padding:9px 10px!important;color:var(--tx-16313a)!important;}
+        .budget-track{height:7px;background:var(--bg-e4ece9);border-radius:99px;overflow:hidden;min-width:150px;flex:1;}
         .budget-fill{height:100%;border-radius:99px;transition:width .2s;}
-        .composer{background:#fff;border:1px solid #dfe8e4;border-radius:18px;padding:12px;margin-bottom:12px;box-shadow:0 3px 16px rgba(25,57,63,.045);position:relative;z-index:5;}
-        .search-add{width:100%;background:#f5f8f7;border:1px solid #dce6e2;border-radius:13px;padding:4px 5px 4px 12px;display:flex;align-items:center;box-sizing:border-box;min-width:0;}
+        .composer{background:var(--bg-ffffff);border:1px solid var(--bd-dfe8e4);border-radius:18px;padding:12px;margin-bottom:12px;box-shadow:0 3px 16px rgba(25,57,63,.045);position:relative;z-index:5;}
+        .search-add{width:100%;background:var(--bg-f5f8f7);border:1px solid var(--bd-dce6e2);border-radius:13px;padding:4px 5px 4px 12px;display:flex;align-items:center;box-sizing:border-box;min-width:0;}
         .search-add input{font-size:15px!important;min-width:0;}
-        .primary{background:#176b76!important;border:none!important;color:#fff!important;border-radius:11px!important;padding:10px 14px!important;font-weight:750!important;display:inline-flex!important;align-items:center!important;gap:6px!important;white-space:nowrap!important;}
+        .primary{background:var(--bg-176b76)!important;border:none!important;color:var(--tx-ffffff)!important;border-radius:11px!important;padding:10px 14px!important;font-weight:750!important;display:inline-flex!important;align-items:center!important;gap:6px!important;white-space:nowrap!important;}
         .detail-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px;}
-        .detail-field{background:#f8faf9;border:1px solid #e0e8e5;border-radius:11px;padding:8px 9px;min-width:0;display:flex;align-items:center;gap:7px;}
+        .detail-field{background:var(--bg-f8faf9);border:1px solid var(--bd-e0e8e5);border-radius:11px;padding:8px 9px;min-width:0;display:flex;align-items:center;gap:7px;}
         .detail-field input{border:0!important;background:transparent!important;padding:2px 0!important;min-width:0!important;}
-        .field-action{border:0;background:transparent;color:#176b76;font-size:11px;font-weight:750;white-space:nowrap;padding:4px;cursor:pointer;}
+        .field-action{border:0;background:transparent;color:var(--tx-176b76);font-size:11px;font-weight:750;white-space:nowrap;padding:4px;cursor:pointer;}
         .add-modal-overlay{position:fixed;inset:0;background:rgba(15,34,43,0.42);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50;}
-        .add-modal{background:#fff;border-radius:18px;padding:18px;width:100%;max-width:420px;box-shadow:0 20px 60px rgba(15,34,43,0.25);box-sizing:border-box;}
+        .add-modal{background:var(--bg-ffffff);border-radius:18px;padding:18px;width:100%;max-width:420px;box-shadow:0 20px 60px rgba(15,34,43,0.25);box-sizing:border-box;}
         .add-modal-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;}
-        .add-modal-title{font-family:var(--app-display-font);font-size:18px;font-weight:700;color:#17252b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-        .add-modal-close{border:0;background:#f0f4f2;color:#657278;width:30px;height:30px;border-radius:9px;cursor:pointer;font-size:14px;flex:0 0 auto;}
+        .add-modal-title{font-family:var(--app-display-font);font-size:18px;font-weight:700;color:var(--tx-17252b);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+        .add-modal-close{border:0;background:var(--bg-f0f4f2);color:var(--tx-657278);width:30px;height:30px;border-radius:9px;cursor:pointer;font-size:14px;flex:0 0 auto;}
         .add-modal-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;}
-        .add-modal-field{display:flex;flex-direction:column;gap:5px;font-size:12px;color:#657278;font-weight:650;min-width:0;}
-        .add-modal-field input{width:100%;min-width:0;border:1px solid #e0e8e5;background:#f8faf9;border-radius:11px;padding:9px 10px;font-size:14px;color:#17252b;box-sizing:border-box;}
+        .add-modal-field{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--tx-657278);font-weight:650;min-width:0;}
+        .add-modal-field input{width:100%;min-width:0;border:1px solid var(--bd-e0e8e5);background:var(--bg-f8faf9);border-radius:11px;padding:9px 10px;font-size:14px;color:var(--tx-17252b);box-sizing:border-box;}
         .add-modal-btn-row{display:flex;gap:8px;margin-top:16px;}
         .add-modal-btn-row .primary{flex:1;justify-content:center;}
-        .add-modal-cancel{border:1px solid #dce6e2;background:#fff;color:#52666c;border-radius:11px;padding:10px 14px;font-weight:650;cursor:pointer;}
+        .add-modal-cancel{border:1px solid var(--bd-dce6e2);background:var(--bg-ffffff);color:var(--tx-52666c);border-radius:11px;padding:10px 14px;font-weight:650;cursor:pointer;}
         .action-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px;}
-        .action-btn{min-height:56px;border:1px solid #dce6e2!important;background:#fff!important;color:#52666c!important;border-radius:14px!important;padding:7px 6px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;font-size:11px!important;font-weight:650!important;}
+        .action-btn{min-height:56px;border:1px solid var(--bd-dce6e2)!important;background:var(--bg-ffffff)!important;color:var(--tx-52666c)!important;border-radius:14px!important;padding:7px 6px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;font-size:11px!important;font-weight:650!important;}
         .action-btn svg{width:18px;height:18px;stroke-width:1.6;}
-        .action-btn:hover{background:#f5f9f7!important;color:#176b76!important;}
+        .action-btn:hover{background:var(--bg-f5f9f7)!important;color:var(--tx-176b76)!important;}
         .tabs-row{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:0;margin-bottom:12px;}
-        .tab-btn{border:1px solid #dce6e2!important;background:#f8faf9!important;color:#63757a!important;border-radius:12px!important;padding:10px 8px!important;font-weight:750!important;}
-        .tab-btn.active{background:#dcefeb!important;color:#176b76!important;border-color:#c4ded7!important;}
-        .ghost{min-height:42px;box-sizing:border-box;display:flex!important;align-items:center;justify-content:center;gap:6px;background:#fff!important;border:1px solid #dce6e2!important;color:#52666c!important;border-radius:12px!important;padding:8px 10px!important;font-weight:650!important;}
+        .tab-btn{border:1px solid var(--bd-dce6e2)!important;background:var(--bg-f8faf9)!important;color:var(--tx-63757a)!important;border-radius:12px!important;padding:10px 8px!important;font-weight:750!important;}
+        .tab-btn.active{background:var(--bg-dcefeb)!important;color:var(--tx-176b76)!important;border-color:var(--bd-c4ded7)!important;}
+        .ghost{min-height:42px;box-sizing:border-box;display:flex!important;align-items:center;justify-content:center;gap:6px;background:var(--bg-ffffff)!important;border:1px solid var(--bd-dce6e2)!important;color:var(--tx-52666c)!important;border-radius:12px!important;padding:8px 10px!important;font-weight:650!important;}
         .favorites{display:flex;gap:7px;align-items:center;overflow-x:auto;flex-wrap:nowrap;padding:0 2px 13px;scrollbar-width:none;}
         .favorites::-webkit-scrollbar{display:none;}
-        .favorite-pill{border:1px solid #dce6e2!important;background:#fff!important;color:#344b52!important;border-radius:999px!important;padding:8px 11px!important;font-size:12px!important;white-space:nowrap!important;}
-        .manage-panel{background:#fff;border:1px solid #dce6e2;border-radius:17px;padding:14px;margin:-3px 0 12px;box-shadow:0 3px 16px rgba(25,57,63,.045);}
+        .favorite-pill{border:1px solid var(--bd-dce6e2)!important;background:var(--bg-ffffff)!important;color:var(--tx-344b52)!important;border-radius:999px!important;padding:8px 11px!important;font-size:12px!important;white-space:nowrap!important;}
+        .manage-panel{background:var(--bg-ffffff);border:1px solid var(--bd-dce6e2);border-radius:17px;padding:14px;margin:-3px 0 12px;box-shadow:0 3px 16px rgba(25,57,63,.045);}
         .manage-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
-        .manage-title{font-size:12px;font-weight:800;color:#4e646a;margin-bottom:8px;display:flex;align-items:center;gap:6px;}
-        .manage-item{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #edf1ef;font-size:12px;min-width:0;position:relative;}
+        .manage-title{font-size:12px;font-weight:800;color:var(--tx-4e646a);margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+        .manage-item{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--bd-edf1ef);font-size:12px;min-width:0;position:relative;}
         .manage-item:last-child{border-bottom:0;}
         .manage-name{flex:1;min-width:0;overflow:hidden;}
         .manage-actions{display:flex;align-items:center;gap:2px;flex:0 0 auto;}
-        .manage-icon{width:28px;height:28px;border:0;background:transparent;border-radius:8px;color:#61747a;cursor:pointer;font-size:17px;line-height:1;display:inline-flex;align-items:center;justify-content:center;}
-        .manage-icon:hover{background:#eef5f2;color:#176b76;}
-        .manage-icon.danger{color:#b04d4d;font-size:21px;}
-        .manage-icon.danger:hover{background:#fff0ef;color:#a52f2f;}
+        .manage-icon{width:28px;height:28px;border:0;background:transparent;border-radius:8px;color:var(--tx-61747a);cursor:pointer;font-size:17px;line-height:1;display:inline-flex;align-items:center;justify-content:center;}
+        .manage-icon:hover{background:var(--bg-eef5f2);color:var(--tx-176b76);}
+        .manage-icon.danger{color:var(--tx-b04d4d);font-size:21px;}
+        .manage-icon.danger:hover{background:var(--bg-fff0ef);color:var(--tx-a52f2f);}
         .color-dot{width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,.12);padding:0;cursor:pointer;flex:0 0 auto;}
         .palette{display:flex;gap:6px;flex-wrap:wrap;padding:7px 0 3px;}
         .palette button{width:20px;height:20px;border-radius:50%;border:1px solid rgba(0,0,0,.13);padding:0;cursor:pointer;}
@@ -1678,21 +1688,21 @@ function SmartShoppingList() {
            (e.g. unusual browser zoom), scroll instead of overflowing or
            getting clipped by .app-shell's overflow-x:hidden. */
         .list-panel{overflow-x:auto;overflow-y:visible;-webkit-overflow-scrolling:touch;}
-        .list-panel > div{border-color:#dfe8e4!important;}
-        .group-header{background:#e6f0ed!important;border:1px solid #d6e4e0!important;border-radius:15px 15px 0 0!important;}
-        .secondary-panel{margin-top:14px;padding:15px;background:#fff;border:1px solid #dfe8e4;border-radius:17px;box-shadow:0 3px 16px rgba(25,57,63,.045);}
+        .list-panel > div{border-color:var(--bd-dfe8e4)!important;}
+        .group-header{background:var(--bg-e6f0ed)!important;border:1px solid var(--bd-d6e4e0)!important;border-radius:15px 15px 0 0!important;}
+        .secondary-panel{margin-top:14px;padding:15px;background:var(--bg-ffffff);border:1px solid var(--bd-dfe8e4);border-radius:17px;box-shadow:0 3px 16px rgba(25,57,63,.045);}
         .section-title{font-family:var(--app-display-font);font-weight:700;font-size:14px;margin-bottom:12px;display:flex;align-items:center;gap:7px;}
-        .export-panel{background:#fff;border:1px solid #dfe8e4;border-radius:17px;padding:12px;margin:0 0 12px;}
-        .mobile-card{background:#f8fbfa!important;border:1px solid #dce7e3!important;box-shadow:none!important;border-radius:15px!important;margin-bottom:8px!important;}
-        .mobile-card.expensive{background:#f8fbfa!important;border-color:#dce7e3!important;}
-        .mobile-card .price{color:#16313a!important;}
-        .group-total{color:#527078!important;}
+        .export-panel{background:var(--bg-ffffff);border:1px solid var(--bd-dfe8e4);border-radius:17px;padding:12px;margin:0 0 12px;}
+        .mobile-card{background:var(--bg-f8fbfa)!important;border:1px solid var(--bd-dce7e3)!important;box-shadow:none!important;border-radius:15px!important;margin-bottom:8px!important;}
+        .mobile-card.expensive{background:var(--bg-f8fbfa)!important;border-color:var(--bd-dce7e3)!important;}
+        .mobile-card .price{color:var(--tx-16313a)!important;}
+        .group-total{color:var(--tx-527078)!important;}
         /* Kicks in at the same width as the JS card/table switch (see
            CARD_LAYOUT_BREAKPOINT) so the compact styling and the card
            layout always change together — no more dead zone where the
            desktop table doesn't fit but compact styles haven't kicked in. */
         @media(max-width:900px){
-          html,body{overflow-x:hidden!important;background:#eef3f1!important;}
+          html,body{overflow-x:hidden!important;background:var(--bg-eef3f1)!important;}
           .app-shell{min-height:100svh;padding-bottom:82px;}
           .app-inner{padding:0 12px;width:100%;}
           .hero-content{padding:21px 12px 17px!important;box-sizing:border-box;}
@@ -1749,24 +1759,24 @@ function SmartShoppingList() {
         <div className="budget-card">
           <div>
             <div className="budget-title"><IconWallet/> Budžet</div>
-            <div style={{fontSize:11,color:'#7a878c',marginTop:3}}>Limit za ovu kupovinu</div>
+            <div style={{fontSize:11,color:'var(--tx-7a878c)',marginTop:3}}>Limit za ovu kupovinu</div>
           </div>
           <input className="budget-input" type="number" min="0" step="1" value={budgetInput} placeholder="npr. 50 €" onChange={(e)=>setBudgetInput(e.target.value)} onBlur={()=>{const v=budgetInput===""?null:Number(budgetInput);setBudget(Number.isFinite(v)?v:null)}} onKeyDown={(e)=>e.key==='Enter'&&e.target.blur()} />
-          {budget!==null&&budget>0&&<><div className="budget-track"><div className="budget-fill" style={{width:`${budgetPct}%`,background:budgetOver?'#c34a43':'#2d8a70'}}/></div><span style={{fontSize:11,color:budgetOver?'#b04741':'#657278',fontWeight:700}}>{fmtEUR(remainingTotal)} / {fmtEUR(budget)}{budgetOver?' · preko budžeta':''}</span></>}
+          {budget!==null&&budget>0&&<><div className="budget-track"><div className="budget-fill" style={{width:`${budgetPct}%`,background:budgetOver?'var(--bg-c34a43)':'var(--bg-2d8a70)'}}/></div><span style={{fontSize:11,color:budgetOver?'var(--tx-b04741)':'var(--tx-657278)',fontWeight:700}}>{fmtEUR(remainingTotal)} / {fmtEUR(budget)}{budgetOver?' · preko budžeta':''}</span></>}
         </div>
 
         <div className="composer">
           <div className="search-add">
-            <span style={{fontSize:18,color:'#839095',marginRight:7}}>＋</span>
-            <AutocompleteInput value={newName} options={knownItemNames} onChange={setNewName} onKeyDown={(e)=>e.key==='Enter'&&openAddModal()} placeholder="Dodaj proizvod…" style={{background:'transparent',border:'none',color:'#17252b',fontSize:15,outline:'none',flex:1}} />
+            <span style={{fontSize:18,color:'var(--tx-839095)',marginRight:7}}>＋</span>
+            <AutocompleteInput value={newName} options={knownItemNames} onChange={setNewName} onKeyDown={(e)=>e.key==='Enter'&&openAddModal()} placeholder="Dodaj proizvod…" style={{background:'transparent',border:'none',color:'var(--tx-17252b)',fontSize:15,outline:'none',flex:1}} />
             <button onClick={openAddModal} className="primary"><IconPlus/> Dodaj</button>
           </div>
 
           <div className="action-row">
-            <button className="action-btn" onClick={()=>setHidePurchased(v=>!v)}><IconCircle checked={hidePurchased} color="#176b76"/><span>{hidePurchased?'Prikaži kupljeno':'Sakrij kupljeno'}</span></button>
+            <button className="action-btn" onClick={()=>setHidePurchased(v=>!v)}><IconCircle checked={hidePurchased} color="var(--tx-176b76)"/><span>{hidePurchased?'Prikaži kupljeno':'Sakrij kupljeno'}</span></button>
             <button className="action-btn" onClick={clearPurchased}><IconBroom/><span>Očisti</span></button>
             <button className="action-btn" onClick={()=>setShowExport(s=>!s)}><IconExport/><span>Export</span></button>
-            <button className="action-btn" onClick={()=>setReorderMode(v=>!v)} style={reorderMode?{background:'#E5F0ED',borderColor:'#9FC6C9',color:'#00707F'}:undefined}><IconArrows/><span>{reorderMode?'Gotovo':'Rasporedi'}</span></button>
+            <button className="action-btn" onClick={()=>setReorderMode(v=>!v)} style={reorderMode?{background:'var(--bg-e5f0ed)',borderColor:'var(--bd-9fc6c9)',color:'var(--tx-00707f)'}:undefined}><IconArrows/><span>{reorderMode?'Gotovo':'Rasporedi'}</span></button>
             <button className="action-btn" onClick={()=>setShowManageLabels(s=>!s)}><IconPin/><span>Oznake i boje</span></button>
           </div>
         </div>
@@ -1788,8 +1798,8 @@ function SmartShoppingList() {
               </label>
             </div>
             <div className="detail-row" style={{marginTop:10}}>
-              <div className="detail-field"><IconStore/><AutocompleteInput value={newStore} options={knownStores} onChange={setNewStore} placeholder="Prodavnica" style={{background:'transparent',border:'none',fontSize:12,color:'#344b52',flex:1}} /><button className="field-action" onClick={()=>{const v=prompt('Naziv nove prodavnice'); if(v) addCustomStore(v)}}>+ Nova</button></div>
-              <div className="detail-field"><IconTag/><AutocompleteInput value={newCategory} options={knownCategories} onChange={setNewCategory} placeholder="Kategorija" style={{background:'transparent',border:'none',fontSize:12,color:'#344b52',flex:1}} /><button className="field-action" onClick={()=>{const v=prompt('Naziv nove kategorije'); if(v) addCustomCategory(v)}}>+ Nova</button></div>
+              <div className="detail-field"><IconStore/><AutocompleteInput value={newStore} options={knownStores} onChange={setNewStore} placeholder="Prodavnica" style={{background:'transparent',border:'none',fontSize:12,color:'var(--tx-344b52)',flex:1}} /><button className="field-action" onClick={()=>{const v=prompt('Naziv nove prodavnice'); if(v) addCustomStore(v)}}>+ Nova</button></div>
+              <div className="detail-field"><IconTag/><AutocompleteInput value={newCategory} options={knownCategories} onChange={setNewCategory} placeholder="Kategorija" style={{background:'transparent',border:'none',fontSize:12,color:'var(--tx-344b52)',flex:1}} /><button className="field-action" onClick={()=>{const v=prompt('Naziv nove kategorije'); if(v) addCustomCategory(v)}}>+ Nova</button></div>
             </div>
             <div className="add-modal-btn-row">
               <button type="button" className="primary" onClick={()=>addItem()}><IconPlus/> Dodaj u listu</button>
@@ -1800,7 +1810,7 @@ function SmartShoppingList() {
 
         {showManageLabels&&<div className="manage-panel">
           <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:10}}>
-            <div style={{fontSize:15,fontWeight:800,color:'#19363f'}}>Kategorije i prodavnice</div>
+            <div style={{fontSize:15,fontWeight:800,color:'var(--tx-19363f)'}}>Kategorije i prodavnice</div>
             <button className="ghost" onClick={()=>setShowManageLabels(false)}>Zatvori</button>
           </div>
           <div className="manage-grid">
@@ -1818,14 +1828,14 @@ function SmartShoppingList() {
                   {open&&<div className="palette">{PICKER_COLORS.map(c=><button key={c.bg} style={{background:c.bg}} onClick={()=>{setCategoryColor(cat,c);setColorPickerFor(null)}} />)}</div>}
                 </div>
               })}
-              <div style={{display:'flex',gap:7,marginTop:8}}><input value={newCategory} onChange={e=>setNewCategory(e.target.value)} placeholder="Nova kategorija" style={{flex:1,border:'1px solid #dce6e2',borderRadius:10,padding:'8px 9px',minWidth:0}}/><button className="primary" onClick={()=>addCustomCategory(newCategory)}>Dodaj</button></div>
+              <div style={{display:'flex',gap:7,marginTop:8}}><input value={newCategory} onChange={e=>setNewCategory(e.target.value)} placeholder="Nova kategorija" style={{flex:1,border:'1px solid var(--bd-dce6e2)',borderRadius:10,padding:'8px 9px',minWidth:0}}/><button className="primary" onClick={()=>addCustomCategory(newCategory)}>Dodaj</button></div>
             </div>
             <div>
               <div className="manage-title"><IconStore/> Prodavnice — izaberi boju</div>
               {[...new Set([...knownStores])].filter(Boolean).map(store=>{
                 const meta=resolveStoreColor(store); const open=colorPickerFor===`manage-store:${store}`;
                 return <div className="manage-item" key={store}>
-                  <button className="color-dot" title="Promijeni boju" onClick={(e)=>{e.stopPropagation();setColorPickerFor(open?null:`manage-store:${store}`)}} style={{background:meta?meta.bg:'#EAE6DC'}} />
+                  <button className="color-dot" title="Promijeni boju" onClick={(e)=>{e.stopPropagation();setColorPickerFor(open?null:`manage-store:${store}`)}} style={{background:meta?meta.bg:'var(--bg-eae6dc)'}} />
                   <span className="manage-name"><Tag label={store} color={meta}/></span>
                   <div className="manage-actions">
                     <button type="button" className="manage-icon" title="Uredi prodavnicu" aria-label="Uredi prodavnicu" onClick={()=>renameStore(store)}>✎</button>
@@ -1834,13 +1844,13 @@ function SmartShoppingList() {
                   {open&&<div className="palette">{PICKER_COLORS.map(c=><button key={c.bg} style={{background:c.bg}} onClick={()=>{setStoreColor(store,c);setColorPickerFor(null)}} />)}</div>}
                 </div>
               })}
-              <div style={{display:'flex',gap:7,marginTop:8}}><input value={newStore} onChange={e=>setNewStore(e.target.value)} placeholder="Nova prodavnica" style={{flex:1,border:'1px solid #dce6e2',borderRadius:10,padding:'8px 9px',minWidth:0}}/><button className="primary" onClick={()=>addCustomStore(newStore)}>Dodaj</button></div>
+              <div style={{display:'flex',gap:7,marginTop:8}}><input value={newStore} onChange={e=>setNewStore(e.target.value)} placeholder="Nova prodavnica" style={{flex:1,border:'1px solid var(--bd-dce6e2)',borderRadius:10,padding:'8px 9px',minWidth:0}}/><button className="primary" onClick={()=>addCustomStore(newStore)}>Dodaj</button></div>
             </div>
           </div>
-          <div style={{marginTop:14,paddingTop:12,borderTop:'1px solid #edf1ef',display:'flex',alignItems:'center',gap:10,flexWrap:'wrap'}}>
-            <div style={{flex:1,minWidth:180}}><div style={{fontSize:12,fontWeight:800,color:'#4e646a'}}>Upozorenje za visoku cijenu</div><div style={{fontSize:11,color:'#849196',marginTop:2}}>Ako je prazno, pojedinačne stavke se ne boje crveno.</div></div>
-            <input type="number" min="0" step="1" value={priceAlertInput} placeholder="isključeno" onChange={e=>setPriceAlertInput(e.target.value)} onBlur={()=>{const v=priceAlertInput.trim()===''?null:Number(priceAlertInput);setPriceAlertThreshold(Number.isFinite(v)&&v>0?v:null)}} style={{width:100,border:'1px solid #dce6e2',borderRadius:10,padding:'8px 9px'}} />
-            <span style={{fontSize:12,color:'#6b7c82'}}>€</span>
+          <div style={{marginTop:14,paddingTop:12,borderTop:'1px solid var(--bd-edf1ef)',display:'flex',alignItems:'center',gap:10,flexWrap:'wrap'}}>
+            <div style={{flex:1,minWidth:180}}><div style={{fontSize:12,fontWeight:800,color:'var(--tx-4e646a)'}}>Upozorenje za visoku cijenu</div><div style={{fontSize:11,color:'var(--tx-849196)',marginTop:2}}>Ako je prazno, pojedinačne stavke se ne boje crveno.</div></div>
+            <input type="number" min="0" step="1" value={priceAlertInput} placeholder="isključeno" onChange={e=>setPriceAlertInput(e.target.value)} onBlur={()=>{const v=priceAlertInput.trim()===''?null:Number(priceAlertInput);setPriceAlertThreshold(Number.isFinite(v)&&v>0?v:null)}} style={{width:100,border:'1px solid var(--bd-dce6e2)',borderRadius:10,padding:'8px 9px'}} />
+            <span style={{fontSize:12,color:'var(--tx-6b7c82)'}}>€</span>
           </div>
         </div>}
 
@@ -1848,35 +1858,35 @@ function SmartShoppingList() {
           {[{key:'all',label:'Sve stavke'},{key:'category',label:'Kategorije'},{key:'store',label:'Prodavnice'}].map(t=><button key={t.key} onClick={()=>setTab(t.key)} className={`tab-btn ${tab===t.key?'active':''}`}>{t.label}</button>)}
         </div>
 
-        {showExport&&<div className="panel" style={{padding:15,marginTop:12}}><textarea readOnly value={buildExportText()} style={{width:'100%',minHeight:140,background:'#f7f9f7',color:'#17252b',border:'1px solid #e1e7e3',borderRadius:11,padding:10,fontSize:13,fontFamily:'monospace',boxSizing:'border-box',resize:'vertical'}}/><div style={{display:'flex',gap:8,marginTop:8}}><button onClick={handleCopyExport} className="primary">Kopiraj tekst</button>{copyStatus&&<span style={{fontSize:13,color:'#287152',alignSelf:'center'}}>{copyStatus}</span>}</div></div>}
+        {showExport&&<div className="panel" style={{padding:15,marginTop:12}}><textarea readOnly value={buildExportText()} style={{width:'100%',minHeight:140,background:'var(--bg-f7f9f7)',color:'var(--tx-17252b)',border:'1px solid var(--bd-e1e7e3)',borderRadius:11,padding:10,fontSize:13,fontFamily:'monospace',boxSizing:'border-box',resize:'vertical'}}/><div style={{display:'flex',gap:8,marginTop:8}}><button onClick={handleCopyExport} className="primary">Kopiraj tekst</button>{copyStatus&&<span style={{fontSize:13,color:'var(--tx-287152)',alignSelf:'center'}}>{copyStatus}</span>}</div></div>}
 
         <div className="favorites" style={{marginTop:15}}>
-          <span style={{fontSize:12,color:'#748187',fontWeight:700,whiteSpace:'nowrap'}}>⭐ Brzi dodaci</span>
-          {favorites.map(f=><button key={f} onClick={()=>addItem(f)} className="favorite-pill">+ {f}<span onClick={e=>{e.stopPropagation();toggleFavorite(f)}} style={{color:'#9aa4a7',marginLeft:4}}>×</span></button>)}
+          <span style={{fontSize:12,color:'var(--tx-748187)',fontWeight:700,whiteSpace:'nowrap'}}>⭐ Brzi dodaci</span>
+          {favorites.map(f=><button key={f} onClick={()=>addItem(f)} className="favorite-pill">+ {f}<span onClick={e=>{e.stopPropagation();toggleFavorite(f)}} style={{color:'var(--tx-9aa4a7)',marginLeft:4}}>×</span></button>)}
           <button onClick={()=>{const name=(newName||'').trim();if(name&&!favorites.includes(name))toggleFavorite(name)}} className="favorite-pill" style={{borderStyle:'dashed!important'}}>+ sačuvaj unos</button>
         </div>
 
         <div className="panel list-panel">
           {tab==='all'&&(isMobile?<div>{sortedForAll.map(renderCard)}</div>:<>{header}{sortedForAll.map(renderRow)}</>)}
           {tab==='category'&&isMobile&&Object.entries(groupBy('category')).map(([cat,list])=>{const meta=resolveCategoryMeta(cat==='Unassigned'?null:cat);return <div key={cat}>{renderCardGroupHeader(cat,meta,list,'cat')}{list.sort((a,b)=>(a.order||0)-(b.order||0)).map(renderCard)}</div>})}
-          {tab==='category'&&!isMobile&&Object.entries(groupBy('category')).map(([cat,list])=>{const meta=resolveCategoryMeta(cat==='Unassigned'?null:cat);const groupTotal=list.reduce((s,it)=>s+totalCost(it),0);return <div key={cat}><div className="group-header" style={{padding:'12px 14px',display:'flex',alignItems:'center',gap:8,minWidth:ROW_MIN_WIDTH,boxSizing:'border-box'}}><span>{meta?meta.emoji:'🏷️'}</span><Tag label={cat} color={meta}/><span style={{color:'#7d898e',fontSize:12}}>{list.length} stavki</span><span style={{flex:1}}/><span style={{color:'#4d5d63',fontSize:12,fontWeight:650}}>{fmtEUR(groupTotal)}</span></div>{header}{list.sort((a,b)=>(a.order||0)-(b.order||0)).map(renderRow)}</div>})}
+          {tab==='category'&&!isMobile&&Object.entries(groupBy('category')).map(([cat,list])=>{const meta=resolveCategoryMeta(cat==='Unassigned'?null:cat);const groupTotal=list.reduce((s,it)=>s+totalCost(it),0);return <div key={cat}><div className="group-header" style={{padding:'12px 14px',display:'flex',alignItems:'center',gap:8,minWidth:ROW_MIN_WIDTH,boxSizing:'border-box'}}><span>{meta?meta.emoji:'🏷️'}</span><Tag label={cat} color={meta}/><span style={{color:'var(--tx-7d898e)',fontSize:12}}>{list.length} stavki</span><span style={{flex:1}}/><span style={{color:'var(--tx-4d5d63)',fontSize:12,fontWeight:650}}>{fmtEUR(groupTotal)}</span></div>{header}{list.sort((a,b)=>(a.order||0)-(b.order||0)).map(renderRow)}</div>})}
           {tab==='store'&&isMobile&&Object.entries(groupBy('store')).map(([store,list])=>{const meta=resolveStoreColor(store==='Unassigned'?null:store);return <div key={store}>{renderCardGroupHeader(store,meta,list,'store')}{list.sort((a,b)=>(a.order||0)-(b.order||0)).map(renderCard)}</div>})}
-          {tab==='store'&&!isMobile&&Object.entries(groupBy('store')).map(([store,list])=>{const groupTotal=list.reduce((s,it)=>s+totalCost(it),0);return <div key={store}><div className="group-header" style={{padding:'12px 14px',display:'flex',alignItems:'center',gap:8,minWidth:ROW_MIN_WIDTH,boxSizing:'border-box'}}><Tag label={store} color={resolveStoreColor(store==='Unassigned'?null:store)}/><span style={{color:'#7d898e',fontSize:12}}>{list.length} stavki</span><span style={{flex:1}}/><span style={{color:'#4d5d63',fontSize:12,fontWeight:650}}>{fmtEUR(groupTotal)}</span></div>{header}{list.sort((a,b)=>(a.order||0)-(b.order||0)).map(renderRow)}</div>})}
+          {tab==='store'&&!isMobile&&Object.entries(groupBy('store')).map(([store,list])=>{const groupTotal=list.reduce((s,it)=>s+totalCost(it),0);return <div key={store}><div className="group-header" style={{padding:'12px 14px',display:'flex',alignItems:'center',gap:8,minWidth:ROW_MIN_WIDTH,boxSizing:'border-box'}}><Tag label={store} color={resolveStoreColor(store==='Unassigned'?null:store)}/><span style={{color:'var(--tx-7d898e)',fontSize:12}}>{list.length} stavki</span><span style={{flex:1}}/><span style={{color:'var(--tx-4d5d63)',fontSize:12,fontWeight:650}}>{fmtEUR(groupTotal)}</span></div>{header}{list.sort((a,b)=>(a.order||0)-(b.order||0)).map(renderRow)}</div>})}
 
-          <div style={{display:'flex',alignItems:'center',padding:isMobile?'12px 12px':'12px 15px',borderTop:'1px solid #e5ebe7',gap:10,background:'#f7faf8',flexWrap:'wrap'}}>
-            <div style={{flex:1,fontSize:12,color:'#748187'}}>Preostalo <strong style={{color:'#17252b',fontSize:14}}>{fmtEUR(remainingTotal)}</strong></div>
-            <div style={{fontSize:12,color:'#748187'}}>Ukupno <strong style={{color:'#17252b',fontSize:14}}>{fmtEUR(grandTotal)}</strong></div>
+          <div style={{display:'flex',alignItems:'center',padding:isMobile?'12px 12px':'12px 15px',borderTop:'1px solid var(--bd-e5ebe7)',gap:10,background:'var(--bg-f7faf8)',flexWrap:'wrap'}}>
+            <div style={{flex:1,fontSize:12,color:'var(--tx-748187)'}}>Preostalo <strong style={{color:'var(--tx-17252b)',fontSize:14}}>{fmtEUR(remainingTotal)}</strong></div>
+            <div style={{fontSize:12,color:'var(--tx-748187)'}}>Ukupno <strong style={{color:'var(--tx-17252b)',fontSize:14}}>{fmtEUR(grandTotal)}</strong></div>
           </div>
         </div>
 
-        {Object.keys(storeTotals).length>=1&&<div className="panel secondary-panel"><div className="section-title" style={{display:'flex',alignItems:'center',gap:7}}><IconWallet/> <span>Trošak po prodavnici</span></div>{Object.entries(storeTotals).sort((a,b)=>b[1]-a[1]).map(([store,total])=>{const storeMeta=resolveStoreColor(store==='Unassigned'?null:store);return <div key={store} style={{display:'flex',alignItems:'center',gap:10,padding:'7px 0',fontSize:13}}><div style={{width:100}}><Tag label={store} color={storeMeta}/></div><div style={{flex:1,height:7,background:'#dfe7e3',borderRadius:99,overflow:'hidden'}}><div style={{height:'100%',width:`${grandTotal>0?(total/grandTotal)*100:0}%`,background:storeMeta?.bg||'#8FD8F7'}}/></div><span style={{color:'#17252b',minWidth:65,textAlign:'right',fontWeight:650}}>{fmtEUR(total)}</span></div>})}</div>}
+        {Object.keys(storeTotals).length>=1&&<div className="panel secondary-panel"><div className="section-title" style={{display:'flex',alignItems:'center',gap:7}}><IconWallet/> <span>Trošak po prodavnici</span></div>{Object.entries(storeTotals).sort((a,b)=>b[1]-a[1]).map(([store,total])=>{const storeMeta=resolveStoreColor(store==='Unassigned'?null:store);return <div key={store} style={{display:'flex',alignItems:'center',gap:10,padding:'7px 0',fontSize:13}}><div style={{width:100}}><Tag label={store} color={storeMeta}/></div><div style={{flex:1,height:7,background:'var(--bg-dfe7e3)',borderRadius:99,overflow:'hidden'}}><div style={{height:'100%',width:`${grandTotal>0?(total/grandTotal)*100:0}%`,background:storeMeta?.bg||'var(--bg-8fd8f7)'}}/></div><span style={{color:'var(--tx-17252b)',minWidth:65,textAlign:'right',fontWeight:650}}>{fmtEUR(total)}</span></div>})}</div>}
       </div>
 
       {toast && (
         <div
           style={{
             position: "fixed", left: "50%", bottom: "calc(90px + env(safe-area-inset-bottom))", transform: "translateX(-50%)",
-            background: "#1F7A52", color: "#fff", padding: "12px 16px", borderRadius: 10,
+            background: "var(--bg-1f7a52)", color: "var(--tx-ffffff)", padding: "12px 16px", borderRadius: 10,
             fontSize: 13.5, fontWeight: 600, lineHeight: 1.4, textAlign: "center",
             boxShadow: "0 8px 20px -8px rgba(15,34,43,0.4)", zIndex: 10001,
             maxWidth: "calc(100vw - 32px)", boxSizing: "border-box",
@@ -1888,7 +1898,7 @@ function SmartShoppingList() {
             <button
               type="button"
               onClick={() => { const f = toast.ponisti; setToast(null); if (toastTimer.current) clearTimeout(toastTimer.current); f(); }}
-              style={{ marginLeft: 12, background: "rgba(255,255,255,0.22)", color: "#fff", border: "1px solid rgba(255,255,255,0.5)", borderRadius: 8, padding: "5px 12px", fontWeight: 700, fontSize: 13, cursor: "pointer", fontFamily: "inherit", flexShrink: 0 }}
+              style={{ marginLeft: 12, background: "rgba(255,255,255,0.22)", color: "var(--tx-ffffff)", border: "1px solid rgba(255,255,255,0.5)", borderRadius: 8, padding: "5px 12px", fontWeight: 700, fontSize: 13, cursor: "pointer", fontFamily: "inherit", flexShrink: 0 }}
             >
               Poništi
             </button>

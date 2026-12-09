@@ -6,7 +6,8 @@
 <title>Kalkulator</title>
 <script>
   // Tema (svijetla je zadana, kao u cijelom Family Hubu) postavlja se prije iscrtavanja i prije nav-bar.js.
-  try { if (localStorage.getItem('kalk_theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}
+  document.documentElement.setAttribute('data-dark-ready', '');
+  try { if ((localStorage.getItem('fhTheme') || localStorage.getItem('kalk_theme')) === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}
 </script>
 <meta name="theme-color" content="#F5F3EE">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -53,7 +54,6 @@
 
 
 /* ---- Tamna tema (izgled samostalnog kalkulatora) ---- */
-:root{--nav-bg:#FAF8F4; --nav-line:#E6E1D8; --nav-text:#8A8578; --nav-active:#007991; --nav-active-bg:#DEE9E3; --nav-head:#0F222B}
 :root[data-theme="dark"]{
   --bg:#080d15; --bg2:#0b111a; --card:rgba(20,28,42,.82); --card-solid:#141c2a; --soft:rgba(148,163,184,.07);
   --line:rgba(148,163,184,.15); --line2:rgba(148,163,184,.28); --text:#eef2f8; --muted:#94a3b8; --faint:#64748b;
@@ -61,7 +61,6 @@
   --teal:#2dd4bf; --amber:#fbbf24; --green:#34d399; --red:#fb7185; --shadow:0 18px 45px -22px rgba(0,0,0,.8);
   --display:var(--app-font);
   --mono:ui-monospace,"SF Mono","Cascadia Mono","JetBrains Mono","Roboto Mono",Consolas,monospace;
-  --nav-bg:#0b111a; --nav-line:rgba(148,163,184,.18); --nav-text:#94a3b8; --nav-active:#34d399; --nav-active-bg:rgba(0,174,66,.14); --nav-head:#eef2f8;
   color-scheme:dark;
 }
 :root[data-theme="dark"] [data-dev="f1"]{--accent:#f4622c; --accent-text:#ff8a5c; --accent-soft:rgba(244,98,44,.15)}
@@ -82,14 +81,6 @@
 :root[data-theme="dark"] .trick .big-val strong{color:#34d399}
 :root[data-theme="dark"] .tag.x2d{background:rgba(0,174,66,.15); color:var(--green)}
 :root[data-theme="dark"] .tag.f1{background:rgba(244,98,44,.16); color:#f4793f}
-/* meni Family Huba prati temu kalkulatora */
-#fhNavTop,#fhNavBottom,#fhNavSide{background:var(--nav-bg) !important; border-color:var(--nav-line) !important}
-.fh-side-secondary{border-color:var(--nav-line) !important}
-.fh-tab,.fh-top-logout,.fh-top-backup,.fh-logout-btn{color:var(--nav-text) !important}
-.fh-tab.active,.fh-top-backup.active{color:var(--nav-active) !important; background:var(--nav-active-bg) !important}
-.fh-logout-btn:hover{background:var(--nav-active-bg) !important}
-.fh-top-title,.fh-side-title{color:var(--nav-head) !important}
-
 *{box-sizing:border-box; margin:0; padding:0}
 [hidden]{display:none !important}
 html{-webkit-text-size-adjust:100%}
@@ -1722,7 +1713,9 @@ function toast(msg, undo) {
 function setTheme(t) {
   document.documentElement.dataset.theme = t;
   try { localStorage.setItem('kalk_theme', t); } catch (e) {}
-  const mc = document.querySelector('meta[name="theme-color"]'); if (mc) mc.content = t === 'dark' ? '#080d15' : '#F5F3EE';
+  const mc = document.querySelector('meta[name="theme-color"]'); if (mc) mc.content = t === 'dark' ? '#0b1118' : '#F5F3EE';
+  try { localStorage.setItem('fhTheme', t); } catch (e) {}
+  try { window.dispatchEvent(new Event('fhthemechange')); } catch (e) {}
   DEVS.forEach(drawDonut);
 }
 function moveIndicator() {
@@ -1941,6 +1934,7 @@ function init() {
   let resizeTimer = 0;
   window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { moveIndicator(); DEVS.forEach(drawDonut); }, 100); });
   window.addEventListener('pagehide', () => DEVS.forEach(flushSettings));
+  window.addEventListener('fhthemechange', () => DEVS.forEach(drawDonut));
   document.addEventListener('change', ev => { const s = ev.target.dataset.s; if (s) flushSettings(s.split('.')[0]); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { moveIndicator(); DEVS.forEach(drawDonut); });
   showTab(lsGet('kalk_tab') || 'x2d');
@@ -1949,6 +1943,6 @@ function init() {
 }
 init();
 </script>
-<script src="nav-bar.js?v=20261208"></script>
+<script src="nav-bar.js?v=20261209"></script>
 </body>
 </html>
