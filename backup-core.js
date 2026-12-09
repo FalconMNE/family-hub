@@ -33,6 +33,9 @@
     { col: "raspored", id: "_predmeti" },
     { col: "raspored", id: "_dayColors" },
     { col: "raspored", id: "_childColors" },
+    // Kalkulator cijene. "neobavezan": ako pravilo pristupa za njega još nije objavljeno,
+    // ostatak backupa se i dalje pravi (svaka druga greška pri čitanju ga prekida).
+    { col: "kalkulator", id: "shared", neobavezan: true },
   ];
 
   // Rezervisani snimak koji se automatski napravi NEPOSREDNO PRIJE svakog vraćanja, da
@@ -67,6 +70,8 @@
     var kids = ["filip", "jaksa", "miljan", "relja"].filter(function (id) { return data["raspored/" + id]; });
     if (kids.length) parts.push("raspored (" + kids.length + "/4 djece)");
     if (data["water/data"]) parts.push("potrošnja vode");
+    var kalk = data["kalkulator/shared"];
+    if (kalk) parts.push("kalkulator (" + Object.keys(kalk.products || {}).length + " proizvoda)");
     return parts.join(", ");
   }
 
@@ -85,7 +90,7 @@
         var snap = await db.collection(d.col).doc(d.id).get();
         data[key] = snap.exists ? snap.data() : null;
       } catch (e) {
-        neuspjeli.push(key + " (" + opisGreske(e) + ")");
+        if (!(d.neobavezan && e && e.code === "permission-denied")) neuspjeli.push(key + " (" + opisGreske(e) + ")");
         data[key] = null;
       }
     }

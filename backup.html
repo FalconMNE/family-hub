@@ -105,7 +105,7 @@
 
     <div class="card">
       <h2>Ručni backup</h2>
-      <p class="desc">Preuzmi trenutno stanje (recepti, kupovina, raspored svih djece, potrošnja vode) kao jednu JSON datoteku na svoj telefon/računar. Dobro je uraditi ovo prije nego što uneseš veći broj recepata odjednom ili napraviš neku veću izmjenu.</p>
+      <p class="desc">Preuzmi trenutno stanje (recepti, kupovina, raspored svih djece, potrošnja vode, kalkulator) kao jednu JSON datoteku na svoj telefon/računar. Dobro je uraditi ovo prije nego što uneseš veći broj recepata odjednom ili napraviš neku veću izmjenu.</p>
       <div class="row">
         <button class="btn" id="downloadBtn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -133,8 +133,8 @@
   </div>
 </div>
 
-<script src="nav-bar.js?v=20260821"></script>
-<script src="backup-core.js?v=20260821"></script>
+<script src="nav-bar.js?v=20261208"></script>
+<script src="backup-core.js?v=20261208"></script>
 <script>
 // ==== Glavni projekat (isti login kao ostale stranice) ====
 const firebaseConfig = {
@@ -191,7 +191,7 @@ async function doRestore(dataObj, statusEl) {
   if (!dataObj) { setStatus(statusEl, "Snimak ne sadrži prepoznatljive podatke — ništa nije dirano.", "err"); return; }
   const summary = summarizeData(dataObj);
   const ok = window.confirm(
-    "Ovo će PREPISATI trenutne podatke (recepte, kupovinu, raspored, potrošnju vode) sadržajem: " +
+    "Ovo će PREPISATI trenutne podatke (recepte, kupovinu, raspored, potrošnju vode, kalkulator) sadržajem: " +
     summary + ".\n\nPrije toga se automatski pravi snimak trenutnog stanja, pa se ovo može poništiti. Nastaviti?"
   );
   if (!ok) return;

@@ -1,0 +1,1901 @@
+<!DOCTYPE html>
+<html lang="sr-Latn-ME">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kalkulator</title>
+<meta name="theme-color" content="#F5F3EE">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kalkulator">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png?v=7">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/icon-16.png?v=7">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png?v=7">
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+  // Isti projekat i ista provjera prijave kao na ostalim stranicama Family Huba.
+  if (window.firebase) {
+    firebase.initializeApp({
+      apiKey: "AIzaSyAK9h4XR4ozUsOvkqaVNOnn9PS5XOBizAg",
+      authDomain: "family-hub-m.firebaseapp.com",
+      projectId: "family-hub-m",
+      storageBucket: "family-hub-m.firebasestorage.app",
+      messagingSenderId: "267839729754",
+      appId: "1:267839729754:web:04625e020a8dcd2e0e6863"
+    });
+  }
+  window.fhLogout = function () {
+    firebase.auth().signOut().catch(function () {}).finally(function () {
+      window.location.href = "index.html?v=20261208";
+    });
+  };
+</script>
+<style>
+:root{
+  --bg:#F5F3EE; --bg2:#FAF8F4; --card:#FFFFFF; --card-solid:#FFFFFF; --soft:#FAF8F4;
+  --line:#E6E1D8; --line2:#CFC9BC; --text:#0F222B; --muted:#6F6A5E; --faint:#8A8578;
+  --field:#FAF8F4; --accent:#007991; --accent-text:#007991; --accent-soft:rgba(0,121,145,.12);
+  --teal:#007991; --amber:#A35F00; --green:#2E7D4F; --red:#B0524A; --shadow:0 10px 28px -18px rgba(15,34,43,.22);
+  --app-font:'Public Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+  --display:'Fraunces',Georgia,serif;
+  --mono:var(--app-font);
+  color-scheme:light;
+}
+[data-dev="f1"]{--accent:#BF5B2C; --accent-text:#A84C20; --accent-soft:rgba(191,91,44,.12)}
+
+*{box-sizing:border-box; margin:0; padding:0}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--app-font); background:var(--bg); color:var(--text); min-height:100vh; line-height:1.45; font-size:14px; font-variant-numeric:tabular-nums}
+button,input,select{font:inherit; color:inherit}
+button{cursor:pointer; background:none; border:0}
+::selection{background:#007991; color:#fff}
+:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+svg.ic{width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; flex:none}
+.wrap{max-width:1180px; margin:0 auto; padding-left:20px; padding-right:20px}
+
+/* Zaglavlje i tabovi */
+header{padding-top:10px}
+.top{display:flex; align-items:center; gap:14px; padding-top:14px; padding-bottom:14px}
+.brand{flex:1; min-width:0}
+.brand h1{font-family:var(--display); font-size:clamp(24px,4vw,30px); font-weight:700; letter-spacing:-.02em}
+.brand p{font-size:12px; color:var(--muted)}
+.icon-btn{width:38px; height:38px; border-radius:12px; display:grid; place-items:center; border:1px solid var(--line); background:var(--soft); transition:.2s}
+.icon-btn:hover{border-color:var(--line2); transform:translateY(-1px)}
+:root .i-sun{display:block} :root .i-moon{display:none}
+:root[data-theme="light"] .i-sun{display:none} :root[data-theme="light"] .i-moon{display:block}
+.tabs{display:flex; gap:4px; padding-bottom:10px; position:relative; overflow-x:auto; scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{position:relative; z-index:1; display:flex; align-items:center; gap:8px; padding:9px 15px; border-radius:12px;
+  font-weight:600; color:var(--muted); white-space:nowrap; transition:color .25s}
+.tab:hover{color:var(--text)}
+.tab[aria-selected="true"]{color:var(--text)}
+.tab small{font-weight:500; color:var(--faint)}
+.tab-ind{position:absolute; top:0; left:0; height:calc(100% - 10px); border-radius:12px; background:var(--card-solid);
+  border:1px solid var(--line2); box-shadow:var(--shadow); transition:transform .35s cubic-bezier(.3,.8,.3,1),width .35s cubic-bezier(.3,.8,.3,1)}
+
+main{padding-top:22px; padding-bottom:60px}
+.view{display:none}
+.view.on{display:block; animation:rise .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0; transform:translateY(12px)} to{opacity:1; transform:none}}
+
+/* Kartice */
+.card{background:var(--card); border:1px solid var(--line); border-radius:20px; padding:20px; box-shadow:var(--shadow); min-width:0}
+.card-h{display:flex; align-items:center; gap:11px; margin-bottom:16px; flex-wrap:wrap}
+.card-h h2{font-family:var(--display); font-size:17px; font-weight:700}
+.card-h p{font-size:12px; color:var(--muted)}
+.card-h .grow{flex:1; min-width:150px}
+.badge-ic{width:34px; height:34px; border-radius:11px; display:grid; place-items:center; background:var(--accent-soft); color:var(--accent-text); flex:none}
+.stack{display:flex; flex-direction:column; gap:18px; min-width:0}
+.stack>.card-h{margin-bottom:0}
+
+.kpis{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:18px}
+.kpi{position:relative; overflow:hidden; padding:17px 18px; transition:transform .25s,border-color .25s}
+.kpi:hover{transform:translateY(-3px); border-color:var(--line2)}
+.kpi .l{display:flex; align-items:center; gap:8px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.07em; color:var(--muted)}
+.kpi .l svg{color:var(--glow); width:16px; height:16px}
+.kpi .v{font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:clamp(19px,2.6vw,30px); font-weight:800; margin-top:7px; color:var(--glow); letter-spacing:-.03em; overflow-wrap:anywhere}
+.kpi .s{font-size:12px; color:var(--muted); margin-top:3px}
+.kpi.k-prod{--glow:var(--teal)} .kpi.k-sell{--glow:var(--amber)} .kpi.k-unit{--glow:var(--green)}
+.kpi.k-batch{background:linear-gradient(135deg,#007991,#0F4C5C); border-color:transparent; color:#fff; --glow:#fff}
+.kpi.k-batch .l,.kpi.k-batch .s{color:#E0F0F2} .kpi.k-batch .l svg{color:#fff}
+.kpi.loss .v{color:var(--red)} .kpi.k-batch.loss{background:linear-gradient(135deg,#B0524A,#7E342E)} .kpi.k-batch.loss .v{color:#fff}
+
+.cols{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:18px; align-items:start}
+
+/* Polja */
+.grid{display:grid; gap:12px; grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.span2{grid-column:1/-1}
+.f{display:flex; flex-direction:column; gap:5px; min-width:0}
+.f>span:not(.in),.lbl{font-size:12px; font-weight:600; color:var(--muted)}
+.in{position:relative; display:flex}
+input[type=text],input[type=search],select{
+  width:100%; min-width:0; height:42px; padding:0 12px; border-radius:12px; border:1px solid var(--line);
+  background:var(--field); font-weight:600; transition:border-color .2s,box-shadow .2s}
+input[inputmode=decimal]{font-family:var(--mono); font-variant-numeric:tabular-nums}
+input:focus,select:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
+input.bad{border-color:var(--red)}
+.in em{position:absolute; right:11px; top:50%; transform:translateY(-50%); font-style:normal; font-size:12px; color:var(--faint); pointer-events:none}
+.in.has-u input{padding-right:46px}
+.sub{padding:14px; border-radius:16px; background:var(--soft); border:1px solid var(--line); display:flex; flex-direction:column; gap:11px}
+.sub-h{display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; font-size:11px; font-weight:750; text-transform:uppercase; letter-spacing:.08em; color:var(--accent-text)}
+.sub-h span:last-child:not(:first-child){font-family:var(--mono); color:var(--muted); text-transform:none; letter-spacing:0; font-weight:600}
+.hint{font-size:12px; color:var(--muted)}
+.warn{font-size:12.5px; padding:11px 13px; border-radius:13px; background:rgba(251,191,36,.12); border:1px solid rgba(251,191,36,.3); color:var(--amber)}
+.warn.red{background:rgba(244,63,94,.12); border-color:rgba(244,63,94,.35); color:var(--red)}
+
+.seg{display:flex; gap:3px; padding:3px; border-radius:13px; background:var(--field); border:1px solid var(--line)}
+.seg label{flex:1; min-width:0; cursor:pointer}
+.seg input{position:absolute; opacity:0; width:1px; height:1px}
+.seg span{display:flex; align-items:center; justify-content:center; text-align:center; min-height:34px; padding:3px 8px; border-radius:10px; font-size:12.5px; font-weight:650; color:var(--muted); transition:.2s}
+.seg input:checked+span{background:var(--accent); color:#fff; box-shadow:0 5px 14px -6px var(--accent)}
+.seg input:focus-visible+span{outline:2px solid var(--accent-text)}
+
+.switch{display:flex; align-items:center; gap:10px; cursor:pointer; font-size:13px; font-weight:600}
+.switch input{appearance:none; -webkit-appearance:none; width:40px; height:23px; border-radius:99px; background:var(--line2); position:relative; cursor:pointer; transition:.25s; flex:none}
+.switch input::after{content:""; position:absolute; width:17px; height:17px; border-radius:50%; background:#fff; top:3px; left:3px; transition:.25s; box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.switch input:checked{background:var(--accent)} .switch input:checked::after{transform:translateX(17px)}
+
+input[type=range]{-webkit-appearance:none; appearance:none; width:100%; background:transparent; cursor:pointer; height:28px}
+input[type=range]::-webkit-slider-runnable-track{height:8px; border-radius:99px; background:linear-gradient(90deg,var(--accent) var(--p,0%),var(--line2) var(--p,0%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; width:22px; height:22px; margin-top:-7px; border-radius:50%; background:var(--accent); border:3px solid #fff; box-shadow:0 2px 8px rgba(0,0,0,.4); transition:transform .15s}
+input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.12)}
+input[type=range]::-moz-range-track{height:8px; border-radius:99px; background:var(--line2)}
+input[type=range]::-moz-range-progress{height:8px; border-radius:99px; background:var(--accent)}
+input[type=range]::-moz-range-thumb{width:16px; height:16px; border-radius:50%; background:var(--accent); border:3px solid #fff}
+.slider-row{display:grid; grid-template-columns:minmax(0,1fr) 112px; gap:12px; align-items:center}
+
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:38px; padding:0 14px; border-radius:12px; border:1px solid var(--line); background:var(--soft); font-weight:650; font-size:13px; transition:.2s}
+.btn:hover{border-color:var(--line2); transform:translateY(-1px)}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 70%,#000)); color:#fff; border-color:transparent; box-shadow:0 14px 28px -14px var(--accent)}
+.btn.big{min-height:50px; font-size:14px; flex:1}
+.btn.danger{color:var(--red)}
+.row{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+
+/* Rezultati */
+.stats{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+.stat{padding:12px 13px; border-radius:14px; background:var(--soft); border:1px solid var(--line)}
+.stat dt{font-size:11.5px; color:var(--muted); font-weight:600}
+.stat dd{font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:18px; font-weight:750; margin-top:2px; overflow-wrap:anywhere}
+.stat small{display:block; font-size:11px; color:var(--faint)}
+.neg{color:var(--red) !important} .pos{color:var(--green)}
+.donut-box{position:relative; width:min(240px,100%); aspect-ratio:1; margin:0 auto 16px}
+.donut-box canvas{width:100%; height:100%; display:block}
+.donut-mid{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; pointer-events:none; padding:0 38px}
+.donut-mid span{font-size:10.5px; text-transform:uppercase; letter-spacing:.09em; color:var(--faint); font-weight:700}
+.donut-mid strong{font-family:var(--mono); font-size:19px; overflow-wrap:anywhere}
+.donut-mid small{font-size:11.5px; color:var(--muted); font-family:var(--mono)}
+.hbar{display:flex; height:13px; border-radius:99px; overflow:hidden; background:var(--line); margin-bottom:12px}
+.hbar i{display:block; height:100%; transition:width .45s cubic-bezier(.3,.8,.3,1)}
+.lines{list-style:none}
+.lines li{display:grid; grid-template-columns:10px minmax(0,1fr) auto 52px; gap:10px; align-items:center; padding:7px 0; border-bottom:1px solid var(--line); transition:opacity .25s}
+.lines li:last-child{border-bottom:0; font-weight:800}
+.lines li.zero{opacity:.36}
+.lines i{width:10px; height:10px; border-radius:50%}
+.lines b,.lines em{font-family:var(--mono); font-variant-numeric:tabular-nums; font-style:normal; text-align:right}
+.lines em{font-size:11.5px; color:var(--faint)}
+.lines span small{color:var(--faint); font-size:11.5px; margin-left:5px}
+.trick{background:#E5F0ED; border-color:#BFD9D3}
+.trick h2{color:#005F72} .trick p{font-size:12.5px; color:#35505A}
+.trick .big-val{display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin:11px 0; padding:11px 14px; border-radius:13px; background:#fff; border:1px solid #CFE2DD}
+.trick .big-val strong{font-size:21px; color:#005F72}
+
+.chips{display:flex; gap:8px; flex-wrap:wrap}
+.chip{display:flex; align-items:center; gap:8px; max-width:100%; padding:8px 12px; border-radius:99px; border:1px solid var(--line); background:var(--soft); font-size:12.5px; font-weight:600; transition:.2s}
+.chip:hover{border-color:var(--accent); transform:translateY(-1px)}
+.chip span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.chip b{font-family:var(--mono); color:var(--amber)}
+
+/* Tabele */
+.table-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:15px}
+table{width:100%; border-collapse:collapse; font-size:13px}
+th{font-size:10.5px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); text-align:left; background:var(--soft); padding:11px 10px; white-space:nowrap}
+td{padding:11px 10px; border-top:1px solid var(--line); vertical-align:middle}
+.num{text-align:right; font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap}
+#list-body tr{cursor:pointer; transition:background .2s}
+#list-body tr:hover{background:var(--soft)}
+tfoot td{font-weight:800; background:var(--soft)}
+.pname{font-weight:700; overflow-wrap:anywhere}
+.meta{font-size:11.5px; color:var(--muted)}
+.tag{display:inline-block; padding:2px 8px; border-radius:99px; font-size:10.5px; font-weight:750; white-space:nowrap}
+.tag.x2d{background:rgba(0,121,145,.13); color:#00667A}
+.tag.f1{background:rgba(191,91,44,.14); color:#A84C20}
+.act{display:flex; gap:4px; justify-content:flex-end}
+.act button{width:32px; height:32px; border-radius:9px; display:grid; place-items:center; color:var(--faint); transition:.2s}
+.act button:hover{background:var(--soft); color:var(--text)}
+.act button.del:hover{color:var(--red); background:rgba(244,63,94,.12)}
+.empty{text-align:center; color:var(--muted); padding:34px 14px !important; cursor:default}
+.mat-table input{height:36px; padding:0 9px; font-size:13px}
+.mat-table th,.mat-table td{padding:8px 6px}
+.mat-table{min-width:520px}
+
+.toast{position:fixed; z-index:10000; right:18px; bottom:18px; left:auto; max-width:calc(100vw - 36px); display:flex; align-items:center; gap:12px; padding:12px 16px; border-radius:15px; background:#1e293b; color:#fff; border:1px solid #334155; box-shadow:0 20px 45px -15px rgba(0,0,0,.6); transform:translateY(30px); opacity:0; visibility:hidden; transition:.3s}
+.toast.show{transform:none; opacity:1; visibility:visible}
+.toast button{color:#6ee7b7; font-weight:800}
+.help-btn{height:38px; min-width:38px; padding:0 13px; display:flex; align-items:center; justify-content:center; gap:7px; border-radius:12px; border:1px solid var(--line); background:var(--soft); font-weight:650; font-size:13px; transition:.2s}
+.help-btn:hover{border-color:var(--line2); transform:translateY(-1px)}
+.help-btn[aria-pressed="true"]{background:#007991; border-color:#007991; color:#fff}
+.help{max-width:880px; margin:0 auto; gap:12px}
+.help details{padding:0}
+.help summary{cursor:pointer; list-style:none; display:flex; align-items:center; gap:12px; padding:16px 20px; font-weight:750; font-size:15px}
+.help summary::-webkit-details-marker{display:none}
+.help summary::after{content:"+"; margin-left:auto; font-size:22px; line-height:1; color:var(--faint); transition:transform .25s}
+.help details[open] summary::after{transform:rotate(45deg)}
+.help .body{padding:2px 20px 20px; overflow-wrap:anywhere}
+.help h3{font-size:12px; text-transform:uppercase; letter-spacing:.07em; color:var(--accent-text); margin:18px 0 6px}
+.help p{margin:8px 0}
+.help ul,.help ol{padding-left:20px; margin:8px 0}
+.help li{margin:5px 0}
+.help .formula{font-family:var(--mono); font-size:12.5px; padding:12px 14px; border-radius:13px; background:var(--soft); border:1px solid var(--line); line-height:1.8}
+.help table td:last-child{text-align:right; font-family:var(--mono); white-space:nowrap}
+#print-area{display:none}
+
+.loading{font-size:13px; color:#8A8578; margin-top:2px}
+.sync-error{margin-bottom:14px}
+@media (max-width:767px){
+  .toast{bottom:calc(78px + env(safe-area-inset-bottom)) !important}
+}
+@media (max-width:1100px){
+  .tab small{display:none}
+  .cols{grid-template-columns:minmax(0,1fr)}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .tab small,.brand p{display:none}
+  .list-table thead{display:none}
+  .list-table,.list-table tbody,.list-table tfoot,.list-table tr,.list-table td{display:block; width:100%}
+  .list-table tr{padding:10px 12px; border-top:1px solid var(--line)}
+  .list-table td{border:0; padding:3px 0; display:flex; justify-content:space-between; gap:12px; text-align:right; background:none}
+  .list-table td::before{content:attr(data-l); color:var(--muted); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; font-size:12px; font-weight:600; text-align:left}
+  .list-table td:first-child{display:block; text-align:left}
+  .list-table td:first-child::before{content:none}
+  .list-table td.empty{display:block; text-align:center}
+  .list-table tfoot td:empty{display:none}
+}
+@media (max-width:560px){
+  .wrap{padding-left:12px; padding-right:12px}
+  .help-btn span{display:none}
+  .help-btn{padding:0}
+  .help summary{padding:14px 15px; font-size:14px} .help .body{padding:2px 15px 16px}
+  .grid.name-qty{grid-template-columns:minmax(0,1fr) 100px}
+  .grid.mat{grid-template-columns:minmax(0,1fr)}
+  #view-list .grid{grid-template-columns:minmax(0,1fr)}
+  .mat-table{min-width:0}
+  .mat-table thead{display:none}
+  .mat-table,.mat-table tbody{display:block}
+  .mat-table tr{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.5fr); gap:6px; padding:10px 8px; border-top:1px solid var(--line)}
+  .mat-table td{display:block; border:0; padding:0; min-width:0}
+  .mat-table td[data-l]::before{content:attr(data-l); display:block; font-size:10.5px; font-weight:700; color:var(--muted)}
+  .mat-table td:first-child{grid-column:1/3; grid-row:1}
+  .mat-table td:last-child{grid-column:3; grid-row:1; align-self:center}
+  .mat-table td.empty{grid-column:1/-1}
+  .card{padding:15px; border-radius:17px}
+  .kpis{gap:9px} .kpi{padding:13px}
+  .kpi .l{font-size:10px; letter-spacing:.04em} .kpi .l svg{display:none}
+  .grid.g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tabs{gap:0; justify-content:space-between} .tab{padding:8px 7px; font-size:12px} .tab svg{display:none}
+  input[type=text],input[type=search],select{font-size:16px}
+  .slider-row{grid-template-columns:minmax(0,1fr) 98px}
+  .toast{left:12px; right:12px; bottom:12px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important; transition:none !important}}
+
+@media print{
+  @page{margin:14mm}
+  body{background:#fff !important; color:#000 !important}
+  html body{padding:0 !important}
+  header,main,.toast,#fhNavTop,#fhNavBottom,#fhNavSide{display:none !important}
+  #print-area{display:block; color:#000}
+  #print-area h1{font-size:22px; margin-bottom:3px}
+  #print-area p{font-size:11px; color:#555; margin-bottom:14px}
+  #print-area table{font-size:12px}
+  #print-area th{background:#eee !important; color:#000; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+  #print-area th,#print-area td{border:1px solid #bbb; padding:6px 8px}
+  #print-area tr{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 12 10 5 10-5M2 17l10 5 10-5"/></symbol>
+  <symbol id="i-printer3d" viewBox="0 0 24 24"><path d="M4 21V4h16v17M4 8h16M10 8v3l2 2 2-2V8M7 18h10"/></symbol>
+  <symbol id="i-laser" viewBox="0 0 24 24"><path d="M9 2h6v7l-3 3-3-3zM12 12v5M8 21l2.5-2.5M16 21l-2.5-2.5M5 17h3M16 17h3"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="i-factory" viewBox="0 0 24 24"><path d="M2 21V9l6 4V9l6 4V3h6l2 18zM7 17h.01M12 17h.01M17 17h.01"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><path d="M7 7h.01"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="m23 6-9.500 9.500-5-5L1 18M17 6h6v6"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M20 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V5M17 13h.01"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 16V8l-9-5-9 5v8l9 5zM3.300 7 12 12l8.700-5M12 22V12"/></symbol>
+  <symbol id="i-percent" viewBox="0 0 24 24"><path d="M19 5 5 19"/><circle cx="6.500" cy="6.500" r="2.500"/><circle cx="17.500" cy="17.500" r="2.500"/></symbol>
+  <symbol id="i-pie" viewBox="0 0 24 24"><path d="M21.200 15.900A10 10 0 1 1 8 2.800M22 12A10 10 0 0 0 12 2v10z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 2 5.500L19.500 10.500 14 12.500 12 18l-2-5.500L4.500 10.500 10 8.500zM19 17v4M17 19h4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9M16.500 3.500a2.100 2.100 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap top">
+    <div class="brand">
+      <h1>Kalkulator cijene</h1>
+      <p>3D štampa i laser: trošak izrade, prodajna cijena i neto zarada</p>
+      <div class="loading" id="loading">Učitavanje...</div>
+    </div>
+    <button class="help-btn" data-tab="help" title="Uputstvo za korišćenje" aria-label="Uputstvo za korišćenje" aria-pressed="false"><b aria-hidden="true">?</b><span>Uputstvo</span></button>
+  </div>
+  <nav class="wrap tabs" role="tablist">
+    <span class="tab-ind"></span>
+    <button class="tab" role="tab" data-tab="x2d"><svg class="ic"><use href="#i-printer3d"/></svg><span>Bambu Lab X2D <small>(3D štampa)</small></span></button>
+    <button class="tab" role="tab" data-tab="f1"><svg class="ic"><use href="#i-laser"/></svg><span>xTool F1 <small>(laser)</small></span></button>
+    <button class="tab" role="tab" data-tab="list"><svg class="ic"><use href="#i-list"/></svg><span>Cjenovnik <small>/ Sačuvano</small></span></button>
+    <button class="tab" role="tab" data-tab="set"><svg class="ic"><use href="#i-sliders"/></svg><span>Podešavanja</span></button>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="warn red sync-error" id="sync-error" role="alert" hidden></div>
+  <section class="view" id="view-x2d" data-dev="x2d" role="tabpanel"></section>
+  <section class="view" id="view-f1" data-dev="f1" role="tabpanel"></section>
+
+  <section class="view" id="view-list" role="tabpanel">
+    <div class="card stack">
+      <div class="card-h" style="margin:0">
+        <div class="badge-ic"><svg class="ic"><use href="#i-list"/></svg></div>
+        <div class="grow"><h2>Cjenovnik / sačuvani proizvodi</h2><p>Klik na red učitava proizvod u kalkulator. Cijene prate trenutna podešavanja.</p></div>
+        <div class="row">
+          <button class="btn primary" data-action="csv"><svg class="ic"><use href="#i-down"/></svg>Izvoz CSV</button>
+          <button class="btn" data-action="print"><svg class="ic"><use href="#i-print"/></svg>Ispis / PDF</button>
+          <button class="btn danger" data-action="clear-all"><svg class="ic"><use href="#i-x"/></svg>Obriši prikazane</button>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="seg" role="radiogroup" aria-label="Filter po uređaju">
+          <label><input type="radio" name="flt" value="all" checked><span>Svi</span></label>
+          <label><input type="radio" name="flt" value="x2d"><span>X2D</span></label>
+          <label><input type="radio" name="flt" value="f1"><span>xTool F1</span></label>
+        </div>
+        <input type="search" id="search" placeholder="Pretraga po nazivu…" aria-label="Pretraga po nazivu">
+      </div>
+      <label class="switch"><input type="checkbox" id="print-costs">Pri ispisu prikaži i troškove i zaradu (isključeno = cjenovnik za kupce)</label>
+      <div class="table-wrap">
+        <table class="list-table">
+          <thead><tr>
+            <th>Proizvod</th><th class="num">Kom</th><th class="num">Proizvodna</th><th class="num">Prodajna (s PDV)</th>
+            <th class="num">Bez PDV</th><th class="num">Neto / kom</th><th class="num">Neto serija</th><th></th>
+          </tr></thead>
+          <tbody id="list-body"></tbody>
+          <tfoot id="list-foot"></tfoot>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-set" role="tabpanel"></section>
+
+  <section class="view" id="view-help" role="tabpanel">
+    <div class="stack help">
+      <div class="card-h">
+        <div class="badge-ic"><svg class="ic"><use href="#i-list"/></svg></div>
+        <div class="grow"><h2>Uputstvo za korišćenje</h2><p>Klikni na naslov da otvoriš poglavlje.</p></div>
+        <button class="btn" data-tab="x2d">← Na kalkulator</button>
+      </div>
+      <details class="card" open>
+        <summary>1. Brzi početak (prva upotreba)</summary>
+        <div class="body">
+
+<ol>
+<li>Otvori <strong>Podešavanja</strong> i upiši svoje cijene: struju, radni sat, amortizaciju i cijene filamenta po kg.</li>
+<li>Otvori tab uređaja: <strong>Bambu Lab X2D</strong> ili <strong>xTool F1</strong>.</li>
+<li>Klikni <strong>Očisti</strong> da obrišeš primjer, pa upiši podatke o svom proizvodu.</li>
+<li>U dijelu <strong>Prodaja i marža</strong> izaberi kako određuješ zaradu.</li>
+<li>Pogledaj rezultat i klikni <strong>Sačuvaj proizvod</strong>.</li>
+<li>Proizvodi i podešavanja čuvaju se u Family Hubu i isti su na svim uređajima.</li>
+</ol>
+        </div>
+      </details>
+      <details class="card">
+        <summary>2. Opšta pravila unosa</summary>
+        <div class="body">
+
+<ul>
+<li>Sva polja su opcionalna. Prazno polje računa se kao 0 i ta stavka se preskače.</li>
+<li>Izuzetak: prazna <strong>količina</strong>, <strong>komada na ploči</strong>, <strong>broj prolaza</strong> i <strong>faktor</strong> računaju se kao 1.</li>
+<li>Decimale možeš pisati sa zarezom ili tačkom: 12,50 ili 12.50.</li>
+<li>Crven okvir znači da unos nije ispravan broj (slova ili minus). Takvo polje računa se kao 0, a faktor kao 1.</li>
+<li><strong>Primjer</strong> popunjava polja probnim podacima, a <strong>Očisti</strong> ih vraća na početno stanje.</li>
+<li>Ono što upisuješ u kalkulator, a još nijesi sačuvao, pamti se samo na tom uređaju.</li>
+<li>Za čuvanje izmjena treba internet. Dok na vrhu piše „Učitavanje...“, čuvanje nije moguće.</li>
+</ul>
+        </div>
+      </details>
+      <details class="card">
+        <summary>3. Kalkulator Bambu Lab X2D (3D štampa)</summary>
+        <div class="body">
+
+<p>Težinu i vrijeme prepiši iz Bambu Studija, iz prozora <em>Slicing Result</em>, poslije komande Slice.</p>
+<ul>
+<li><strong>Naziv i količina:</strong> ime proizvoda i broj komada u seriji.</li>
+<li><strong>Materijal 1:</strong> izaberi filament i upiši težinu u gramima.</li>
+<li><strong>Materijal 2 / potpora:</strong> samo ako koristiš drugi filament. Ako je potpora od istog materijala, uračunaj je u težinu materijala 1.</li>
+<li><strong>Sati i minuti:</strong> vrijeme štampe.</li>
+<li><strong>Komada na ploči:</strong> ako štampaš više komada odjednom, upiši koliko ih je. Tada težinu i vrijeme upisuješ za cijelu ploču, a kalkulator ih dijeli po komadu.</li>
+<li><strong>Pakovanje / dodaci:</strong> kutija, kesa, magneti, šrafovi i slično, po komadu.</li>
+<li><strong>Ručni rad:</strong> minuti po komadu za skidanje potpora, čišćenje i pakovanje.</li>
+</ul>
+<h3>Cijena po kg za Bambu Studio</h3>
+<p>Zelena kartica daje cijenu filamenta u koju su uračunati škart, struja i amortizacija. Ako je upišeš kao cijenu filamenta u Bambu Studiju, polje <em>Cost</em> pokazuje te troškove za taj model. Ne uključuje rad, pakovanje ni rizik. Za drugi model vrijednost je drugačija.</p>
+<p>Tu efektivnu cijenu <strong>nemoj</strong> upisivati u tabelu materijala ovog kalkulatora, jer bi se struja i amortizacija računale dva puta.</p>
+        </div>
+      </details>
+      <details class="card">
+        <summary>4. Kalkulator xTool F1 (laser)</summary>
+        <div class="body">
+
+<ul>
+<li><strong>Tip lasera:</strong> diodni 10 W, infracrveni (IR) 2 W ili oba. Kod „Oba“ upisuješ posebno vrijeme za svaki.</li>
+<li><strong>Broj prolaza:</strong> kada je uključeno „Vrijeme je za 1 prolaz“, vrijeme se množi brojem prolaza. Isključi ako upisano vrijeme već sadrži sve prolaze.</li>
+<li><strong>Snaga iz zida (W):</strong> prosječna potrošnja uređaja. Važi za sve xTool proizvode.</li>
+<li><strong>Materijal po komadu:</strong> upiši cijenu jednog komada (npr. gotov privjesak).</li>
+<li><strong>Materijal po ploči:</strong> upiši cijenu ploče i koliko komada dobijaš iz nje.</li>
+<li><strong>Materijal po površini:</strong> upiši cijenu po m² i širinu i visinu komada u milimetrima.</li>
+<li><strong>Priprema:</strong> dizajn, postavljanje i fokus. „Po seriji“ dijeli to vrijeme na sve komade, a „Po komadu“ ga računa za svaki.</li>
+<li><strong>Rotacioni nastavak i filter / odsis:</strong> uključi ako ih koristiš. Njihova potrošnja i habanje zadaju se u Podešavanjima.</li>
+</ul>
+        </div>
+      </details>
+      <details class="card">
+        <summary>5. Prodaja i marža</summary>
+        <div class="body">
+
+<ul>
+<li><strong>Rizik neuspjeha %:</strong> rezerva za propale otiske ili radove, računa se na sve troškove izrade.</li>
+<li><strong>PDV %:</strong> upiši samo ako ga obračunavaš.</li>
+<li><strong>Provizija platforme %:</strong> koliko uzima Etsy, OLX i slično od naplaćene cijene.</li>
+<li><strong>Dostava:</strong> po komadu. Ako plaćaš ti, ulazi u trošak. Ako plaća kupac, ne utiče na zaradu, a provizija na dostavu se ne računa.</li>
+<li><strong>Popust:</strong> u procentima ili eurima. Skida se sa preporučene cijene i smanjuje zaradu.</li>
+</ul>
+<h3>Tri načina određivanja marže</h3>
+<ul>
+<li><strong>Faktor:</strong> proizvodna cijena × faktor, npr. 2,20. Provizija i tvoja dostava idu iz zarade.</li>
+<li><strong>Marža %:</strong> koliki dio prodajne cijene bez PDV-a treba da ostane kao neto zarada.</li>
+<li><strong>Zarada €:</strong> koliko eura neto želiš po komadu.</li>
+</ul>
+<p>Vrijednost mijenjaš klizačem ili upisom u polje pored njega. Veće vrijednosti od kraja klizača možeš upisati ručno.</p>
+<h3>Zaokruživanje</h3>
+<p>Cijena se zaokružuje uvijek naviše: na X,90, X,99, na pola eura ili na cijeli euro. Popust se skida poslije zaokruživanja.</p>
+        </div>
+      </details>
+      <details class="card">
+        <summary>6. Šta znače rezultati</summary>
+        <div class="body">
+
+<ul>
+<li><strong>Proizvodna cijena:</strong> koliko te komad košta, zajedno s rizikom.</li>
+<li><strong>Prodajna cijena:</strong> koliko kupac plaća za proizvod, sa PDV-om i poslije popusta.</li>
+<li><strong>Bruto zarada:</strong> prodajna cijena bez PDV-a minus direktni troškovi izrade.</li>
+<li><strong>Neto zarada:</strong> ono što ostaje poslije PDV-a, provizije, rizika, popusta i dostave koju plaćaš. Porez na dobit ili dohodak nije uračunat.</li>
+<li><strong>Neto za seriju:</strong> neto zarada po komadu × količina.</li>
+<li><strong>Minimalna prodajna cijena:</strong> ispod nje prodaješ s gubitkom.</li>
+<li><strong>Tačka pokrića:</strong> koliko komada iz serije moraš prodati da vratiš trošak cijele serije.</li>
+<li><strong>Struktura cijene:</strong> pređi mišem ili dodirni dio kruga da vidiš iznos i procenat. Stavke od 0 € su zasivljene.</li>
+</ul>
+<p>Crveno upozorenje znači da prodaješ s gubitkom ili da traženu maržu nije moguće postići.</p>
+        </div>
+      </details>
+      <details class="card">
+        <summary>7. Cjenovnik i sačuvani proizvodi</summary>
+        <div class="body">
+
+<ul>
+<li><strong>Sačuvaj proizvod</strong> dodaje proizvod u cjenovnik.</li>
+<li>Klik na red učitava proizvod u kalkulator. Poslije izmjene klikni <strong>Sačuvaj izmjene</strong> ili <strong>Sačuvaj kao novi</strong>.</li>
+<li>Olovka mijenja naziv (Enter potvrđuje, Esc odustaje). <strong>X</strong> briše, a kratko poslije toga možeš kliknuti <strong>Vrati</strong>.</li>
+<li>Filter <strong>Svi / X2D / xTool F1</strong> i pretraga po nazivu sužavaju listu.</li>
+<li><strong>Izvoz CSV</strong> i <strong>Ispis / PDF</strong> obuhvataju samo prikazane proizvode.</li>
+<li>Za PDF u prozoru za štampu izaberi „Save as PDF“ / „Sačuvaj kao PDF“.</li>
+<li>Ispis je bez troškova i zarade, pa ga možeš dati kupcu. Uključi prekidač ako ti treba interni primjerak.</li>
+<li><strong>Obriši prikazane</strong> briše sve što je trenutno u listi, uz potvrdu.</li>
+<li>Kada promijeniš cijene u Podešavanjima, preračunavaju se i ranije sačuvani proizvodi.</li>
+</ul>
+        </div>
+      </details>
+      <details class="card">
+        <summary>8. Podešavanja i mjerenje potrošnje</summary>
+        <div class="body">
+
+<ul>
+<li>Bambu i xTool imaju odvojena podešavanja. Izmjene se čuvaju same.</li>
+<li><strong>Materijali:</strong> mijenjaj naziv, €/kg, kW i napomenu o komori. Možeš dodati novi ili obrisati postojeći.</li>
+<li><strong>Škart %:</strong> dodatak na materijal za otpad.</li>
+<li><strong>Amortizacija X2D:</strong> cijena štampača ÷ očekivani radni sati.</li>
+<li><strong>Amortizacija xTool:</strong> upiši cijenu uređaja i radne sate, a kalkulator sam dijeli. Pretpostavka je oko 10.000 h za diodni modul.</li>
+<li><strong>Resetuj</strong> vraća početna podešavanja tog uređaja, a proizvode ne briše.</li>
+</ul>
+<h3>Kako izmjeriti snagu</h3>
+<p>Priključi uređaj preko mjerača potrošnje na utičnici i pusti tipičan posao. Potrošene kWh podijeli sa satima rada i dobijaš prosječne kW. Za xTool taj broj pomnoži sa 1000 da dobiješ W.</p>
+<p>Primjer: 1,2 kWh za 8 sati = 0,15 kW = 150 W.</p>
+<p>Za PLA se komora ne grije. Početne vrijednosti snage su procjene.</p>
+        </div>
+      </details>
+      <details class="card">
+        <summary>9. Sinhronizacija i backup</summary>
+        <div class="body">
+<p>Sačuvani proizvodi i podešavanja nalaze se u Firebase bazi Family Huba, pa ih vidiš na telefonu i na računaru. Pristup imaju samo roditeljski nalozi.</p>
+<ul>
+<li><strong>Backup Family Huba</strong> obuhvata i kalkulator.</li>
+<li>U Podešavanjima možeš posebno izvesti ili uvesti samo kalkulator (JSON).</li>
+<li>Tako prenosiš i podatke iz ranijeg samostalnog fajla: tamo <strong>Izvezi backup</strong>, ovdje <strong>Uvezi backup</strong>.</li>
+</ul>
+<p>Uvoz <strong>zamjenjuje</strong> sve proizvode i podešavanja kalkulatora, na svim uređajima.</p>
+        </div>
+      </details>
+      <details class="card">
+        <summary>10. Kako se računa (formule i primjer)</summary>
+        <div class="body">
+
+<div class="formula">
+Materijal = težina (g) ÷ 1000 × €/kg × (1 + škart)<br>
+Struja = sati × kW × €/kWh<br>
+Amortizacija = sati × €/h<br>
+Rad = minuti ÷ 60 × radni sat<br>
+Direktni troškovi = materijal + struja + amortizacija + rad + pakovanje<br>
+(xTool: + priprema + habanje dodataka)<br>
+Proizvodna = direktni troškovi × (1 + rizik)<br>
+Neto = naplaćeno ÷ (1 + PDV) − naplaćeno × provizija − proizvodna − moja dostava
+</div>
+<h3>Primjer uz početna podešavanja</h3>
+<p>175,16 g PLA po 18 €/kg, 8 h 21 min, 0,15 kW, struja 0,12 €/kWh, amortizacija 0,15 €/h, rad 15 min po 8 €/h, pakovanje 0,50 €, škart 5%:</p>
+<div class="table-wrap"><table><tbody>
+<tr><td>Filament sa škartom</td><td>3,31 €</td></tr>
+<tr><td>Struja</td><td>0,15 €</td></tr>
+<tr><td>Amortizacija</td><td>1,25 €</td></tr>
+<tr><td>Ručni rad</td><td>2,00 €</td></tr>
+<tr><td>Pakovanje</td><td>0,50 €</td></tr>
+<tr><td><strong>Proizvodna cijena</strong></td><td><strong>7,21 €</strong></td></tr>
+<tr><td>Prodajna (faktor 2,20)</td><td>15,87 €</td></tr>
+<tr><td>Neto zarada</td><td>8,66 €</td></tr>
+</tbody></table></div>
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <svg class="ic" style="color:#34d399"><use href="#i-check"/></svg><span id="toast-msg"></span>
+  <button type="button" id="toast-undo" hidden>Vrati</button>
+</div>
+<div id="print-area"></div>
+<input type="file" id="import-file" accept=".json,application/json" hidden>
+<script>
+'use strict';
+/* ============================================================
+   1. PODRAZUMIJEVANI PODACI
+   ============================================================ */
+const DEFAULT_SETTINGS = {
+  x2d: {
+    elecPrice: 0.12, depreciation: 0.15, laborRate: 8, wastePct: 5,
+    materials: [
+      { id: 'pla',       name: 'PLA Standard',               price: 18, kw: 0.15, chamber: 'Ne grije se' },
+      { id: 'pla_matte', name: 'PLA Matte / Silk',           price: 21, kw: 0.15, chamber: 'Ne grije se' },
+      { id: 'petg',      name: 'PETG',                       price: 20, kw: 0.18, chamber: 'Ne / niska' },
+      { id: 'abs_asa',   name: 'ABS / ASA (grijana komora)', price: 24, kw: 0.30, chamber: 'Da (60 °C)' },
+      { id: 'tpu',       name: 'TPU (fleksibilni)',          price: 28, kw: 0.15, chamber: 'Ne grije se' },
+      { id: 'pacf',      name: 'PA-CF / PET-CF (karbon)',    price: 55, kw: 0.32, chamber: 'Da (65 °C)' },
+      { id: 'support',   name: 'Support filament (potpora)', price: 35, kw: 0.16, chamber: 'Po potrebi' }
+    ]
+  },
+  f1: {
+    elecPrice: 0.12, laborRate: 8, wastePct: 5,
+    devicePrice: 1200, deviceHours: 10000,
+    wDiode: 80, wIr: 70,
+    rotaryW: 5, rotaryRate: 0.03, filterW: 40, filterRate: 0.10
+  }
+};
+
+const COMMON_BLANK = {
+  name: '', qty: '1', risk: '', vat: '', fee: '', ship: '', shipBy: 'buyer', disc: '', discType: 'pct',
+  mode: 'factor', factor: '2,20', marginPct: '50', fixed: '5', round: false, roundType: 'x90',
+  extras: '', laborMins: ''
+};
+const BLANK = {
+  x2d: Object.assign({}, COMMON_BLANK, { mat1: 'pla', w1: '', mat2: 'none', w2: '', perPlate: '', hours: '', mins: '' }),
+  f1: Object.assign({}, COMMON_BLANK, {
+    laser: 'diode', dH: '', dM: '', iH: '', iM: '', passes: '1', perPass: true,
+    matName: '', priceMode: 'piece', matPrice: '', perSheet: '', areaW: '', areaH: '',
+    prep: '', prepPer: 'series', rotary: false, filter: false
+  })
+};
+const EXAMPLE = {
+  x2d: Object.assign({}, BLANK.x2d, { name: 'Model sa slike (Primjer 1)', w1: '175,16', hours: '8', mins: '21', extras: '0,50', laborMins: '15' }),
+  f1: Object.assign({}, BLANK.f1, {
+    name: 'Gravirani privjesak (primjer)', qty: '10', dM: '6', matName: 'Drveni privjesak', matPrice: '0,80',
+    prep: '15', extras: '0,20', laborMins: '3', factor: '2,50'
+  })
+};
+
+const MODES = {
+  factor:    { key: 'factor',    min: 1, max: 5,  step: 0.05, unit: '×', title: 'Faktor' },
+  margin:    { key: 'marginPct', min: 0, max: 90, step: 1,    unit: '%', title: 'Marža' },
+  fixed:     { key: 'fixed',     min: 0, max: 50, step: 0.5,  unit: '€', title: 'Zarada' }
+};
+const DEV_NAME = { x2d: 'Bambu Lab X2D', f1: 'xTool F1' };
+const DEVS = ['x2d', 'f1'];
+
+/* ============================================================
+   2. POMOĆNE FUNKCIJE
+   ============================================================ */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const clone = o => JSON.parse(JSON.stringify(o));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const icon = n => `<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+
+// Prima i "12,50" i "12.50" i "1.234,50". Sve neispravno, negativno ili prazno vraća NaN.
+function parseNum(v) {
+  if (typeof v === 'number') return Number.isFinite(v) && v >= 0 ? v : NaN;
+  let s = String(v == null ? '' : v).replace(/\s/g, '');
+  if (s === '') return NaN;
+  if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.');
+  if (!/^(\d+\.?\d*|\.\d+)$/.test(s)) return NaN;
+  return Number(s);
+}
+// Prazno ili neispravno = 0 (stavka se preskače). Gornja granica sprečava Infinity.
+function num(v) { const n = parseNum(v); return Number.isFinite(n) ? Math.min(n, 1e9) : 0; }
+// Za polja gdje 0 nema smisla (količina, komada na ploči, prolazi).
+const atLeastOne = v => Math.max(1, Math.round(num(v)) || 1);
+const safe = v => Number.isFinite(v) ? v : 0;
+
+const nf2 = new Intl.NumberFormat('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const fmtNum = (v, d = 2) => new Intl.NumberFormat('de-DE', { minimumFractionDigits: 0, maximumFractionDigits: d }).format(safe(v));
+const clean0 = v => Math.abs(safe(v)) < 0.005 ? 0 : v;
+const fmtEur = v => v === null ? '—' : nf2.format(clean0(v)) + ' €';
+const fmtIn = v => v === '' || v == null ? '' : String(v).replace('.', ',');
+function fmtTime(hours) {
+  const total = Math.round(safe(hours) * 60);
+  if (total === 0 && hours > 0) return '< 1 min';
+  const h = Math.floor(total / 60), m = total % 60;
+  return h ? `${h} h ${m} min` : `${m} min`;
+}
+const newId = () => 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+/* ============================================================
+   3. TRAJNO ČUVANJE (localStorage) I PROVJERA PODATAKA
+   ============================================================ */
+function lsGet(key) { try { const s = localStorage.getItem(key); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
+function lsSet(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
+const isObj = o => o !== null && typeof o === 'object' && !Array.isArray(o);
+const str = (v, max = 120) => (typeof v === 'string' || typeof v === 'number') ? String(v).slice(0, max) : '';
+const numOrBlank = v => (v === '' || v == null) ? '' : num(v);
+
+function sanitizeMaterial(m, i) {
+  const id = str(m && m.id, 60);
+  return {
+    id: /^[\w-]+$/.test(id) && id !== 'none' ? id : 'm' + i + Date.now().toString(36),
+    name: str(m && m.name, 60), price: numOrBlank(m && m.price), kw: numOrBlank(m && m.kw), chamber: str(m && m.chamber, 40)
+  };
+}
+function sanitizeSettings(raw) {
+  const out = clone(DEFAULT_SETTINGS);
+  DEVS.forEach(dev => {
+    const src = isObj(raw) && isObj(raw[dev]) ? raw[dev] : {};
+    Object.keys(out[dev]).forEach(k => {
+      if (k === 'materials') { if (Array.isArray(src.materials)) out.x2d.materials = src.materials.filter(isObj).map(sanitizeMaterial); }
+      else if (k in src) out[dev][k] = numOrBlank(src[k]);
+    });
+  });
+  return out;
+}
+function sanitizeInputs(dev, raw) {
+  const out = clone(BLANK[dev]);
+  if (!isObj(raw)) return out;
+  Object.keys(out).forEach(k => {
+    if (!(k in raw)) return;
+    out[k] = typeof out[k] === 'boolean' ? raw[k] === true : str(raw[k]);
+  });
+  const allowed = { shipBy: ['buyer', 'me'], discType: ['pct', 'eur'], mode: ['factor', 'margin', 'fixed'], roundType: ['x90', 'x99', 'x50', 'eur'], laser: ['diode', 'ir', 'both'], priceMode: ['piece', 'sheet', 'area'], prepPer: ['series', 'piece'] };
+  Object.keys(allowed).forEach(k => { if (k in out && !allowed[k].includes(out[k])) out[k] = BLANK[dev][k]; });
+  return out;
+}
+function sanitizeSnap(s) {
+  const out = {};
+  if (isObj(s)) ['mat1', 'mat2'].forEach(k => { if (isObj(s[k])) out[k] = sanitizeMaterial(s[k], 0); });
+  return out;
+}
+function sanitizeProducts(dev, list) {
+  if (!Array.isArray(list)) return [];
+  const seen = new Set();
+  const now = Date.now();
+  return list.filter(isObj).map((p, i) => {
+    let id = str(p.id, 40);
+    if (!/^[\w-]+$/.test(id) || seen.has(id)) id = newId();
+    seen.add(id);
+    const inputs = sanitizeInputs(dev, p.inputs);
+    inputs.name = str(p.name) || inputs.name;
+    return { id, device: dev, name: inputs.name || 'Bez naziva', inputs, snap: sanitizeSnap(p.snap), ts: Number.isFinite(p.ts) ? p.ts : now - i };
+  });
+}
+// Preuzimanje podataka iz stare verzije (Bambu-Lab-X2D-Kalkulator.html).
+function migrateOldProducts(list) {
+  if (!Array.isArray(list)) return null;
+  return list.filter(isObj).map(p => ({
+    id: 'old' + str(p.id, 20), name: str(p.name),
+    inputs: {
+      name: str(p.name), qty: fmtIn(p.qty), mat1: str(p.mat1), w1: fmtIn(p.weight1), mat2: str(p.mat2 || 'none'), w2: fmtIn(p.weight2),
+      hours: fmtIn(p.hours), mins: fmtIn(p.mins), extras: fmtIn(p.extras), laborMins: fmtIn(p.laborMins), mode: 'factor', factor: fmtIn(p.markup)
+    }
+  }));
+}
+
+let settings = clone(DEFAULT_SETTINGS), products = { x2d: [], f1: [] }, drafts;
+const editing = { x2d: null, f1: null };
+const draftSnap = { x2d: {}, f1: {} };
+
+// U pregledaču ostaje samo ono što se upravo kuca. Sve sačuvano je u Firestoreu.
+function loadState() {
+  const d = lsGet('kalk_drafts');
+  drafts = {};
+  DEVS.forEach(dev => {
+    drafts[dev] = isObj(d) && isObj(d[dev]) ? sanitizeInputs(dev, d[dev]) : clone(EXAMPLE[dev]);
+    draftSnap[dev] = sanitizeSnap(isObj(d) && isObj(d.snap) ? d.snap[dev] : null);
+  });
+}
+const saveDrafts = () => lsSet('kalk_drafts', { x2d: drafts.x2d, f1: drafts.f1, snap: draftSnap });
+
+/* ---------- Firestore: dokument kalkulator/shared ----------
+   products: { <id>: JSON tekst proizvoda }, settings: { x2d: JSON tekst, f1: JSON tekst }.
+   Upisuje se samo ono što se promijenilo, pa dva uređaja ne prepisuju jedan drugome cijeli cjenovnik. */
+const cloud = { ready: false, ref: null, products: {}, settings: {}, timers: {}, last: '' };
+DEVS.forEach(d => { cloud.settings[d] = JSON.stringify(settings[d]); });
+const packProduct = p => JSON.stringify({ device: p.device, name: p.name, inputs: p.inputs, snap: p.snap, ts: p.ts });
+const sortProducts = () => DEVS.forEach(d => products[d].sort((a, b) => b.ts - a.ts));
+
+function cloudError(e) {
+  const box = $('#sync-error');
+  box.textContent = e && e.code === 'permission-denied'
+    ? 'Baza ne dozvoljava pristup kalkulatoru. U Firebase konzoli dodaj pravilo za „kalkulator“, pa osvježi stranicu. Računanje radi, ali se ništa ne čuva.'
+    : 'Veza s bazom nije uspjela (' + ((e && (e.code || e.message)) || 'greška') + '). Provjeri internet i osvježi stranicu.';
+  box.hidden = false;
+  $('#loading').hidden = true;
+}
+function cloudWrite(data) { cloud.ref.set(data, { merge: true }).catch(cloudError); }
+
+function saveProducts() {
+  if (!cloud.ready) return;
+  const now = {}, patch = {};
+  DEVS.forEach(d => products[d].forEach(p => { now[p.id] = packProduct(p); }));
+  Object.keys(now).forEach(id => { if (cloud.products[id] !== now[id]) patch[id] = now[id]; });
+  Object.keys(cloud.products).forEach(id => { if (!(id in now)) patch[id] = firebase.firestore.FieldValue.delete(); });
+  if (!Object.keys(patch).length) return;
+  cloud.products = now;
+  cloudWrite({ products: patch });
+}
+// Kratka odgoda da se ne upisuje u bazu pri svakom pritisku tastera.
+function saveSettings() {
+  if (!cloud.ready) return;
+  DEVS.forEach(dev => {
+    if (JSON.stringify(settings[dev]) === cloud.settings[dev]) return;
+    clearTimeout(cloud.timers[dev]);
+    cloud.timers[dev] = setTimeout(() => flushSettings(dev), 500);
+  });
+}
+function flushSettings(dev) {
+  clearTimeout(cloud.timers[dev]);
+  if (!cloud.ready) return;
+  const text = JSON.stringify(settings[dev]);
+  if (text === cloud.settings[dev]) return;
+  cloud.settings[dev] = text;
+  cloudWrite({ settings: { [dev]: text } });
+}
+
+function applyRemote(data) {
+  const map = isObj(data.products) ? data.products : {};
+  const lists = { x2d: [], f1: [] }, known = {};
+  Object.keys(map).forEach(id => {
+    try {
+      const raw = JSON.parse(map[id]);
+      if (!DEVS.includes(raw.device) || !/^[\w-]+$/.test(id)) return;
+      const p = sanitizeProducts(raw.device, [Object.assign(raw, { id })])[0];
+      lists[p.device].push(p);
+      known[id] = packProduct(p);
+    } catch (e) { /* neispravan zapis se preskače i ne dira */ }
+  });
+  products = lists;
+  cloud.products = known;
+  sortProducts();
+
+  const stored = isObj(data.settings) ? data.settings : {}, raw = {};
+  DEVS.forEach(d => { try { if (stored[d]) raw[d] = JSON.parse(stored[d]); } catch (e) {} });
+  const remote = sanitizeSettings(raw);
+  DEVS.forEach(d => {
+    const unsaved = JSON.stringify(settings[d]) !== cloud.settings[d];   // upravo se mijenja na ovom uređaju
+    cloud.settings[d] = JSON.stringify(remote[d]);
+    if (!unsaved) settings[d] = remote[d];
+  });
+}
+
+function refreshAll() {
+  DEVS.forEach(d => { if (editing[d] && !products[d].some(p => p.id === editing[d])) editing[d] = null; });
+  if (!document.activeElement || !document.activeElement.closest('#mat-body')) renderMaterialsTable();
+  writeSettingInputs(document.activeElement);
+  fillMaterialSelects();
+  DEVS.forEach(d => { recalc(d); renderChips(d); });
+  if (!renaming) renderList();
+}
+
+function setLocked(locked) {
+  $$('[data-s]').forEach(el => { el.disabled = locked; });
+  $('#view-set').inert = locked;
+  $('#loading').hidden = !locked;
+}
+
+function startSync() {
+  cloud.ref = firebase.firestore().collection('kalkulator').doc('shared');
+  cloud.ref.onSnapshot({ includeMetadataChanges: true }, snap => {
+    // Prazan odgovor iz keša (npr. bez interneta) ne znači da je baza prazna.
+    if (!cloud.ready && snap.metadata.fromCache && !snap.exists) return;
+    const data = snap.exists ? snap.data() : {};
+    const text = JSON.stringify(data);
+    if (cloud.ready && text === cloud.last) return;
+    cloud.last = text;
+    applyRemote(data);
+    if (!cloud.ready) { cloud.ready = true; setLocked(false); }
+    $('#sync-error').hidden = true;
+    refreshAll();
+  }, cloudError);
+}
+
+function startAuth() {
+  if (!window.firebase) return cloudError({ message: 'Firebase nije učitan' });
+  let started = false;
+  firebase.auth().onAuthStateChanged(user => {
+    if (!user) { window.location.href = 'index.html?v=20261208'; return; }
+    if (started) return;
+    started = true;
+    // Kalkulator je samo za roditelje - djeca se vraćaju na Raspored.
+    firebase.firestore().collection('users').doc(user.uid).get()
+      .then(snap => (snap.exists && snap.data().role) || 'parent')
+      .catch(() => null)
+      .then(role => {
+        if (role === 'child') { window.location.href = 'raspored.html?v=20261208'; return; }
+        if (role && typeof window.fhApplyRole === 'function') window.fhApplyRole(role);
+        startSync();
+      });
+  });
+}
+
+/* ============================================================
+   4. PRORAČUN
+   ============================================================ */
+function findMaterial(id, snap) {
+  if (!id || id === 'none') return null;
+  return settings.x2d.materials.find(m => m.id === id) || (snap && snap.id === id ? snap : null);
+}
+
+// Direktni troškovi po komadu, Bambu Lab X2D
+function directX2D(inp, snap = {}) {
+  const s = settings.x2d;
+  const m1 = findMaterial(inp.mat1, snap.mat1), m2 = findMaterial(inp.mat2, snap.mat2);
+  const n = atLeastOne(inp.perPlate);
+  const w1 = num(inp.w1) / n, w2 = num(inp.w2) / n;
+  const hours = (num(inp.hours) + num(inp.mins) / 60) / n;
+  const waste = 1 + num(s.wastePct) / 100;
+  const c1 = m1 ? w1 / 1000 * num(m1.price) * waste : 0;
+  const c2 = m2 ? w2 / 1000 * num(m2.price) * waste : 0;
+  const used = [[m1, w1], [m2, w2]].filter(a => a[0] && a[1] > 0).map(a => num(a[0].kw));
+  const kw = used.length ? Math.max(...used) : (m1 ? num(m1.kw) : m2 ? num(m2.kw) : 0);
+  const kwh = hours * kw;
+  const elec = kwh * num(s.elecPrice);
+  const amort = hours * num(s.depreciation);
+  const labor = num(inp.laborMins) / 60 * num(s.laborRate);
+  const items = [
+    { key: 'mat1', label: 'Materijal 1', note: s.wastePct ? `+${fmtNum(num(s.wastePct))}% škarta` : '', value: c1, color: '#10b981' },
+    { key: 'mat2', label: 'Materijal 2 / potpora', value: c2, color: '#14b8a6' },
+    { key: 'elec', label: 'Struja', note: `${fmtNum(kwh, 3)} kWh`, value: elec, color: '#0ea5e9' },
+    { key: 'amort', label: 'Amortizacija štampača', value: amort, color: '#6366f1' },
+    { key: 'labor', label: 'Ručni rad', value: labor, color: '#a855f7' },
+    { key: 'pack', label: 'Pakovanje i dodaci', value: num(inp.extras), color: '#94a3b8' }
+  ];
+  const weight = (m1 ? w1 : 0) + (m2 ? w2 : 0);
+  return { items, m1, m2, n, w1, w2, weight, hours, kw, kwh, machine: c1 + c2 + elec + amort, matLabel: [m1, m2].filter((m, i) => m && [w1, w2][i] > 0).map(m => m.name).join(' + ') || (m1 ? m1.name : '') };
+}
+
+const f1AmortRate = () => num(settings.f1.deviceHours) > 0 ? num(settings.f1.devicePrice) / num(settings.f1.deviceHours) : 0;
+
+// Direktni troškovi po komadu, xTool F1
+function directF1(inp) {
+  const s = settings.f1;
+  const passes = atLeastOne(inp.passes);
+  const mult = inp.perPass ? passes : 1;
+  const tD = inp.laser !== 'ir' ? (num(inp.dH) + num(inp.dM) / 60) * mult : 0;
+  const tI = inp.laser !== 'diode' ? (num(inp.iH) + num(inp.iM) / 60) * mult : 0;
+  const hours = tD + tI;
+  let material = 0;
+  if (inp.priceMode === 'piece') material = num(inp.matPrice);
+  else if (inp.priceMode === 'sheet') material = num(inp.matPrice) / atLeastOne(inp.perSheet);
+  else material = num(inp.matPrice) * (num(inp.areaW) * num(inp.areaH) / 1e6);   // €/m², dimenzije u mm
+  material *= 1 + num(s.wastePct) / 100;
+  const addonW = (inp.rotary ? num(s.rotaryW) : 0) + (inp.filter ? num(s.filterW) : 0);
+  const addonRate = (inp.rotary ? num(s.rotaryRate) : 0) + (inp.filter ? num(s.filterRate) : 0);
+  const kwh = (tD * num(s.wDiode) + tI * num(s.wIr) + hours * addonW) / 1000;
+  const elec = kwh * num(s.elecPrice);
+  const amort = hours * f1AmortRate();
+  const addons = hours * addonRate;
+  const prepMin = inp.prepPer === 'series' ? num(inp.prep) / atLeastOne(inp.qty) : num(inp.prep);
+  const prep = prepMin / 60 * num(s.laborRate);
+  const labor = num(inp.laborMins) / 60 * num(s.laborRate);
+  const items = [
+    { key: 'mat', label: 'Materijal', note: s.wastePct ? `+${fmtNum(num(s.wastePct))}% škarta` : '', value: material, color: '#10b981' },
+    { key: 'elec', label: 'Struja', note: `${fmtNum(kwh, 4)} kWh`, value: elec, color: '#0ea5e9' },
+    { key: 'amort', label: 'Amortizacija lasera', value: amort, color: '#6366f1' },
+    { key: 'addons', label: 'Rotacioni / filter (habanje)', value: addons, color: '#f97316' },
+    { key: 'prep', label: 'Priprema', note: inp.prepPer === 'series' && num(inp.prep) ? 'podijeljena na seriju' : '', value: prep, color: '#ec4899' },
+    { key: 'labor', label: 'Ručni rad', value: labor, color: '#a855f7' },
+    { key: 'pack', label: 'Pakovanje i dodaci', value: num(inp.extras), color: '#94a3b8' }
+  ];
+  const laserName = { diode: 'diodni', ir: 'IR', both: 'diodni + IR' }[inp.laser];
+  return { items, hours, tD, tI, kwh, passes, weight: 0, matLabel: [inp.matName, laserName].filter(Boolean).join(' · ') };
+}
+
+// "Lijepa" cijena: uvijek naviše, da zaokruživanje ne pojede zaradu.
+function niceRound(g, type) {
+  if (!(g > 0)) return 0;
+  const e = 1e-9;
+  if (type === 'x90') return Math.ceil(g - 0.90 - e) + 0.90;
+  if (type === 'x99') return Math.ceil(g - 0.99 - e) + 0.99;
+  if (type === 'x50') return Math.ceil(g * 2 - e) / 2;
+  return Math.ceil(g - e);
+}
+
+function compute(dev, inp, snap) {
+  const d = dev === 'x2d' ? directX2D(inp, snap) : directF1(inp);
+  const qty = atLeastOne(inp.qty);
+  const direct = d.items.reduce((a, i) => a + safe(i.value), 0);
+  const risk = direct * num(inp.risk) / 100;
+  const prod = direct + risk;
+  const ship = num(inp.ship);
+  const shipMine = inp.shipBy === 'me' ? ship : 0;
+  const cost = prod + shipMine;
+  const v = num(inp.vat) / 100;
+  const p = Math.min(num(inp.fee), 100) / 100;
+  const k = 1 / (1 + v) - p;                       // koliko od 1 € naplate ostane poslije PDV-a i provizije
+
+  let gross = 0, reachable = true;
+  if (inp.mode === 'factor') {
+    const f = String(inp.factor).trim() === '' || !Number.isFinite(parseNum(inp.factor)) ? 1 : num(inp.factor);
+    gross = prod * f * (1 + v);
+  } else if (inp.mode === 'margin') {
+    const m = num(inp.marginPct) / 100;
+    const den = (1 - m) / (1 + v) - p;
+    if (cost === 0) gross = 0; else if (den > 1e-9) gross = cost / den; else reachable = false;
+  } else {
+    const target = cost + num(inp.fixed);
+    if (target === 0) gross = 0; else if (k > 1e-9) gross = target / k; else reachable = false;
+  }
+
+  const list = reachable ? (inp.round ? niceRound(gross, inp.roundType) : gross) : 0;
+  const d0 = num(inp.disc);
+  const discount = inp.discType === 'pct' ? list * Math.min(d0, 100) / 100 : Math.min(d0, list);
+  const price = list - discount;
+  const priceNet = price / (1 + v);
+  const vatAmt = price - priceNet;
+  const feeAmt = price * p;
+  const profit = priceNet - feeAmt - cost;
+  const grossProfit = priceNet - direct;
+  const marginPct = priceNet > 0 ? profit / priceNet * 100 : 0;
+  const minPrice = cost === 0 ? 0 : (k > 1e-9 ? cost / k : null);
+  const perSale = price * k - shipMine;            // neto priliv od jedne prodaje
+  const series = prod * qty;
+  const breakeven = series === 0 ? 0 : (perSale > 1e-9 ? Math.ceil(series / perSale - 1e-9) : null);
+  const perKg = dev === 'x2d' && d.weight > 0 ? d.machine / (d.weight / 1000) : null;
+  const perKgAll = dev === 'x2d' && d.weight > 0 ? prod / (d.weight / 1000) : null;
+
+  return {
+    d, qty, direct, risk, prod, ship, shipMine, cost, v, p, reachable, list, discount, price, priceNet, vatAmt, feeAmt,
+    profit, grossProfit, marginPct, minPrice, breakeven, perKg, perKgAll,
+    profitBatch: profit * qty, revenueBatch: price * qty
+  };
+}
+
+/* ============================================================
+   5. IZGRADNJA KALKULATORA
+   ============================================================ */
+function fNum(k, label, unit, ph = '0', attr = '') {
+  return `<label class="f" ${attr}><span>${label}</span><span class="in${unit ? ' has-u' : ''}"><input type="text" inputmode="decimal" autocomplete="off" data-k="${k}" placeholder="${ph}">${unit ? `<em>${unit}</em>` : ''}</span></label>`;
+}
+function seg(dev, k, opts, label) {
+  return `<div class="seg" role="radiogroup" aria-label="${label}">${opts.map(o => `<label><input type="radio" name="${dev}-${k}" data-k="${k}" value="${o[0]}"><span>${o[1]}</span></label>`).join('')}</div>`;
+}
+function cardHead(ic, title, sub, extra = '') {
+  return `<div class="card-h"><div class="badge-ic">${icon(ic)}</div><div class="grow"><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ''}</div>${extra}</div>`;
+}
+const formButtons = `<div class="row"><button class="btn" data-action="example">Primjer</button><button class="btn" data-action="blank">Očisti</button></div>`;
+const nameQty = ph => `<div class="grid name-qty">
+  <label class="f"><span>Naziv proizvoda</span><input type="text" data-k="name" maxlength="120" placeholder="${ph}"></label>
+  ${fNum('qty', 'Količina', 'kom', '1')}</div>`;
+
+function x2dFields() {
+  return `<div class="card stack">
+    ${cardHead('printer3d', 'Podaci iz Bambu Studija', 'Prepiši iz prozora <em>Slicing Result</em>', formButtons)}
+    ${nameQty('npr. Držač za slušalice')}
+    <div class="sub">
+      <div class="sub-h"><span>Glavna mlaznica · materijal 1</span><span data-o="price1"></span></div>
+      <div class="grid mat"><label class="f"><span>Materijal</span><select data-k="mat1"></select></label>${fNum('w1', '<i data-o="wl1" style="font-style:normal">Težina po komadu</i>', 'g')}</div>
+    </div>
+    <div class="sub">
+      <div class="sub-h"><span>Pomoćna mlaznica · materijal 2 / potpora</span><span data-o="price2"></span></div>
+      <div class="grid mat"><label class="f"><span>Materijal</span><select data-k="mat2"></select></label>${fNum('w2', '<i data-o="wl2" style="font-style:normal">Težina po komadu</i>', 'g')}</div>
+      <div class="hint" data-o="mat2hint" hidden>Unijeta je težina, ali nije izabran materijal 2, pa se ne računa.</div>
+    </div>
+    <div class="sub">
+      <div class="sub-h"><span data-o="timeTitle">Vrijeme štampe po komadu</span></div>
+      <div class="grid g3">${fNum('hours', 'Sati', 'sat')}${fNum('mins', 'Minuti', 'min')}${fNum('perPlate', 'Komada na ploči', 'kom', '1')}</div>
+      <div class="hint" data-o="plateHint"></div>
+    </div>
+    <div class="grid">${fNum('extras', 'Pakovanje / dodaci po komadu', '€')}${fNum('laborMins', 'Ručni rad po komadu', 'min')}</div>
+  </div>`;
+}
+
+function f1Fields() {
+  return `<div class="card stack">
+    ${cardHead('laser', 'Laserski rad', 'Dual laser: 10 W diodni (455 nm) i 2 W infracrveni (1064 nm)', formButtons)}
+    ${nameQty('npr. Gravirana daska')}
+    <div class="sub">
+      <div class="sub-h"><span>Laser i vrijeme po komadu</span><span data-o="laserTime"></span></div>
+      ${seg('f1', 'laser', [['diode', 'Diodni 10 W'], ['ir', 'IR 2 W'], ['both', 'Oba']], 'Tip lasera')}
+      <div class="grid" data-show="diode">${fNum('dH', 'Diodni — sati', 'sat')}${fNum('dM', 'Diodni — minuti', 'min')}</div>
+      <div class="grid" data-show="ir">${fNum('iH', 'IR — sati', 'sat')}${fNum('iM', 'IR — minuti', 'min')}</div>
+      <div class="grid">${fNum('passes', 'Broj prolaza', '×', '1')}<label class="switch" style="align-self:end;min-height:42px"><input type="checkbox" data-k="perPass">Vrijeme je za 1 prolaz</label></div>
+      <div class="hint">Uključeno: vrijeme se množi brojem prolaza. Isključi ako vrijeme iz xTool softvera već uključuje sve prolaze.</div>
+      <div class="grid">
+        <label class="f" data-show="diode"><span>Snaga iz zida — diodni</span><span class="in has-u"><input type="text" inputmode="decimal" data-s="f1.wDiode" placeholder="0"><em>W</em></span></label>
+        <label class="f" data-show="ir"><span>Snaga iz zida — IR</span><span class="in has-u"><input type="text" inputmode="decimal" data-s="f1.wIr" placeholder="0"><em>W</em></span></label>
+      </div>
+      <div class="hint">Snaga važi za sve xTool proizvode. Izmjeri je mjeračem na utičnici.</div>
+    </div>
+    <div class="sub">
+      <div class="sub-h"><span>Materijal</span></div>
+      <label class="f"><span>Naziv materijala</span><input type="text" data-k="matName" maxlength="80" placeholder="npr. Šperploča 3 mm"></label>
+      ${seg('f1', 'priceMode', [['piece', 'Po komadu'], ['sheet', 'Po ploči'], ['area', 'Po površini']], 'Način obračuna materijala')}
+      <div class="grid">
+        ${fNum('matPrice', '<i data-o="matPriceLbl" style="font-style:normal">Cijena po komadu</i>', '€')}
+        ${fNum('perSheet', 'Komada iz jedne ploče', 'kom', '1', 'data-price="sheet"')}
+      </div>
+      <div class="grid" data-price="area">${fNum('areaW', 'Širina komada', 'mm')}${fNum('areaH', 'Visina komada', 'mm')}</div>
+    </div>
+    <div class="sub">
+      <div class="sub-h"><span>Priprema, rad i pakovanje</span></div>
+      <div class="grid">${fNum('prep', 'Priprema (dizajn, postavljanje, fokus)', 'min')}
+        <div class="f"><span>Priprema se računa</span>${seg('f1', 'prepPer', [['series', 'Po seriji'], ['piece', 'Po komadu']], 'Priprema po seriji ili komadu')}</div>
+        ${fNum('extras', 'Pakovanje / dodaci po komadu', '€')}${fNum('laborMins', 'Ručni rad po komadu', 'min')}</div>
+      <label class="switch"><input type="checkbox" data-k="rotary">Rotacioni nastavak</label>
+      <label class="switch"><input type="checkbox" data-k="filter">Filter zraka / odsis</label>
+    </div>
+  </div>`;
+}
+
+function salesFields(dev) {
+  return `<div class="card stack">
+    ${cardHead('percent', 'Prodaja i marža', 'Sva polja su opcionalna — prazno se ne računa')}
+    <div class="grid g3">${fNum('risk', 'Rizik neuspjeha', '%')}${fNum('vat', 'PDV', '%')}${fNum('fee', 'Provizija platforme', '%')}</div>
+    <div class="grid">
+      ${fNum('ship', 'Dostava po pošiljci (komadu)', '€')}
+      <div class="f"><span>Dostavu plaća</span>${seg(dev, 'shipBy', [['buyer', 'Kupac'], ['me', 'Ja']], 'Ko plaća dostavu')}</div>
+      ${fNum('disc', 'Popust', '')}
+      <div class="f"><span>Vrsta popusta</span>${seg(dev, 'discType', [['pct', '%'], ['eur', '€']], 'Vrsta popusta')}</div>
+    </div>
+    <div class="sub">
+      <div class="sub-h"><span>Način određivanja marže</span></div>
+      ${seg(dev, 'mode', [['factor', 'Faktor'], ['margin', 'Marža %'], ['fixed', 'Zarada €']], 'Način marže')}
+      <div class="slider-row">
+        <input type="range" data-slider aria-label="Klizač marže">
+        <div>
+          <span class="in has-u" data-mode="factor"><input type="text" inputmode="decimal" data-k="factor" placeholder="1" aria-label="Faktor"><em>×</em></span>
+          <span class="in has-u" data-mode="margin"><input type="text" inputmode="decimal" data-k="marginPct" placeholder="0" aria-label="Ciljana marža"><em>%</em></span>
+          <span class="in has-u" data-mode="fixed"><input type="text" inputmode="decimal" data-k="fixed" placeholder="0" aria-label="Fiksna zarada"><em>€</em></span>
+        </div>
+      </div>
+      <div class="hint" data-o="modeHint"></div>
+    </div>
+    <label class="switch"><input type="checkbox" data-k="round">Zaokruži na „lijepu" cijenu (naviše)</label>
+    <div data-o="roundOpts">${seg(dev, 'roundType', [['x90', 'X,90'], ['x99', 'X,99'], ['x50', 'X,50 / X,00'], ['eur', 'Cijeli €']], 'Vrsta zaokruživanja')}</div>
+    <div class="row">
+      <button class="btn primary big" data-action="save">${icon('plus')}<span data-o="saveLbl">Sačuvaj proizvod</span></button>
+      <button class="btn big" data-action="update" hidden>${icon('check')}Sačuvaj izmjene</button>
+    </div>
+  </div>`;
+}
+
+function kpiHTML() {
+  const k = (cls, ic, label, key) => `<div class="card kpi ${cls}"><div class="l">${icon(ic)}${label}</div><div class="v" data-o="${key}">0,00 €</div><div class="s" data-o="${key}Sub"></div></div>`;
+  return `<div class="kpis">${k('k-prod', 'factory', 'Proizvodna cijena', 'kProd')}${k('k-sell', 'tag', 'Prodajna cijena', 'kSell')}${k('k-unit', 'trend', 'Neto zarada / kom', 'kUnit')}${k('k-batch', 'wallet', 'Neto za seriju', 'kBatch')}</div>`;
+}
+
+function resultsHTML(dev) {
+  const stat = (key, label) => `<div class="stat"><dt>${label}</dt><dd data-o="${key}">—</dd><small data-o="${key}Sub"></small></div>`;
+  return `<div class="stack">
+    <div class="warn red" data-o="alert" role="alert" hidden></div>
+    <div class="card">
+      ${cardHead('tag', 'Cijena i zarada', 'Po komadu, osim gdje piše drugačije', dev === 'x2d' ? '<span class="tag x2d" data-o="chamber"></span>' : '<span class="tag f1" data-o="rate"></span>')}
+      <dl class="stats">
+        ${stat('sVat', 'Prodajna sa PDV-om')}${stat('sNet', 'Prodajna bez PDV-a')}
+        ${stat('sGross', 'BRUTO zarada')}${stat('sProfit', 'NETO zarada')}
+        ${stat('sMin', 'Minimalna prodajna cijena')}${stat('sBreak', 'Tačka pokrića serije')}
+      </dl>
+      <p class="hint" style="margin-top:11px">Bruto = prodajna bez PDV-a − direktni troškovi izrade. Neto = poslije odbijanja PDV-a, provizije, rizika, dostave koju plaćaš i popusta (prije poreza na dobit/dohodak). Tvoj ručni rad je već plaćen kroz trošak.</p>
+    </div>
+    <div class="card">
+      ${cardHead('pie', 'Struktura cijene', '<span data-o="chartSub">Udio u prodajnoj cijeni</span>')}
+      <div class="donut-box"><canvas data-o="donut" aria-label="Kružni grafikon strukture cijene" role="img"></canvas>
+        <div class="donut-mid"><span data-o="midLbl">Prodajna</span><strong data-o="midVal">0,00 €</strong><small data-o="midPct"></small></div></div>
+      <div class="hbar" data-o="hbar"></div>
+      <ul class="lines" data-o="lines"></ul>
+    </div>
+    ${dev === 'x2d' ? `<div class="card trick">
+      ${cardHead('spark', 'Cijena po kg za unos u Bambu Studio', '')}
+      <p>Upiši ovu vrijednost kao cijenu filamenta u Bambu Studiju. Tada polje <strong>Cost</strong> za ovaj model pokazuje filament (sa škartom) <strong>+ struju + amortizaciju</strong>.</p>
+      <div class="big-val"><span>Efektivna cijena filamenta</span><strong data-o="perKg">—</strong></div>
+      <p>Sa radom, pakovanjem i rizikom (puna proizvodna cijena): <strong data-o="perKgAll">—</strong></p>
+      <p style="margin-top:7px">Vrijednost zavisi od odnosa vremena i težine, pa se razlikuje od modela do modela. Kod dva materijala ista cijena ide na oba.</p>
+    </div>` : ''}
+    <div class="card">
+      ${cardHead('box', 'Sačuvani za ' + DEV_NAME[dev], 'Klik učitava proizvod')}
+      <div class="chips" data-o="chips"></div>
+    </div>
+  </div>`;
+}
+
+function buildCalculators() {
+  DEVS.forEach(dev => {
+    $('#view-' + dev).innerHTML = kpiHTML() + `<div class="cols"><div class="stack">${dev === 'x2d' ? x2dFields() : f1Fields()}${salesFields(dev)}</div>${resultsHTML(dev)}</div>`;
+  });
+}
+
+const view = dev => $('#view-' + dev);
+const out = (dev, key) => $(`[data-o="${key}"]`, view(dev));
+const setText = (dev, key, text) => { const el = out(dev, key); if (el) el.textContent = text; };
+
+function fillMaterialSelects() {
+  const root = view('x2d');
+  ['mat1', 'mat2'].forEach(k => {
+    const sel = $(`[data-k="${k}"]`, root);
+    const wanted = drafts.x2d[k];
+    sel.innerHTML = '';
+    sel.add(new Option(k === 'mat1' ? 'Bez materijala' : 'Ne koristi se', 'none'));
+    settings.x2d.materials.forEach(m => sel.add(new Option(`${m.name || 'Bez naziva'} (${fmtNum(num(m.price))} €/kg)`, m.id)));
+    const snap = draftSnap.x2d[k];
+    if (wanted !== 'none' && !settings.x2d.materials.some(m => m.id === wanted)) {
+      if (snap && snap.id === wanted) sel.add(new Option(`${snap.name} (obrisan iz tabele)`, wanted));
+      else drafts.x2d[k] = 'none';
+    }
+    sel.value = drafts.x2d[k];
+  });
+}
+
+function writeForm(dev) {
+  const inp = drafts[dev];
+  if (dev === 'x2d') fillMaterialSelects();
+  $$('[data-k]', view(dev)).forEach(el => {
+    const v = inp[el.dataset.k];
+    if (el.type === 'checkbox') el.checked = !!v;
+    else if (el.type === 'radio') el.checked = el.value === v;
+    else el.value = v == null ? '' : v;
+  });
+}
+function readForm(dev) {
+  const inp = drafts[dev];
+  $$('[data-k]', view(dev)).forEach(el => {
+    if (el.type === 'checkbox') inp[el.dataset.k] = el.checked;
+    else if (el.type === 'radio') { if (el.checked) inp[el.dataset.k] = el.value; }
+    else inp[el.dataset.k] = el.value;
+  });
+}
+const markBad = el => el.classList.toggle('bad', el.value.trim() !== '' && !Number.isFinite(parseNum(el.value)));
+
+function syncSlider(dev) {
+  const inp = drafts[dev], m = MODES[inp.mode], el = $('[data-slider]', view(dev));
+  el.min = m.min; el.max = m.max; el.step = m.step;
+  const raw = parseNum(inp[m.key]);
+  const val = Math.min(m.max, Math.max(m.min, Number.isFinite(raw) ? raw : m.min));
+  el.value = val;
+  el.style.setProperty('--p', ((val - m.min) / (m.max - m.min) * 100) + '%');
+}
+
+/* ============================================================
+   6. PRIKAZ REZULTATA, ANIMACIJE I GRAFIKON
+   ============================================================ */
+const tweens = new WeakMap();
+const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function animateMoney(el, target) {
+  const prev = tweens.get(el) || { value: 0, raf: 0 };
+  cancelAnimationFrame(prev.raf);
+  const state = { value: target === null ? 0 : target, raf: 0 };
+  tweens.set(el, state);
+  if (target === null || reduceMotion || document.hidden || !el.offsetParent) { el.textContent = fmtEur(target); return; }
+  const from = prev.value, start = performance.now();
+  state.value = from;
+  const step = now => {
+    const t = Math.min(1, Math.max(0, (now - start) / 320));
+    state.value = from + (target - from) * (1 - Math.pow(1 - t, 3));
+    el.textContent = fmtEur(state.value);
+    if (t < 1) state.raf = requestAnimationFrame(step);
+  };
+  state.raf = requestAnimationFrame(step);
+}
+
+const donuts = {};
+function drawDonut(dev) {
+  const d = donuts[dev];
+  if (!d) return;
+  const cv = out(dev, 'donut');
+  const size = cv.clientWidth;
+  if (!size) return;
+  const dpr = window.devicePixelRatio || 1;
+  if (cv.width !== Math.round(size * dpr)) { cv.width = cv.height = Math.round(size * dpr); }
+  const ctx = cv.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, size, size);
+  const c = size / 2, w = size * 0.13, r = c - w / 2 - 5;
+  const total = d.shown.reduce((a, b) => a + b, 0);
+  ctx.lineWidth = w;
+  if (total <= 0) {
+    ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--line').trim();
+    ctx.beginPath(); ctx.arc(c, c, r, 0, Math.PI * 2); ctx.stroke();
+    d.arcs = [];
+    return;
+  }
+  let a = -Math.PI / 2;
+  const many = d.shown.filter(v => v > 0).length > 1;
+  d.arcs = [];
+  d.shown.forEach((v, i) => {
+    if (v <= 0) return;
+    const span = v / total * Math.PI * 2;
+    const gap = many ? Math.min(0.018, span * 0.3) : 0;
+    ctx.lineWidth = d.hover === i ? w + 7 : w;
+    ctx.strokeStyle = d.items[i].color;
+    ctx.beginPath(); ctx.arc(c, c, r, a + gap / 2, a + span - gap / 2); ctx.stroke();
+    d.arcs.push({ i, from: a + Math.PI / 2, to: a + span + Math.PI / 2 });
+    a += span;
+  });
+  d.geom = { c, inner: r - w / 2 - 4, outer: r + w / 2 + 5 };
+}
+function setDonut(dev, items) {
+  const prev = donuts[dev] || { shown: items.map(() => 0), raf: 0 };
+  cancelAnimationFrame(prev.raf);
+  const target = items.map(i => Math.max(0, safe(i.value)));
+  const from = items.map((_, i) => prev.shown[i] || 0);
+  const d = donuts[dev] = { items, shown: from, hover: -1, arcs: [], raf: 0, mid: prev.mid };
+  if (reduceMotion || document.hidden || !view(dev).classList.contains('on')) { d.shown = target; drawDonut(dev); return; }
+  const start = performance.now();
+  const step = now => {
+    const t = Math.min(1, Math.max(0, (now - start) / 380)), e = 1 - Math.pow(1 - t, 3);
+    d.shown = target.map((v, i) => from[i] + (v - from[i]) * e);
+    drawDonut(dev);
+    if (t < 1) d.raf = requestAnimationFrame(step);
+  };
+  d.raf = requestAnimationFrame(step);
+}
+function bindDonutHover(dev) {
+  const cv = out(dev, 'donut');
+  const move = ev => {
+    const d = donuts[dev];
+    if (!d || !d.geom) return;
+    const box = cv.getBoundingClientRect();
+    const x = ev.clientX - box.left - d.geom.c, y = ev.clientY - box.top - d.geom.c;
+    const dist = Math.hypot(x, y);
+    let ang = Math.atan2(y, x) + Math.PI / 2;
+    if (ang < 0) ang += Math.PI * 2;
+    const hit = dist >= d.geom.inner && dist <= d.geom.outer ? d.arcs.find(a => ang >= a.from && ang < a.to) : null;
+    showSlice(dev, hit ? hit.i : -1);
+  };
+  cv.addEventListener('pointermove', move);
+  cv.addEventListener('pointerdown', move);
+  cv.addEventListener('pointerleave', () => showSlice(dev, -1));
+}
+function showSlice(dev, i) {
+  const d = donuts[dev];
+  if (!d || !d.mid) return;
+  d.hover = i;
+  const it = i >= 0 ? d.items[i] : null;
+  setText(dev, 'midLbl', it ? it.label : d.mid.label);
+  setText(dev, 'midVal', it ? fmtEur(it.value) : d.mid.value);
+  setText(dev, 'midPct', it && d.mid.base > 0 ? fmtNum(it.value / d.mid.base * 100, 1) + '%' : '');
+  drawDonut(dev);
+}
+
+function recalc(dev) {
+  const inp = drafts[dev];
+  const r = compute(dev, inp, draftSnap[dev]);
+  const root = view(dev);
+  const na = !r.reachable;
+  const val = v => na ? null : v;
+
+  // KPI kartice
+  animateMoney(out(dev, 'kProd'), r.prod);
+  setText(dev, 'kProdSub', r.risk > 0 ? `po komadu, uklj. rizik ${fmtEur(r.risk)}` : 'tvoj trošak po komadu');
+  animateMoney(out(dev, 'kSell'), val(r.price));
+  setText(dev, 'kSellSub', na ? 'nije dostižna' : r.discount > 0 ? `poslije popusta (bez popusta ${fmtEur(r.list)})` : r.v > 0 ? `sa PDV-om · bez: ${fmtEur(r.priceNet)}` : 'bez PDV-a (PDV nije unesen)');
+  animateMoney(out(dev, 'kUnit'), val(r.profit));
+  setText(dev, 'kUnitSub', na ? '' : `neto marža ${fmtNum(r.marginPct, 1)}%`);
+  animateMoney(out(dev, 'kBatch'), val(r.profitBatch));
+  setText(dev, 'kBatchSub', na ? '' : `neto · ${r.qty} kom · prihod ${fmtEur(r.revenueBatch)}`);
+  const loss = !na && r.profit < -0.005;
+  ['kUnit', 'kBatch'].forEach(k => out(dev, k).closest('.kpi').classList.toggle('loss', loss));
+
+  // Upozorenje
+  let alert = '';
+  if (na) alert = 'Ovaj cilj nije dostižan: PDV, provizija i tražena marža zajedno uzimaju cijelu cijenu. Smanji maržu ili proviziju.';
+  else if (loss) alert = `Prodaješ s gubitkom od ${fmtEur(-r.profit)} po komadu.` + (r.minPrice !== null ? ` Minimalna cijena je ${fmtEur(r.minPrice)}.` : '');
+  const al = out(dev, 'alert');
+  al.hidden = !alert; al.textContent = alert;
+
+  // Detalji
+  const put = (key, text, sub, neg) => { setText(dev, key, text); setText(dev, key + 'Sub', sub || ''); out(dev, key).classList.toggle('neg', !!neg); };
+  put('sVat', fmtEur(val(r.price)), r.shipMine === 0 && r.ship > 0 ? `kupac s dostavom plaća ${fmtEur(val(r.price + r.ship))}` : r.v > 0 ? `PDV ${fmtEur(val(r.vatAmt))}` : 'PDV nije unesen');
+  put('sNet', fmtEur(val(r.priceNet)), r.discount > 0 && !na ? `popust ${fmtEur(r.discount)}` : '');
+  put('sGross', fmtEur(val(r.grossProfit)), `serija: ${fmtEur(val(r.grossProfit * r.qty))}`, !na && r.grossProfit < -0.005);
+  put('sProfit', fmtEur(val(r.profit)), `serija: ${fmtEur(val(r.profitBatch))}`, loss);
+  put('sMin', fmtEur(r.minPrice), r.minPrice === null ? 'provizija i PDV uzimaju sve' : r.v > 0 ? `sa PDV-om · bez: ${fmtEur(r.minPrice / (1 + r.v))}` : 'ispod ovoga gubiš');
+  put('sBreak', na || r.breakeven === null ? '—' : `${fmtNum(r.breakeven, 0)} od ${fmtNum(r.qty, 0)} kom`,
+    na || r.breakeven === null ? 'nije dostižna' : r.breakeven > r.qty ? 'ni cijela serija ne pokriva trošak' : 'prodaj toliko da vratiš trošak serije');
+
+  // Struktura cijene
+  const items = r.d.items.concat([
+    { key: 'risk', label: 'Rizik neuspjeha', value: r.risk, color: '#ef4444' },
+    { key: 'ship', label: 'Dostava (plaćam ja)', value: r.shipMine, color: '#78716c' },
+    { key: 'fee', label: 'Provizija platforme', value: na ? 0 : r.feeAmt, color: '#f43f5e' },
+    { key: 'vat', label: 'PDV', value: na ? 0 : r.vatAmt, color: '#64748b' },
+    { key: 'profit', label: 'Neto zarada', value: na ? 0 : r.profit, color: '#fbbf24' }
+  ]);
+  const positive = items.reduce((a, i) => a + Math.max(0, i.value), 0);
+  const fits = !na && !loss && r.price > 0;
+  const base = fits ? r.price : positive;
+  setText(dev, 'chartSub', fits ? 'Udio u prodajnoj cijeni' : 'Udio u ukupnim troškovima');
+  const pct = v => base > 0 ? fmtNum(v / base * 100, 1) + '%' : '0%';
+  out(dev, 'lines').innerHTML = items.map(i => {
+    const zero = Math.abs(i.value) < 0.0005;
+    return `<li class="${zero ? 'zero' : ''}"><i style="background:${i.color}"></i><span>${i.label}${i.note && !zero ? `<small>${esc(i.note)}</small>` : ''}</span><b class="${i.value < -0.005 ? 'neg' : ''}">${fmtEur(i.value)}</b><em>${i.value < 0 ? '—' : pct(i.value)}</em></li>`;
+  }).join('');
+  const bar = out(dev, 'hbar');
+  while (bar.children.length < items.length) bar.appendChild(document.createElement('i'));
+  items.forEach((it, i) => {
+    const seg_ = bar.children[i];
+    seg_.style.background = it.color;
+    seg_.style.width = (positive > 0 ? Math.max(0, it.value) / positive * 100 : 0) + '%';
+    seg_.title = `${it.label}: ${fmtEur(it.value)}`;
+  });
+  setDonut(dev, items);
+  donuts[dev].mid = fits || na ? { label: 'Prodajna', value: fmtEur(val(r.price)), base } : { label: loss ? 'Troškovi' : 'Prodajna', value: fmtEur(loss ? positive : r.price), base };
+  setText(dev, 'midLbl', donuts[dev].mid.label);
+  setText(dev, 'midVal', donuts[dev].mid.value);
+  setText(dev, 'midPct', '');
+
+  // Marža i zaokruživanje
+  $$('[data-mode]', root).forEach(el => { el.hidden = el.dataset.mode !== inp.mode; });
+  out(dev, 'roundOpts').hidden = !inp.round;
+  setText(dev, 'modeHint', {
+    factor: 'Prodajna bez PDV-a = proizvodna cijena × faktor. PDV se dodaje na to, a provizija i tvoja dostava idu iz zarade. Prazno = 1× (bez marže).',
+    margin: 'Neto zarada kao procenat prodajne cijene bez PDV-a, već poslije provizije i dostave.',
+    fixed: 'Neto zarada u € po komadu, već poslije PDV-a, provizije i dostave.'
+  }[inp.mode]);
+  syncSlider(dev);
+  $('[data-action="update"]', root).hidden = !editing[dev];
+  setText(dev, 'saveLbl', editing[dev] ? 'Sačuvaj kao novi' : 'Sačuvaj proizvod');
+
+  if (dev === 'x2d') renderX2DExtras(inp, r); else renderF1Extras(inp, r);
+}
+
+function renderX2DExtras(inp, r) {
+  const d = r.d, plate = d.n > 1;
+  setText('x2d', 'price1', d.m1 ? `${fmtEur(num(d.m1.price))}/kg` : '—');
+  setText('x2d', 'price2', d.m2 ? `${fmtEur(num(d.m2.price))}/kg` : 'neaktivna');
+  out('x2d', 'mat2hint').hidden = !(num(inp.w2) > 0 && !d.m2);
+  setText('x2d', 'wl1', plate ? 'Težina cijele ploče' : 'Težina po komadu');
+  setText('x2d', 'wl2', plate ? 'Težina cijele ploče' : 'Težina po komadu');
+  setText('x2d', 'timeTitle', plate ? 'Vrijeme štampe cijele ploče' : 'Vrijeme štampe po komadu');
+  setText('x2d', 'plateHint', plate
+    ? `Po komadu: ${fmtNum(d.w1 + (d.m2 ? d.w2 : 0), 2)} g · ${fmtTime(d.hours)}`
+    : 'Ako je na ploči više komada, upiši broj, a težinu i vrijeme prepiši za cijelu ploču.');
+  const m = d.m2 && d.m2.kw > (d.m1 ? d.m1.kw : 0) && d.w2 > 0 ? d.m2 : d.m1;
+  setText('x2d', 'chamber', `Komora: ${m && m.chamber ? m.chamber : '—'} · ${fmtNum(d.kw)} kW`);
+  setText('x2d', 'perKg', r.perKg === null ? '—' : `${fmtEur(r.perKg)}/kg`);
+  setText('x2d', 'perKgAll', r.perKgAll === null ? '—' : `${fmtEur(r.perKgAll)}/kg`);
+}
+
+function renderF1Extras(inp, r) {
+  const root = view('f1');
+  $$('[data-show]', root).forEach(el => { el.hidden = !(inp.laser === 'both' || inp.laser === el.dataset.show); });
+  $$('[data-price]', root).forEach(el => { el.hidden = el.dataset.price !== inp.priceMode; });
+  setText('f1', 'matPriceLbl', { piece: 'Cijena po komadu', sheet: 'Cijena jedne ploče', area: 'Cijena po m²' }[inp.priceMode]);
+  setText('f1', 'laserTime', r.d.hours > 0 ? `ukupno ${fmtTime(r.d.hours)}` : '');
+  setText('f1', 'rate', `Amortizacija ${nf2.format(f1AmortRate())} €/h`);
+}
+
+function renderChips(dev) {
+  const box = out(dev, 'chips');
+  const list = products[dev];
+  if (!list.length) { box.innerHTML = '<span class="hint">Još nema sačuvanih proizvoda za ovaj uređaj.</span>'; return; }
+  box.innerHTML = list.slice(0, 12).map(p => {
+    const r = compute(dev, p.inputs, p.snap);
+    return `<button class="chip" data-action="load" data-dev-id="${dev}" data-id="${p.id}"><span>${esc(p.name)}</span><b>${r.reachable ? fmtEur(r.price) : '—'}</b></button>`;
+  }).join('') + (list.length > 12 ? `<button class="chip" data-action="goto-list">Svi (${list.length}) →</button>` : '');
+}
+
+/* ============================================================
+   7. CJENOVNIK, CSV, ISPIS
+   ============================================================ */
+let filter = 'all', query = '', renaming = null;
+const norm = s => String(s).toLocaleLowerCase('sr-Latn').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'dj');
+
+function visibleProducts() {
+  const q = norm(query.trim());
+  return DEVS.filter(d => filter === 'all' || filter === d)
+    .reduce((a, d) => a.concat(products[d]), [])
+    .filter(p => !q || norm(p.name).includes(q))
+    .map(p => ({ p, r: compute(p.device, p.inputs, p.snap) }));
+}
+function productMeta(p, r) {
+  const parts = [r.d.matLabel];
+  if (p.device === 'x2d' && r.d.weight > 0) parts.push(fmtNum(r.d.weight, 1) + ' g');
+  if (r.d.hours > 0) parts.push(fmtTime(r.d.hours));
+  return parts.filter(Boolean).join(' · ');
+}
+
+function renderList() {
+  const rows = visibleProducts();
+  const body = $('#list-body'), foot = $('#list-foot');
+  if (!cloud.ready) {
+    body.innerHTML = '<tr><td colspan="8" class="empty">Učitavanje...</td></tr>';
+    foot.innerHTML = '';
+    return;
+  }
+  if (!rows.length) {
+    const none = !products.x2d.length && !products.f1.length;
+    body.innerHTML = `<tr><td colspan="8" class="empty">${none ? 'Cjenovnik je prazan. Otvori kalkulator i klikni <strong>Sačuvaj proizvod</strong>.' : 'Nijedan proizvod ne odgovara filteru.'}</td></tr>`;
+    foot.innerHTML = '';
+    return;
+  }
+  const sum = { prod: 0, price: 0, net: 0, profit: 0, qty: 0 };
+  body.innerHTML = rows.map(({ p, r }) => {
+    const ok = r.reachable;
+    sum.qty += r.qty; sum.prod += r.prod * r.qty;
+    if (ok) { sum.price += r.price * r.qty; sum.net += r.priceNet * r.qty; sum.profit += r.profitBatch; }
+    const m = v => ok ? fmtEur(v) : '—';
+    const cls = ok && r.profit < -0.005 ? 'neg' : 'pos';
+    const name = renaming === p.id
+      ? `<input type="text" class="rename" maxlength="120" value="${esc(p.name)}" aria-label="Novi naziv">`
+      : `<span class="pname">${esc(p.name)}</span>`;
+    return `<tr data-id="${p.id}" data-dev-id="${p.device}" tabindex="0">
+      <td data-l="Proizvod"><span class="tag ${p.device}">${p.device === 'x2d' ? 'X2D' : 'xTool F1'}</span> ${name}<div class="meta">${esc(productMeta(p, r))}</div></td>
+      <td data-l="Količina" class="num">${r.qty}</td>
+      <td data-l="Proizvodna" class="num">${fmtEur(r.prod)}</td>
+      <td data-l="Prodajna (s PDV)" class="num"><strong>${m(r.price)}</strong></td>
+      <td data-l="Bez PDV" class="num">${m(r.priceNet)}</td>
+      <td data-l="Neto / kom" class="num ${cls}">${m(r.profit)}</td>
+      <td data-l="Neto serija" class="num ${cls}">${m(r.profitBatch)}</td>
+      <td data-l=""><div class="act">
+        <button data-action="rename" title="Uredi naziv" aria-label="Uredi naziv">${icon('edit')}</button>
+        <button data-action="delete" class="del" title="Obriši" aria-label="Obriši">${icon('x')}</button>
+      </div></td></tr>`;
+  }).join('');
+  foot.innerHTML = `<tr><td data-l="">UKUPNO (cijele serije)</td><td data-l="Količina" class="num">${fmtNum(sum.qty, 0)}</td>
+    <td data-l="Proizvodna" class="num">${fmtEur(sum.prod)}</td><td data-l="Prihod s PDV" class="num">${fmtEur(sum.price)}</td>
+    <td data-l="Bez PDV" class="num">${fmtEur(sum.net)}</td><td data-l="" class="num"></td>
+    <td data-l="Neto zarada" class="num">${fmtEur(sum.profit)}</td><td data-l=""></td></tr>`;
+  const input = $('.rename', body);
+  if (input) { input.focus(); input.select(); }
+}
+
+function finishRename(save) {
+  if (!renaming) return;
+  const input = $('.rename');
+  const id = renaming;
+  renaming = null;
+  if (save && input) {
+    const name = input.value.trim();
+    DEVS.forEach(d => products[d].forEach(p => {
+      if (p.id === id && name) {
+        p.name = p.inputs.name = name;
+        if (editing[d] === id) { drafts[d].name = name; $('[data-k="name"]', view(d)).value = name; saveDrafts(); }
+      }
+    }));
+    saveProducts();
+    DEVS.forEach(renderChips);
+  }
+  renderList();
+}
+
+function download(filename, content, type) {
+  const url = URL.createObjectURL(new Blob([content], { type }));
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+const today = () => { const d = new Date(), z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`; };
+
+function buildCSV(rows) {
+  // Tekst koji počinje sa = + - @ Excel bi mogao izvršiti kao formulu, pa dobija apostrof.
+  const text = s => { let t = String(s); if (/^[=+\-@\t\r]/.test(t)) t = "'" + t; return '"' + t.replace(/"/g, '""') + '"'; };
+  const n = v => v === null ? '' : clean0(v).toFixed(2).replace('.', ',');
+  const head = ['Uređaj', 'Naziv', 'Količina', 'Materijal / laser', 'Težina po kom (g)', 'Vrijeme po kom (h)', 'Proizvodna cijena (EUR)',
+    'Prodajna sa PDV (EUR)', 'Prodajna bez PDV (EUR)', 'PDV %', 'Provizija %', 'Neto zarada po kom (EUR)', 'Neto zarada serije (EUR)', 'Minimalna cijena (EUR)'];
+  const lines = rows.map(({ p, r }) => {
+    const ok = r.reachable;
+    return [text(DEV_NAME[p.device]), text(p.name), r.qty, text(r.d.matLabel), p.device === 'x2d' ? n(r.d.weight) : '', n(r.d.hours), n(r.prod),
+      n(ok ? r.price : null), n(ok ? r.priceNet : null), n(r.v * 100), n(r.p * 100), n(ok ? r.profit : null), n(ok ? r.profitBatch : null), n(r.minPrice)].join(';');
+  });
+  return '﻿' + [head.join(';'), ...lines].join('\r\n');
+}
+function exportCSV() {
+  const rows = visibleProducts();
+  if (!rows.length) return toast('Nema proizvoda za izvoz.');
+  download(`Cjenovnik-${today()}.csv`, buildCSV(rows), 'text/csv;charset=utf-8');
+  toast(`Izvezeno ${rows.length} proizvoda (prema filteru).`);
+}
+
+function buildPrint() {
+  const rows = visibleProducts();
+  const costs = $('#print-costs').checked;
+  const anyVat = rows.some(x => x.r.v > 0);
+  $('#print-area').innerHTML = `<h1>Cjenovnik</h1><p>Datum: ${new Date().toLocaleDateString('sr-Latn-ME')} · Cijene po komadu${anyVat ? ', PDV uračunat gdje je naveden' : ''}${costs ? ' · INTERNI PRIMJERAK' : ''}</p>
+    <table><thead><tr><th>R.br.</th><th>Naziv</th><th>Vrsta</th>${costs ? '<th class="num">Proizvodna</th><th class="num">Neto zarada</th>' : ''}<th class="num">Cijena</th></tr></thead>
+    <tbody>${rows.map(({ p, r }, i) => `<tr><td>${i + 1}</td><td>${esc(p.name)}</td><td>${p.device === 'x2d' ? '3D štampa' : 'Laserska obrada'}</td>
+      ${costs ? `<td class="num">${fmtEur(r.prod)}</td><td class="num">${fmtEur(r.reachable ? r.profit : null)}</td>` : ''}
+      <td class="num"><strong>${fmtEur(r.reachable ? r.price : null)}</strong></td></tr>`).join('')}</tbody></table>`;
+}
+
+/* ============================================================
+   8. PODEŠAVANJA I BACKUP
+   ============================================================ */
+function sField(path, label, unit) {
+  return `<label class="f"><span>${label}</span><span class="in has-u"><input type="text" inputmode="decimal" data-s="${path}" placeholder="0"><em>${unit}</em></span></label>`;
+}
+function buildSettings() {
+  $('#view-set').innerHTML = `<div class="cols">
+    <div class="stack" data-dev="x2d">
+      <div class="card stack">
+        ${cardHead('printer3d', 'Bambu Lab X2D', 'Izmjene se čuvaju automatski', '<button class="btn danger" data-action="reset-x2d">Resetuj</button>')}
+        <div class="grid">${sField('x2d.elecPrice', 'Cijena struje', '€/kWh')}${sField('x2d.depreciation', 'Amortizacija', '€/h')}${sField('x2d.laborRate', 'Radni sat', '€/h')}${sField('x2d.wastePct', 'Škart filamenta', '%')}</div>
+        <div class="sub-h"><span>Materijali</span></div>
+        <div class="table-wrap"><table class="mat-table"><thead><tr><th>Naziv</th><th style="width:84px">€/kg</th><th style="width:84px">kW</th><th style="width:130px">Komora</th><th style="width:42px"></th></tr></thead><tbody id="mat-body"></tbody></table></div>
+        <button class="btn" data-action="add-mat">${icon('plus')}Dodaj materijal</button>
+        <div class="warn"><strong>Napomena o snazi:</strong> za PLA se komora ne grije. Snaga (kW) po materijalu je samo procjena — izmjeri potrošnju mjeračem na utičnici i upiši svoj prosjek.</div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="card stack" data-dev="f1">
+        ${cardHead('laser', 'xTool F1', 'Izmjene se čuvaju automatski', '<button class="btn danger" data-action="reset-f1">Resetuj</button>')}
+        <div class="grid">${sField('f1.elecPrice', 'Cijena struje', '€/kWh')}${sField('f1.laborRate', 'Radni sat', '€/h')}${sField('f1.wastePct', 'Škart materijala', '%')}<span></span>
+          ${sField('f1.devicePrice', 'Cijena uređaja', '€')}${sField('f1.deviceHours', 'Procijenjeni radni sati', 'h')}</div>
+        <div class="stat"><dt>Amortizacija lasera = cijena uređaja ÷ radni sati</dt><dd id="amort-out"></dd></div>
+        <p class="hint">Cijena 1.200 € je samo početna vrijednost — upiši koliko si stvarno platio. Pretpostavka od oko 10.000 h odnosi se na diodni modul.</p>
+        <div class="grid">${sField('f1.wDiode', 'Snaga iz zida — diodni', 'W')}${sField('f1.wIr', 'Snaga iz zida — IR', 'W')}
+          ${sField('f1.rotaryW', 'Rotacioni — dodatna snaga', 'W')}${sField('f1.rotaryRate', 'Rotacioni — habanje', '€/h')}
+          ${sField('f1.filterW', 'Filter / odsis — snaga', 'W')}${sField('f1.filterRate', 'Filter / odsis — habanje', '€/h')}</div>
+        <p class="hint">Vrijednosti za dodatke su procjene. Prilagodi ih svojoj opremi.</p>
+      </div>
+      <div class="card stack">
+        ${cardHead('down', 'Uvoz i izvoz kalkulatora (JSON)', 'Podaci su u Family Hubu i ulaze i u njegov Backup')}
+        <div class="row">
+          <button class="btn primary" data-action="export-json">${icon('down')}Izvezi backup</button>
+          <button class="btn" data-action="import-json">${icon('up')}Uvezi backup</button>
+        </div>
+        <p class="hint">Fajl sadrži podešavanja i proizvode kalkulatora. Uvoz zamjenjuje trenutne podatke na svim uređajima.</p>
+      </div>
+    </div>
+  </div>`;
+}
+function renderMaterialsTable() {
+  $('#mat-body').innerHTML = settings.x2d.materials.map(m => `<tr data-id="${esc(m.id)}">
+    <td><input type="text" data-m="name" maxlength="60" value="${esc(m.name)}" aria-label="Naziv materijala"></td>
+    <td data-l="€/kg"><input type="text" inputmode="decimal" data-m="price" value="${esc(fmtIn(m.price))}" aria-label="Cijena po kg"></td>
+    <td data-l="kW"><input type="text" inputmode="decimal" data-m="kw" value="${esc(fmtIn(m.kw))}" aria-label="Snaga kW"></td>
+    <td data-l="Komora"><input type="text" data-m="chamber" maxlength="40" value="${esc(m.chamber)}" aria-label="Grijanje komore"></td>
+    <td><div class="act"><button class="del" data-action="del-mat" title="Obriši materijal" aria-label="Obriši materijal">${icon('x')}</button></div></td></tr>`).join('')
+    || '<tr><td colspan="5" class="empty">Nema materijala. Dodaj novi.</td></tr>';
+}
+// Vrijednosti iz podešavanja upisuje u sva polja koja ih prikazuju (osim onog u koje se upravo kuca).
+function writeSettingInputs(skip) {
+  $$('[data-s]').forEach(el => {
+    if (el === skip) return;
+    const [dev, key] = el.dataset.s.split('.');
+    el.value = fmtIn(settings[dev][key]);
+    el.classList.remove('bad');
+  });
+  $('#amort-out').textContent = `${new Intl.NumberFormat('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 4 }).format(f1AmortRate())} €/h`;
+}
+function settingsChanged(skip) {
+  saveSettings();
+  writeSettingInputs(skip);
+  fillMaterialSelects();
+  DEVS.forEach(d => { recalc(d); renderChips(d); });
+  renderList();
+}
+// Proizvodi pamte kopiju materijala, da brisanje iz tabele ne pokvari staru kalkulaciju.
+function snapshotMaterials(inp) {
+  const snap = {};
+  ['mat1', 'mat2'].forEach(k => { const m = findMaterial(inp[k], draftSnap.x2d[k]); if (m) snap[k] = clone(m); });
+  return snap;
+}
+function refreshSnaps() {
+  products.x2d.forEach(p => ['mat1', 'mat2'].forEach(k => {
+    const m = settings.x2d.materials.find(x => x.id === p.inputs[k]);
+    if (m) p.snap[k] = clone(m);
+  }));
+  ['mat1', 'mat2'].forEach(k => {
+    const m = settings.x2d.materials.find(x => x.id === drafts.x2d[k]);
+    if (m) draftSnap.x2d[k] = clone(m);
+  });
+  saveProducts();
+}
+
+function exportJSON() {
+  const data = { app: 'radionica-kalkulator', version: 1, exportedAt: new Date().toISOString(), settings, products };
+  download(`Kalkulator-backup-${today()}.json`, JSON.stringify(data, null, 2), 'application/json');
+  toast('Backup je preuzet.');
+}
+function applyBackup(data) {
+  if (!isObj(data) || data.app !== 'radionica-kalkulator' || !isObj(data.settings) || !isObj(data.products)) throw new Error('format');
+  settings = sanitizeSettings(data.settings);
+  products = { x2d: sanitizeProducts('x2d', data.products.x2d), f1: sanitizeProducts('f1', data.products.f1) };
+  DEVS.forEach(d => { editing[d] = null; draftSnap[d] = {}; });
+  saveProducts();
+  renderMaterialsTable();
+  settingsChanged();
+  DEVS.forEach(writeForm);
+  DEVS.forEach(recalc);
+}
+
+/* ============================================================
+   9. RADNJE KORISNIKA
+   ============================================================ */
+let toastTimer = 0, undoFn = null;
+function toast(msg, undo) {
+  $('#toast-msg').textContent = msg;
+  undoFn = undo || null;
+  $('#toast-undo').hidden = !undo;
+  $('#toast').classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('#toast').classList.remove('show'), undo ? 6000 : 2800);
+}
+function moveIndicator() {
+  const tab = $('.tab[aria-selected="true"]'), ind = $('.tab-ind');
+  ind.hidden = !tab;
+  if (!tab) return;
+  ind.style.width = tab.offsetWidth + 'px';
+  ind.style.transform = `translateX(${tab.offsetLeft}px)`;
+}
+function showTab(name) {
+  if (!['x2d', 'f1', 'list', 'set', 'help'].includes(name)) name = 'x2d';
+  finishRename(true);
+  $$('.view').forEach(v => v.classList.toggle('on', v.id === 'view-' + name));
+  $$('.tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.tab === name)));
+  $('.help-btn').setAttribute('aria-pressed', String(name === 'help'));
+  moveIndicator();
+  const active = $(`.tab[data-tab="${name}"]`), nav = $('.tabs');
+  if (active && (active.offsetLeft < nav.scrollLeft || active.offsetLeft + active.offsetWidth > nav.scrollLeft + nav.clientWidth)) nav.scrollLeft = active.offsetLeft - 12;
+  if (DEVS.includes(name)) recalc(name);
+  if (name === 'list') renderList();
+  if (name === 'help') window.scrollTo(0, 0); else lsSet('kalk_tab', name);
+}
+function loadProduct(dev, id) {
+  const p = products[dev].find(x => x.id === id);
+  if (!p) return;
+  drafts[dev] = clone(p.inputs);
+  draftSnap[dev] = clone(p.snap);
+  editing[dev] = id;
+  writeForm(dev);
+  $$('input[inputmode=decimal]', view(dev)).forEach(markBad);
+  saveDrafts();
+  showTab(dev);
+  window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+  toast(`Učitan proizvod: ${p.name}`);
+}
+function saveProduct(dev, update) {
+  readForm(dev);
+  const inputs = clone(drafts[dev]);
+  const name = inputs.name.trim() || 'Bez naziva';
+  inputs.name = name;
+  const record = { id: update && editing[dev] ? editing[dev] : newId(), device: dev, name, inputs, snap: dev === 'x2d' ? snapshotMaterials(inputs) : {} };
+  const i = products[dev].findIndex(p => p.id === record.id);
+  record.ts = i >= 0 ? products[dev][i].ts : Date.now();
+  if (i >= 0) products[dev][i] = record; else products[dev].unshift(record);
+  editing[dev] = record.id;
+  saveProducts();
+  recalc(dev); renderChips(dev); renderList();
+  toast(i >= 0 ? `Izmjene sačuvane: ${name}` : `„${name}" je dodat u cjenovnik.`);
+}
+function removeProducts(ids) {
+  const removed = [], wasEditing = Object.assign({}, editing);
+  DEVS.forEach(d => {
+    products[d].forEach(p => { if (ids.includes(p.id)) removed.push(clone(p)); });
+    products[d] = products[d].filter(p => !ids.includes(p.id));
+    if (ids.includes(editing[d])) editing[d] = null;
+  });
+  const refresh = () => { saveProducts(); renderList(); DEVS.forEach(d => { renderChips(d); recalc(d); }); };
+  refresh();
+  toast(ids.length === 1 ? 'Proizvod je obrisan.' : `Obrisano proizvoda: ${ids.length}.`, () => {
+    removed.forEach(p => { if (!products[p.device].some(x => x.id === p.id)) products[p.device].push(p); });
+    sortProducts();
+    Object.assign(editing, wasEditing);
+    refresh();
+  });
+}
+function resetForm(dev, source, msg) {
+  drafts[dev] = clone(source[dev]);
+  draftSnap[dev] = {};
+  editing[dev] = null;
+  writeForm(dev);
+  $$('input', view(dev)).forEach(el => el.classList.remove('bad'));
+  recalc(dev);
+  saveDrafts();
+  toast(msg);
+}
+
+function onAction(el) {
+  const action = el.dataset.action;
+  const viewEl = el.closest('.view');
+  const dev = viewEl && viewEl.dataset.dev;
+  const row = el.closest('tr');
+  const needsData = ['save', 'update', 'rename', 'delete', 'clear-all', 'export-json', 'import-json', 'add-mat', 'del-mat', 'reset-x2d', 'reset-f1'];
+  if (!cloud.ready && needsData.includes(action)) return toast('Podaci iz baze još nijesu učitani.');
+  if (action === 'example') resetForm(dev, EXAMPLE, 'Učitan je primjer.');
+  else if (action === 'blank') resetForm(dev, BLANK, 'Polja su očišćena.');
+  else if (action === 'save') saveProduct(dev, false);
+  else if (action === 'update') saveProduct(dev, true);
+  else if (action === 'load') loadProduct(el.dataset.devId, el.dataset.id);
+  else if (action === 'goto-list') showTab('list');
+  else if (action === 'rename') { finishRename(true); renaming = el.closest('tr').dataset.id; renderList(); }
+  else if (action === 'delete') removeProducts([row.dataset.id]);
+  else if (action === 'clear-all') {
+    const ids = visibleProducts().map(x => x.p.id);
+    if (!ids.length) toast('Nema proizvoda za brisanje.');
+    else if (confirm(`Obrisati ${ids.length} prikazanih proizvoda?`)) removeProducts(ids);
+  }
+  else if (action === 'csv') exportCSV();
+  else if (action === 'print') {
+    if (!visibleProducts().length) return toast('Nema proizvoda za ispis.');
+    buildPrint(); window.print();
+  }
+  else if (action === 'export-json') exportJSON();
+  else if (action === 'import-json') $('#import-file').click();
+  else if (action === 'add-mat') {
+    settings.x2d.materials.push({ id: 'm' + newId(), name: 'Novi materijal', price: '', kw: 0.15, chamber: '' });
+    renderMaterialsTable(); settingsChanged();
+  }
+  else if (action === 'del-mat') {
+    const i = settings.x2d.materials.findIndex(x => x.id === row.dataset.id), m = settings.x2d.materials[i];
+    if (i < 0) return;
+    refreshSnaps();
+    settings.x2d.materials.splice(i, 1);
+    renderMaterialsTable(); settingsChanged();
+    toast(`Obrisan materijal: ${m.name}`, () => { settings.x2d.materials.splice(i, 0, m); renderMaterialsTable(); settingsChanged(); });
+  }
+  else if (action === 'reset-x2d' || action === 'reset-f1') {
+    const d = action.slice(6);
+    if (!confirm(`Vratiti podešavanja za ${DEV_NAME[d]} na početne vrijednosti?`)) return;
+    if (d === 'x2d') refreshSnaps();
+    settings[d] = clone(DEFAULT_SETTINGS[d]);
+    renderMaterialsTable(); settingsChanged();
+    toast('Podešavanja su vraćena na početne vrijednosti.');
+  }
+}
+
+function onInput(ev) {
+  const el = ev.target;
+  const viewEl = el.closest('.view');
+  if (el.id === 'search') { query = el.value; renderList(); return; }
+  if (el.name === 'flt') { filter = el.value; renderList(); return; }
+  if (el.dataset.s) {
+    const [dev, key] = el.dataset.s.split('.');
+    markBad(el);
+    settings[dev][key] = el.value.trim() === '' ? '' : num(el.value);
+    settingsChanged(el);
+    return;
+  }
+  if (el.dataset.m) {
+    const m = settings.x2d.materials.find(x => x.id === el.closest('tr').dataset.id);
+    if (!m) return;
+    const k = el.dataset.m;
+    if (k === 'price' || k === 'kw') { markBad(el); m[k] = el.value.trim() === '' ? '' : num(el.value); }
+    else m[k] = el.value;
+    settingsChanged(el);
+    return;
+  }
+  const dev = viewEl && viewEl.dataset.dev;
+  if (!dev) return;
+  if (el.hasAttribute('data-slider')) {
+    const key = MODES[drafts[dev].mode].key;
+    const v = Number(el.value);
+    const text = key === 'factor' ? v.toFixed(2).replace('.', ',') : fmtIn(v);
+    drafts[dev][key] = text;
+    const target = $(`[data-k="${key}"]`, viewEl);
+    target.value = text; target.classList.remove('bad');
+  } else if (el.dataset.k) {
+    if (el.getAttribute('inputmode') === 'decimal') markBad(el);
+    readForm(dev);
+    if (el.dataset.k === 'mat1' || el.dataset.k === 'mat2') {
+      const m = settings.x2d.materials.find(x => x.id === el.value);
+      if (m) draftSnap.x2d[el.dataset.k] = clone(m);
+    }
+  } else return;
+  recalc(dev);
+  saveDrafts();
+}
+
+function init() {
+  loadState();
+  buildCalculators();
+  buildSettings();
+  renderMaterialsTable();
+  DEVS.forEach(writeForm);
+  writeSettingInputs();
+  DEVS.forEach(dev => { bindDonutHover(dev); recalc(dev); renderChips(dev); });
+  renderList();
+
+  document.addEventListener('input', onInput);
+  document.addEventListener('change', ev => { if (ev.target.tagName === 'SELECT') onInput(ev); });
+  document.addEventListener('click', ev => {
+    const tab = ev.target.closest('[data-tab]');
+    if (tab) return showTab(tab.dataset.tab);
+    const act = ev.target.closest('[data-action]');
+    if (act) return onAction(act);
+    const row = ev.target.closest('#list-body tr[data-id]');
+    if (row && !ev.target.closest('input')) loadProduct(row.dataset.devId, row.dataset.id);
+  });
+  document.addEventListener('keydown', ev => {
+    if (ev.target.classList.contains('rename')) {
+      if (ev.key === 'Enter') { ev.preventDefault(); finishRename(true); }
+      else if (ev.key === 'Escape') finishRename(false);
+    } else if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches('#list-body tr[data-id]')) {
+      ev.preventDefault();
+      loadProduct(ev.target.dataset.devId, ev.target.dataset.id);
+    }
+  });
+  document.addEventListener('focusout', ev => {
+    if (ev.target.classList.contains('rename')) setTimeout(() => { if (renaming && !document.activeElement.classList.contains('rename')) finishRename(true); }, 120);
+  });
+  $('#toast-undo').addEventListener('click', () => { const f = undoFn; undoFn = null; $('#toast').classList.remove('show'); if (f) f(); });
+  $('#import-file').addEventListener('change', ev => {
+    const file = ev.target.files[0];
+    ev.target.value = '';
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      let data;
+      try { data = JSON.parse(String(reader.result).replace(/^﻿/, '')); } catch (e) { return toast('Fajl nije ispravan JSON.'); }
+      if (!confirm('Uvoz zamjenjuje sva podešavanja i proizvode kalkulatora na svim uređajima. Nastaviti?')) return;
+      try { applyBackup(data); toast('Backup je uvezen.'); } catch (e) { toast('Ovo nije backup ovog kalkulatora.'); }
+    };
+    reader.readAsText(file);
+  });
+  window.addEventListener('beforeprint', buildPrint);
+  let resizeTimer = 0;
+  window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { moveIndicator(); DEVS.forEach(drawDonut); }, 100); });
+  window.addEventListener('pagehide', () => DEVS.forEach(flushSettings));
+  document.addEventListener('change', ev => { const s = ev.target.dataset.s; if (s) flushSettings(s.split('.')[0]); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { moveIndicator(); DEVS.forEach(drawDonut); });
+  showTab(lsGet('kalk_tab') || 'x2d');
+  setLocked(true);
+  startAuth();
+}
+init();
+</script>
+<script src="nav-bar.js?v=20261208"></script>
+</body>
+</html>

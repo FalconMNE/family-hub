@@ -7,8 +7,13 @@
 // izmedju stranica, sto tjera browser da uvijek povuce svjezu verziju umjesto stare
 // keširane (npr. Opera je znala da posluzi zastarjelu stranicu bez ovoga).
 (function () {
-  var NAV_VER = "20260821";
+  var NAV_VER = "20261208";
   var ICONS = {
+    calculator:
+      '<rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/>' +
+      '<line x1="8" y1="11" x2="8" y2="11"/><line x1="12" y1="11" x2="12" y2="11"/><line x1="16" y1="11" x2="16" y2="11"/>' +
+      '<line x1="8" y1="15" x2="8" y2="15"/><line x1="12" y1="15" x2="12" y2="15"/><line x1="16" y1="15" x2="16" y2="18"/>' +
+      '<line x1="8" y1="18" x2="12" y2="18"/>',
     droplets:
       '<path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/>' +
       '<path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/>',
@@ -44,6 +49,8 @@
   // gore pored dugmeta za odjavu, na računaru u bočnoj traci odmah iznad Odjave. Ionako je
   // to sporedna/administrativna radnja, a ne nešto što se koristi svakodnevno kao ostale.
   var BACKUP_APP = { label: "Backup", icon: svgIcon(ICONS.cloudBackup), file: "backup.html", enabled: true };
+  // Kalkulator cijene (3D štampa i laser) stoji uz Backup, samo za roditelje.
+  var CALC_APP = { label: "Kalkulator", icon: svgIcon(ICONS.calculator), file: "kalkulator.html", enabled: true };
 
   var currentFile = (location.pathname.split("/").pop() || "index.html");
 
@@ -115,6 +122,7 @@
     // browseru ili odjavom.
     '<a class="fh-top-title" href="index.html?v=' + NAV_VER + '" aria-label="Početna strana">Family Hub</a>' +
     '<div class="fh-top-actions">' +
+      '<a class="fh-top-backup' + (CALC_APP.file === currentFile ? ' active' : '') + '" id="fhTopCalcLink" href="' + CALC_APP.file + '?v=' + NAV_VER + '" aria-label="Kalkulator" style="' + backupDisplay0 + '">' + CALC_APP.icon + '</a>' +
       '<a class="fh-top-backup' + (BACKUP_APP.file === currentFile ? ' active' : '') + '" id="fhTopBackupLink" href="' + BACKUP_APP.file + '?v=' + NAV_VER + '" aria-label="Backup" style="' + backupDisplay0 + '">' + BACKUP_APP.icon + '</a>' +
       '<button class="fh-top-logout" id="fhLogoutBtnTop" aria-label="Odjava">' + svgIcon(ICONS.logOut) + '</button>' +
     '</div>';
@@ -128,7 +136,7 @@
   sideBar.innerHTML =
     '<a class="fh-side-header" href="index.html?v=' + NAV_VER + '" aria-label="Početna strana"><img class="fh-side-logo" src="icons/sidebar-logo.png" alt="Family Hub" /><span class="fh-side-title">Family Hub</span></a>' +
     '<div class="fh-side-tabs">' + tabsHtml("side", appsForRole(pocetnaUloga)) + '</div>' +
-    '<div class="fh-side-secondary" id="fhSideSecondary" style="' + backupDisplay0 + '">' + tabsHtml("side", [BACKUP_APP]) + '</div>' +
+    '<div class="fh-side-secondary" id="fhSideSecondary" style="' + backupDisplay0 + '">' + tabsHtml("side", [CALC_APP, BACKUP_APP]) + '</div>' +
     '<button class="fh-logout-btn" id="fhLogoutBtn">' +
       '<span class="fh-icon">' + svgIcon(ICONS.logOut) + '</span>' +
       '<span class="fh-label">Odjava</span>' +
@@ -248,6 +256,8 @@
     var showBackup = showBackupForRole(role);
     var topBackupEl = document.getElementById("fhTopBackupLink");
     if (topBackupEl) topBackupEl.style.display = showBackup ? "" : "none";
+    var topCalcEl = document.getElementById("fhTopCalcLink");
+    if (topCalcEl) topCalcEl.style.display = showBackup ? "" : "none";
     var sideSecondaryEl = document.getElementById("fhSideSecondary");
     if (sideSecondaryEl) sideSecondaryEl.style.display = showBackup ? "" : "none";
   }
