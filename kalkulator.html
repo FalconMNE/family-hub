@@ -160,6 +160,9 @@ input.bad{border-color:var(--red)}
 .sub-h{display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; font-size:11px; font-weight:750; text-transform:uppercase; letter-spacing:.08em; color:var(--accent-text)}
 .sub-h span:last-child:not(:first-child){font-family:var(--mono); color:var(--muted); text-transform:none; letter-spacing:0; font-weight:600}
 .hint{font-size:12px; color:var(--muted)}
+.plate-tag{font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--accent-text)}
+.plates{display:flex; flex-direction:column; gap:14px} .plates:empty{display:none}
+.btn.sm{min-height:30px; padding:0 10px; font-size:12px}
 .warn{font-size:12.5px; padding:11px 13px; border-radius:13px; background:rgba(251,191,36,.12); border:1px solid rgba(251,191,36,.3); color:var(--amber)}
 .warn.red{background:rgba(244,63,94,.12); border-color:rgba(244,63,94,.35); color:var(--red)}
 
@@ -468,6 +471,7 @@ tfoot td{font-weight:800; background:var(--soft)}
 <li><strong>Materijal 1:</strong> izaberi filament i upiši težinu u gramima.</li>
 <li><strong>Materijal 2 / potpora:</strong> samo ako koristiš drugi filament. Ako je potpora od istog materijala, uračunaj je u težinu materijala 1.</li>
 <li><strong>Sati i minuti:</strong> vrijeme štampe.</li>
+<li><strong>Dodaj ploču:</strong> ako se model štampa na više ploča (kao na Bambu Lab MakerWorld stranici: „2 Plates“), klikni <strong>Dodaj ploču</strong> i upiši materijale, težinu i vrijeme svake ploče posebno. Kalkulator sabira sve ploče u cijenu jednog komada.</li>
 <li><strong>Komada na ploči:</strong> ako štampaš više komada odjednom, upiši koliko ih je. Tada težinu i vrijeme upisuješ za cijelu ploču, a kalkulator ih dijeli po komadu.</li>
 <li><strong>Pakovanje / dodaci:</strong> kutija, kesa, magneti, šrafovi i slično, po komadu.</li>
 <li><strong>Ručni rad:</strong> minuti po komadu za skidanje potpora, čišćenje i pakovanje.</li>
@@ -649,7 +653,7 @@ const COMMON_BLANK = {
   extras: '', laborMins: ''
 };
 const BLANK = {
-  x2d: Object.assign({}, COMMON_BLANK, { mat1: 'pla', w1: '', mat2: 'none', w2: '', perPlate: '', hours: '', mins: '' }),
+  x2d: Object.assign({}, COMMON_BLANK, { mat1: 'pla', w1: '', mat2: 'none', w2: '', perPlate: '', hours: '', mins: '', plates: [] }),
   f1: Object.assign({}, COMMON_BLANK, {
     laser: 'diode', dH: '', dM: '', iH: '', iM: '', passes: '1', perPass: true,
     matName: '', priceMode: 'piece', matPrice: '', perSheet: '', areaW: '', areaH: '',
@@ -707,6 +711,7 @@ function fmtTime(hours) {
   const h = Math.floor(total / 60), m = total % 60;
   return h ? `${h} h ${m} min` : `${m} min`;
 }
+const plateWord = n => `${n} ${n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14) ? 'ploče' : 'ploča'}`;
 const newId = () => 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
 /* ============================================================
@@ -736,11 +741,19 @@ function sanitizeSettings(raw) {
   });
   return out;
 }
+const MAX_PLATES = 12;   // ukupno ploča po modelu (prva + dodatne)
+function sanitizePlate(p) {
+  const o = { mat1: 'pla', w1: '', mat2: 'none', w2: '', hours: '', mins: '', perPlate: '' };
+  if (isObj(p)) Object.keys(o).forEach(k => { if (k in p) o[k] = str(p[k], k.startsWith('mat') ? 60 : 40); });
+  ['mat1', 'mat2'].forEach(k => { if (o[k] !== 'none' && !/^[\w-]+$/.test(o[k])) o[k] = 'none'; });
+  return o;
+}
 function sanitizeInputs(dev, raw) {
   const out = clone(BLANK[dev]);
   if (!isObj(raw)) return out;
+  if (dev === 'x2d') out.plates = Array.isArray(raw.plates) ? raw.plates.slice(0, MAX_PLATES - 1).map(sanitizePlate) : [];
   Object.keys(out).forEach(k => {
-    if (!(k in raw)) return;
+    if (k === 'plates' || !(k in raw)) return;
     out[k] = typeof out[k] === 'boolean' ? raw[k] === true : str(raw[k]);
   });
   const allowed = { shipBy: ['buyer', 'me'], discType: ['pct', 'eur'], mode: ['factor', 'margin', 'fixed'], roundType: ['x90', 'x99', 'x50', 'eur'], laser: ['diode', 'ir', 'both'], priceMode: ['piece', 'sheet', 'area'], prepPer: ['series', 'piece'] };
@@ -750,6 +763,10 @@ function sanitizeInputs(dev, raw) {
 function sanitizeSnap(s) {
   const out = {};
   if (isObj(s)) ['mat1', 'mat2'].forEach(k => { if (isObj(s[k])) out[k] = sanitizeMaterial(s[k], 0); });
+  if (isObj(s) && isObj(s.extra)) {        // materijali dodatnih ploča
+    out.extra = {};
+    Object.keys(s.extra).slice(0, 40).forEach(id => { if (/^[\w-]+$/.test(id) && isObj(s.extra[id])) out.extra[id] = sanitizeMaterial(s.extra[id], 0); });
+  }
   return out;
 }
 function sanitizeProducts(dev, list) {
@@ -922,21 +939,29 @@ function findMaterial(id, snap) {
   return settings.x2d.materials.find(m => m.id === id) || (snap && snap.id === id ? snap : null);
 }
 
-// Direktni troškovi po komadu, Bambu Lab X2D
+// Direktni troškovi po komadu, Bambu Lab X2D. Model može imati više ploča (prva + dodatne); svaka ima
+// svoje materijale, težine, vrijeme i broj komada na ploči. Troškovi svih ploča se sabiraju po komadu.
 function directX2D(inp, snap = {}) {
   const s = settings.x2d;
-  const m1 = findMaterial(inp.mat1, snap.mat1), m2 = findMaterial(inp.mat2, snap.mat2);
-  const n = atLeastOne(inp.perPlate);
-  const w1 = num(inp.w1) / n, w2 = num(inp.w2) / n;
-  const hours = (num(inp.hours) + num(inp.mins) / 60) / n;
+  const extra = snap.extra || {};
   const waste = 1 + num(s.wastePct) / 100;
-  const c1 = m1 ? w1 / 1000 * num(m1.price) * waste : 0;
-  const c2 = m2 ? w2 / 1000 * num(m2.price) * waste : 0;
-  const used = [[m1, w1], [m2, w2]].filter(a => a[0] && a[1] > 0).map(a => num(a[0].kw));
-  const kw = used.length ? Math.max(...used) : (m1 ? num(m1.kw) : m2 ? num(m2.kw) : 0);
-  const kwh = hours * kw;
-  const elec = kwh * num(s.elecPrice);
-  const amort = hours * num(s.depreciation);
+  const list = [{ mat1: inp.mat1, w1: inp.w1, mat2: inp.mat2, w2: inp.w2, hours: inp.hours, mins: inp.mins, perPlate: inp.perPlate, s1: snap.mat1, s2: snap.mat2 }]
+    .concat((Array.isArray(inp.plates) ? inp.plates : []).map(pl => Object.assign({}, pl, { s1: extra[pl.mat1], s2: extra[pl.mat2] })));
+  const P = list.map(pl => {
+    const m1 = findMaterial(pl.mat1, pl.s1), m2 = findMaterial(pl.mat2, pl.s2);
+    const n = atLeastOne(pl.perPlate);
+    const w1 = num(pl.w1) / n, w2 = num(pl.w2) / n;
+    const hours = (num(pl.hours) + num(pl.mins) / 60) / n;
+    const c1 = m1 ? w1 / 1000 * num(m1.price) * waste : 0;
+    const c2 = m2 ? w2 / 1000 * num(m2.price) * waste : 0;
+    const used = [[m1, w1], [m2, w2]].filter(a => a[0] && a[1] > 0).map(a => num(a[0].kw));
+    const kw = used.length ? Math.max(...used) : (m1 ? num(m1.kw) : m2 ? num(m2.kw) : 0);
+    const kwh = hours * kw;
+    const elec = kwh * num(s.elecPrice), amort = hours * num(s.depreciation);
+    return { m1, m2, n, w1, w2, hours, c1, c2, kw, kwh, elec, amort, weight: (m1 ? w1 : 0) + (m2 ? w2 : 0), cost: c1 + c2 + elec + amort };
+  });
+  const sum = k => P.reduce((a, p) => a + p[k], 0);
+  const c1 = sum('c1'), c2 = sum('c2'), kwh = sum('kwh'), elec = sum('elec'), amort = sum('amort'), hours = sum('hours'), weight = sum('weight');
   const labor = num(inp.laborMins) / 60 * num(s.laborRate);
   const items = [
     { key: 'mat1', label: 'Materijal 1', note: s.wastePct ? `+${fmtNum(num(s.wastePct))}% škarta` : '', value: c1, color: '#10b981' },
@@ -946,8 +971,11 @@ function directX2D(inp, snap = {}) {
     { key: 'labor', label: 'Ručni rad', value: labor, color: '#a855f7' },
     { key: 'pack', label: 'Pakovanje i dodaci', value: num(inp.extras), color: '#94a3b8' }
   ];
-  const weight = (m1 ? w1 : 0) + (m2 ? w2 : 0);
-  return { items, m1, m2, n, w1, w2, weight, hours, kw, kwh, machine: c1 + c2 + elec + amort, matLabel: [m1, m2].filter((m, i) => m && [w1, w2][i] > 0).map(m => m.name).join(' + ') || (m1 ? m1.name : '') };
+  const names = [];
+  P.forEach(p => [[p.m1, p.w1], [p.m2, p.w2]].forEach(a => { if (a[0] && a[1] > 0 && !names.includes(a[0].name)) names.push(a[0].name); }));
+  const first = P[0];
+  return { items, m1: first.m1, m2: first.m2, n: first.n, w1: first.w1, w2: first.w2, weight, hours, kw: first.kw, kwh, plates: P, np: P.length,
+    machine: c1 + c2 + elec + amort, matLabel: names.join(' + ') || (first.m1 ? first.m1.name : '') };
 }
 
 const f1AmortRate = () => num(settings.f1.deviceHours) > 0 ? num(settings.f1.devicePrice) / num(settings.f1.deviceHours) : 0;
@@ -1068,6 +1096,7 @@ function x2dFields() {
   return `<div class="card stack">
     ${cardHead('printer3d', 'Podaci iz Bambu Studija', 'Prepiši iz prozora <em>Slicing Result</em>', formButtons)}
     ${nameQty('npr. Držač za slušalice')}
+    <div class="plate-tag" data-o="plate1tag" hidden>Ploča 1</div>
     <div class="sub">
       <div class="sub-h"><span>Glavna mlaznica · materijal 1</span><span data-o="price1"></span></div>
       <div class="grid mat"><label class="f"><span>Materijal</span><select data-k="mat1"></select></label>${fNum('w1', '<i data-o="wl1" style="font-style:normal">Težina po komadu</i>', 'g')}</div>
@@ -1082,6 +1111,9 @@ function x2dFields() {
       <div class="grid g3">${fNum('hours', 'Sati', 'sat')}${fNum('mins', 'Minuti', 'min')}${fNum('perPlate', 'Komada na ploči', 'kom', '1')}</div>
       <div class="hint" data-o="plateHint"></div>
     </div>
+    <div class="plates" data-o="plates"></div>
+    <div class="row"><button class="btn" type="button" data-action="add-plate">${icon('plus')}Dodaj ploču</button></div>
+    <div class="hint" data-o="plateSum" hidden></div>
     <div class="grid">${fNum('extras', 'Pakovanje / dodaci po komadu', '€')}${fNum('laborMins', 'Ručni rad po komadu', 'min')}</div>
   </div>`;
 }
@@ -1219,6 +1251,39 @@ function fillMaterialSelects() {
       else drafts.x2d[k] = 'none';
     }
     sel.value = drafts.x2d[k];
+  });
+  renderPlates();
+}
+
+function pNum(k, label, unit, ph = '0') {
+  return `<label class="f"><span>${label}</span><span class="in has-u"><input type="text" inputmode="decimal" autocomplete="off" data-pk="${k}" placeholder="${ph}"><em>${unit}</em></span></label>`;
+}
+// Dodatne ploče se iscrtavaju iznova samo kad se promijeni njihov broj, materijali ili proizvod (ne pri kucanju).
+function renderPlates() {
+  const box = out('x2d', 'plates');
+  if (!box) return;
+  const list = drafts.x2d.plates;
+  box.innerHTML = list.map((pl, i) => `<div class="sub" data-pi="${i}">
+    <div class="sub-h"><span>Ploča ${i + 2}</span><button class="btn sm danger" type="button" data-action="del-plate" data-i="${i}" aria-label="Ukloni ploču ${i + 2}">${icon('x')}Ukloni</button></div>
+    <div class="grid mat"><label class="f"><span>Materijal 1</span><select data-pk="mat1"></select></label>${pNum('w1', 'Težina ploče', 'g')}</div>
+    <div class="grid mat"><label class="f"><span>Materijal 2 / potpora</span><select data-pk="mat2"></select></label>${pNum('w2', 'Težina ploče', 'g')}</div>
+    <div class="grid g3">${pNum('hours', 'Sati', 'sat')}${pNum('mins', 'Minuti', 'min')}${pNum('perPlate', 'Komada na ploči', 'kom', '1')}</div>
+    <div class="hint" data-ph="${i}"></div>
+  </div>`).join('');
+  const snaps = draftSnap.x2d.extra || {};
+  $$('[data-pi]', box).forEach(card => {
+    const pl = list[Number(card.dataset.pi)];
+    $$('select[data-pk]', card).forEach(sel => {
+      const k = sel.dataset.pk;
+      sel.add(new Option(k === 'mat1' ? 'Bez materijala' : 'Ne koristi se', 'none'));
+      settings.x2d.materials.forEach(m => sel.add(new Option(`${m.name || 'Bez naziva'} (${fmtNum(num(m.price))} €/kg)`, m.id)));
+      if (pl[k] !== 'none' && !settings.x2d.materials.some(m => m.id === pl[k])) {
+        if (snaps[pl[k]]) sel.add(new Option(`${snaps[pl[k]].name} (obrisan iz tabele)`, pl[k]));
+        else pl[k] = 'none';
+      }
+      sel.value = pl[k];
+    });
+    $$('input[data-pk]', card).forEach(inp => { inp.value = pl[inp.dataset.pk]; markBad(inp); });
   });
 }
 
@@ -1437,16 +1502,27 @@ function recalc(dev) {
 }
 
 function renderX2DExtras(inp, r) {
-  const d = r.d, plate = d.n > 1;
+  const d = r.d, plate = d.n > 1, np = d.np;
   setText('x2d', 'price1', d.m1 ? `${fmtEur(num(d.m1.price))}/kg` : '—');
   setText('x2d', 'price2', d.m2 ? `${fmtEur(num(d.m2.price))}/kg` : 'neaktivna');
   out('x2d', 'mat2hint').hidden = !(num(inp.w2) > 0 && !d.m2);
   setText('x2d', 'wl1', plate ? 'Težina cijele ploče' : 'Težina po komadu');
   setText('x2d', 'wl2', plate ? 'Težina cijele ploče' : 'Težina po komadu');
   setText('x2d', 'timeTitle', plate ? 'Vrijeme štampe cijele ploče' : 'Vrijeme štampe po komadu');
-  setText('x2d', 'plateHint', plate
+  const pl1 = d.plates[0];
+  setText('x2d', 'plateHint', np > 1
+    ? `Ova ploča po komadu: ${fmtEur(pl1.cost)} · ${fmtNum(pl1.weight, 2)} g · ${fmtTime(pl1.hours)}`
+    : plate
     ? `Po komadu: ${fmtNum(d.w1 + (d.m2 ? d.w2 : 0), 2)} g · ${fmtTime(d.hours)}`
     : 'Ako je na ploči više komada, upiši broj, a težinu i vrijeme prepiši za cijelu ploču.');
+  out('x2d', 'plate1tag').hidden = np < 2;
+  d.plates.slice(1).forEach((p, i) => {
+    const h = $(`[data-ph="${i}"]`, view('x2d'));
+    if (h) h.textContent = `Ova ploča po komadu: ${fmtEur(p.cost)} · ${fmtNum(p.weight, 2)} g · ${fmtTime(p.hours)}`;
+  });
+  const sum = out('x2d', 'plateSum');
+  sum.hidden = np < 2;
+  sum.textContent = np < 2 ? '' : `Ukupno po komadu: ${plateWord(np)} · ${fmtNum(d.weight, 2)} g · ${fmtTime(d.hours)}`;
   const m = d.m2 && d.m2.kw > (d.m1 ? d.m1.kw : 0) && d.w2 > 0 ? d.m2 : d.m1;
   setText('x2d', 'chamber', `Komora: ${m && m.chamber ? m.chamber : '—'} · ${fmtNum(d.kw)} kW`);
   setText('x2d', 'perKg', r.perKg === null ? '—' : `${fmtEur(r.perKg)}/kg`);
@@ -1489,6 +1565,7 @@ function productMeta(p, r) {
   const parts = [r.d.matLabel];
   if (p.device === 'x2d' && r.d.weight > 0) parts.push(fmtNum(r.d.weight, 1) + ' g');
   if (r.d.hours > 0) parts.push(fmtTime(r.d.hours));
+  if (p.device === 'x2d' && r.d.np > 1) parts.push(plateWord(r.d.np));
   return parts.filter(Boolean).join(' · ');
 }
 
@@ -1667,6 +1744,12 @@ function settingsChanged(skip) {
 function snapshotMaterials(inp) {
   const snap = {};
   ['mat1', 'mat2'].forEach(k => { const m = findMaterial(inp[k], draftSnap.x2d[k]); if (m) snap[k] = clone(m); });
+  const extra = {};
+  (inp.plates || []).forEach(pl => ['mat1', 'mat2'].forEach(k => {
+    const m = findMaterial(pl[k], (draftSnap.x2d.extra || {})[pl[k]]);
+    if (m) extra[m.id] = clone(m);
+  }));
+  if (Object.keys(extra).length) snap.extra = extra;
   return snap;
 }
 function refreshSnaps() {
@@ -1674,6 +1757,12 @@ function refreshSnaps() {
     const m = settings.x2d.materials.find(x => x.id === p.inputs[k]);
     if (m) p.snap[k] = clone(m);
   }));
+  const keepExtra = (inp, snap) => (inp.plates || []).forEach(pl => ['mat1', 'mat2'].forEach(k => {
+    const m = settings.x2d.materials.find(x => x.id === pl[k]);
+    if (m) (snap.extra = snap.extra || {})[m.id] = clone(m);
+  }));
+  products.x2d.forEach(p => keepExtra(p.inputs, p.snap));
+  keepExtra(drafts.x2d, draftSnap.x2d);
   ['mat1', 'mat2'].forEach(k => {
     const m = settings.x2d.materials.find(x => x.id === drafts.x2d[k]);
     if (m) draftSnap.x2d[k] = clone(m);
@@ -1792,6 +1881,17 @@ function resetForm(dev, source, msg) {
   toast(msg);
 }
 
+function changePlates(el, what) {
+  const d = drafts.x2d;
+  if (what === 'add') {
+    if (d.plates.length >= MAX_PLATES - 1) return toast(`Najviše ${MAX_PLATES} ploča po modelu.`);
+    d.plates.push({ mat1: d.mat1 && d.mat1 !== 'none' ? d.mat1 : 'pla', w1: '', mat2: 'none', w2: '', hours: '', mins: '', perPlate: '' });
+  } else d.plates.splice(Number(el.dataset.i), 1);
+  renderPlates();
+  recalc('x2d');
+  saveDrafts();
+  if (what === 'add') { const last = $$('[data-pi]', view('x2d')).pop(); const f = last && $('input[data-pk="w1"]', last); if (f) f.focus(); }
+}
 function onAction(el) {
   const action = el.dataset.action;
   const viewEl = el.closest('.view');
@@ -1802,6 +1902,8 @@ function onAction(el) {
   if (action === 'theme') setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
   else if (action === 'example') resetForm(dev, EXAMPLE, 'Učitan je primjer.');
   else if (action === 'blank') resetForm(dev, BLANK, 'Polja su očišćena.');
+  else if (action === 'add-plate') changePlates(el, 'add')
+  else if (action === 'del-plate') changePlates(el, 'del')
   else if (action === 'save') saveProduct(dev, false);
   else if (action === 'update') saveProduct(dev, true);
   else if (action === 'load') loadProduct(el.dataset.devId, el.dataset.id);
@@ -1872,6 +1974,16 @@ function onInput(ev) {
     drafts[dev][key] = text;
     const target = $(`[data-k="${key}"]`, viewEl);
     target.value = text; target.classList.remove('bad');
+  } else if (el.dataset.pk) {
+    const card = el.closest('[data-pi]');
+    const pl = card && drafts.x2d.plates[Number(card.dataset.pi)];
+    if (!pl) return;
+    if (el.getAttribute('inputmode') === 'decimal') markBad(el);
+    pl[el.dataset.pk] = el.value;
+    if (el.tagName === 'SELECT') {
+      const m = settings.x2d.materials.find(x => x.id === el.value);
+      if (m) (draftSnap.x2d.extra = draftSnap.x2d.extra || {})[m.id] = clone(m);
+    }
   } else if (el.dataset.k) {
     if (el.getAttribute('inputmode') === 'decimal') markBad(el);
     readForm(dev);
