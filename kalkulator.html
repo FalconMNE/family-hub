@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kalkulator</title>
+<script>
+  // Tema (svijetla je zadana, kao u cijelom Family Hubu) postavlja se prije iscrtavanja i prije nav-bar.js.
+  try { if (localStorage.getItem('kalk_theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}
+</script>
 <meta name="theme-color" content="#F5F3EE">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -46,6 +50,45 @@
   color-scheme:light;
 }
 [data-dev="f1"]{--accent:#BF5B2C; --accent-text:#A84C20; --accent-soft:rgba(191,91,44,.12)}
+
+
+/* ---- Tamna tema (izgled samostalnog kalkulatora) ---- */
+:root{--nav-bg:#FAF8F4; --nav-line:#E6E1D8; --nav-text:#8A8578; --nav-active:#007991; --nav-active-bg:#DEE9E3; --nav-head:#0F222B}
+:root[data-theme="dark"]{
+  --bg:#080d15; --bg2:#0b111a; --card:rgba(20,28,42,.82); --card-solid:#141c2a; --soft:rgba(148,163,184,.07);
+  --line:rgba(148,163,184,.15); --line2:rgba(148,163,184,.28); --text:#eef2f8; --muted:#94a3b8; --faint:#64748b;
+  --field:#0f1725; --accent:#00ae42; --accent-text:#34d399; --accent-soft:rgba(0,174,66,.14);
+  --teal:#2dd4bf; --amber:#fbbf24; --green:#34d399; --red:#fb7185; --shadow:0 18px 45px -22px rgba(0,0,0,.8);
+  --display:var(--app-font);
+  --mono:ui-monospace,"SF Mono","Cascadia Mono","JetBrains Mono","Roboto Mono",Consolas,monospace;
+  --nav-bg:#0b111a; --nav-line:rgba(148,163,184,.18); --nav-text:#94a3b8; --nav-active:#34d399; --nav-active-bg:rgba(0,174,66,.14); --nav-head:#eef2f8;
+  color-scheme:dark;
+}
+:root[data-theme="dark"] [data-dev="f1"]{--accent:#f4622c; --accent-text:#ff8a5c; --accent-soft:rgba(244,98,44,.15)}
+:root[data-theme="dark"] ::selection{background:#00ae42}
+:root[data-theme="dark"] body{transition:background-color .3s,color .3s}
+:root[data-theme="dark"] body::before{content:""; position:fixed; inset:0; pointer-events:none; z-index:-1;
+  background:radial-gradient(60rem 32rem at 8% -8%,rgba(0,174,66,.16),transparent 60%),radial-gradient(52rem 30rem at 100% 0%,rgba(99,102,241,.14),transparent 62%)}
+:root[data-theme="dark"] .brand h1{font-size:clamp(20px,3.4vw,24px); font-weight:800}
+:root[data-theme="dark"] .card-h h2{font-size:15px; font-weight:750}
+:root[data-theme="dark"] .kpi::after{content:""; position:absolute; width:110px; height:110px; right:-45px; top:-45px; border-radius:50%; background:var(--glow); opacity:.16; filter:blur(8px)}
+:root[data-theme="dark"] .kpi.k-batch{background:linear-gradient(135deg,#4f46e5,#1d4ed8)}
+:root[data-theme="dark"] .kpi.k-batch .l,:root[data-theme="dark"] .kpi.k-batch .s{color:#e0e7ff}
+:root[data-theme="dark"] .kpi.k-batch.loss{background:linear-gradient(135deg,#be123c,#881337)}
+:root[data-theme="dark"] .help-btn[aria-pressed="true"]{background:#00ae42; border-color:#00ae42}
+:root[data-theme="dark"] .trick{background:linear-gradient(135deg,#0f172a,#132a22); border-color:rgba(0,174,66,.4); color:#eef2f8}
+:root[data-theme="dark"] .trick h2{color:#34d399} :root[data-theme="dark"] .trick p{color:#cbd5e1}
+:root[data-theme="dark"] .trick .big-val{background:rgba(0,0,0,.35); border-color:rgba(255,255,255,.1)}
+:root[data-theme="dark"] .trick .big-val strong{color:#34d399}
+:root[data-theme="dark"] .tag.x2d{background:rgba(0,174,66,.15); color:var(--green)}
+:root[data-theme="dark"] .tag.f1{background:rgba(244,98,44,.16); color:#f4793f}
+/* meni Family Huba prati temu kalkulatora */
+#fhNavTop,#fhNavBottom,#fhNavSide{background:var(--nav-bg) !important; border-color:var(--nav-line) !important}
+.fh-side-secondary{border-color:var(--nav-line) !important}
+.fh-tab,.fh-top-logout,.fh-top-backup,.fh-logout-btn{color:var(--nav-text) !important}
+.fh-tab.active,.fh-top-backup.active{color:var(--nav-active) !important; background:var(--nav-active-bg) !important}
+.fh-logout-btn:hover{background:var(--nav-active-bg) !important}
+.fh-top-title,.fh-side-title{color:var(--nav-head) !important}
 
 *{box-sizing:border-box; margin:0; padding:0}
 [hidden]{display:none !important}
@@ -112,7 +155,7 @@ main{padding-top:22px; padding-bottom:60px}
 .grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .span2{grid-column:1/-1}
 .f{display:flex; flex-direction:column; gap:5px; min-width:0}
-.f>span:not(.in),.lbl{font-size:12px; font-weight:600; color:var(--muted)}
+.f>span,.lbl{font-size:12px; font-weight:600; color:var(--muted)}
 .in{position:relative; display:flex}
 input[type=text],input[type=search],select{
   width:100%; min-width:0; height:42px; padding:0 12px; border-radius:12px; border:1px solid var(--line);
@@ -242,7 +285,6 @@ tfoot td{font-weight:800; background:var(--soft)}
   .toast{bottom:calc(78px + env(safe-area-inset-bottom)) !important}
 }
 @media (max-width:1100px){
-  .tab small{display:none}
   .cols{grid-template-columns:minmax(0,1fr)}
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -336,6 +378,9 @@ tfoot td{font-weight:800; background:var(--soft)}
       <div class="loading" id="loading">Učitavanje...</div>
     </div>
     <button class="help-btn" data-tab="help" title="Uputstvo za korišćenje" aria-label="Uputstvo za korišćenje" aria-pressed="false"><b aria-hidden="true">?</b><span>Uputstvo</span></button>
+    <button class="icon-btn" data-action="theme" title="Promijeni temu" aria-label="Promijeni temu">
+      <svg class="ic i-sun"><use href="#i-sun"/></svg><svg class="ic i-moon"><use href="#i-moon"/></svg>
+    </button>
   </div>
   <nav class="wrap tabs" role="tablist">
     <span class="tab-ind"></span>
@@ -1245,7 +1290,8 @@ function drawDonut(dev) {
   const size = cv.clientWidth;
   if (!size) return;
   const dpr = window.devicePixelRatio || 1;
-  if (cv.width !== Math.round(size * dpr)) { cv.width = cv.height = Math.round(size * dpr); }
+  const px = Math.round(size * dpr);
+  if (cv.width !== px || cv.height !== px) { cv.width = px; cv.height = px; }
   const ctx = cv.getContext('2d');
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, size, size);
@@ -1673,6 +1719,12 @@ function toast(msg, undo) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => $('#toast').classList.remove('show'), undo ? 6000 : 2800);
 }
+function setTheme(t) {
+  document.documentElement.dataset.theme = t;
+  try { localStorage.setItem('kalk_theme', t); } catch (e) {}
+  const mc = document.querySelector('meta[name="theme-color"]'); if (mc) mc.content = t === 'dark' ? '#080d15' : '#F5F3EE';
+  DEVS.forEach(drawDonut);
+}
 function moveIndicator() {
   const tab = $('.tab[aria-selected="true"]'), ind = $('.tab-ind');
   ind.hidden = !tab;
@@ -1754,7 +1806,8 @@ function onAction(el) {
   const row = el.closest('tr');
   const needsData = ['save', 'update', 'rename', 'delete', 'clear-all', 'export-json', 'import-json', 'add-mat', 'del-mat', 'reset-x2d', 'reset-f1'];
   if (!cloud.ready && needsData.includes(action)) return toast('Podaci iz baze još nijesu učitani.');
-  if (action === 'example') resetForm(dev, EXAMPLE, 'Učitan je primjer.');
+  if (action === 'theme') setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+  else if (action === 'example') resetForm(dev, EXAMPLE, 'Učitan je primjer.');
   else if (action === 'blank') resetForm(dev, BLANK, 'Polja su očišćena.');
   else if (action === 'save') saveProduct(dev, false);
   else if (action === 'update') saveProduct(dev, true);
