@@ -11,12 +11,24 @@
 <link rel="icon" type="image/png" sizes="16x16" href="icons/icon-16.png?v=7" />
 <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png?v=7" />
 <link rel="manifest" href="manifest.json" />
-<meta name="theme-color" content="#0F222B">
+<meta name="theme-color" content="var(--tx-0f222b)">
+<script>
+  // Tamna tema Family Huba: izbor se pamti po uređaju (fhTheme). Postavlja se prije iscrtavanja da ne bljesne svijetla.
+  (function () { var r = document.documentElement; r.setAttribute('data-dark-ready', '');
+    try { if (localStorage.getItem('fhTheme') === 'dark') { r.setAttribute('data-theme', 'dark');
+      var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = '#0b1118'; } } catch (e) {} })();
+</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Potrošnja vode">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style id="fh-theme-vars">
+:root{--bd-007991:#007991; --bd-dde7e4:#dde7e4; --bd-e6e1d8:#e6e1d8; --bd-f0ede5:#f0ede5; --bg-007991:#007991; --bg-0f222b:#0f222b; --bg-8a8578:#8a8578; --bg-eae6dc:#eae6dc; --bg-f5f3ee:#f5f3ee; --bg-faf8f4:#faf8f4; --bg-ffffff:#ffffff; --tx-007991:#007991; --tx-0f222b:#0f222b; --tx-26313a:#26313a; --tx-5b6670:#5b6670; --tx-5b6b70:#5b6b70; --tx-5e8b7e:#5e8b7e; --tx-8a8578:#8a8578; --tx-b0524a:#b0524a; --tx-b8895e:#b8895e; --tx-d6d1c6:#d6d1c6; --tx-e6e1d8:#e6e1d8; --tx-ffffff:#ffffff;}
+:root[data-theme="dark"]{--bd-dde7e4:#27333b; --bd-e6e1d8:#27323a; --bd-f0ede5:#29353e; --bg-eae6dc:#0b0f12; --bg-f5f3ee:#12191e; --bg-faf8f4:#162026; --bg-ffffff:#1f2c35; --tx-007991:#a2d9e4; --tx-0f222b:#cee3ee; --tx-26313a:#ccd3d8; --tx-5b6670:#a6b3bc; --tx-5b6b70:#a6b3bc; --tx-5e8b7e:#97b8af; --tx-8a8578:#92a2ad; --tx-b0524a:#c8827c; --tx-b8895e:#c19872; color-scheme:dark;}
+
+:root[data-theme="dark"] .logo-row img{background:#fff; border-radius:12px; padding:6px 12px}
+</style>
 <style>
   /* Forsira svijetlu temu za nativne kontrole (select padajuće liste) - vidi objašnjenje u raspored.html. */
   :root { color-scheme: light; }
@@ -24,8 +36,8 @@
   @keyframes fhspin { to { transform: rotate(360deg); } }
   body {
     font-family: 'Public Sans', sans-serif;
-    background: #F5F3EE;
-    color: #26313A;
+    background: var(--bg-f5f3ee);
+    color: var(--tx-26313a);
     min-height: 100vh;
     display: flex;
     justify-content: center;
@@ -37,102 +49,102 @@
     .wrap { max-width: 560px; }
     .card { padding: 18px; }
   }
-  h1 { font-family: 'Fraunces', Georgia, serif; font-size: 26px; font-weight: 700; color: #0F222B; letter-spacing: -0.02em; }
+  h1 { font-family: 'Fraunces', Georgia, serif; font-size: 26px; font-weight: 700; color: var(--tx-0f222b); letter-spacing: -0.02em; }
   .logo-row { display: flex; justify-content: center; margin-bottom: 14px; }
   .logo-row img { height: 48px; width: auto; }
   .header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
   .header-left { display: flex; align-items: center; gap: 10px; }
   .icon-btn {
-    background: #fff; border: 1px solid #E6E1D8; border-radius: 10px;
+    background: var(--bg-ffffff); border: 1px solid var(--bd-e6e1d8); border-radius: 10px;
     width: 42px; height: 42px; display: flex; align-items: center; justify-content: center;
-    cursor: pointer; color: #5B6670;
+    cursor: pointer; color: var(--tx-5b6670);
   }
-  .tabs { display: flex; gap: 4px; background: #EAE6DC; border-radius: 12px; padding: 4px; margin: 16px 0 18px; }
+  .tabs { display: flex; gap: 4px; background: var(--bg-eae6dc); border-radius: 12px; padding: 4px; margin: 16px 0 18px; }
   .tab {
     flex: 1; padding: 8px 0; border-radius: 9px; border: none; background: transparent;
-    color: #8A8578; font-weight: 600; font-size: 13.5px; cursor: pointer; font-family: inherit;
+    color: var(--tx-8a8578); font-weight: 600; font-size: 13.5px; cursor: pointer; font-family: inherit;
   }
-  .tab.active { background: #fff; color: #0F222B; box-shadow: 0 1px 3px rgba(27,58,74,0.12); }
+  .tab.active { background: var(--bg-ffffff); color: var(--tx-0f222b); box-shadow: 0 1px 3px rgba(27,58,74,0.12); }
   .month-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
   .nav-btn {
-    width: 40px; height: 40px; border-radius: 9px; border: 1px solid #E6E1D8; background: #fff;
-    color: #0F222B; display: flex; align-items: center; justify-content: center; cursor: pointer;
+    width: 40px; height: 40px; border-radius: 9px; border: 1px solid var(--bd-e6e1d8); background: var(--bg-ffffff);
+    color: var(--tx-0f222b); display: flex; align-items: center; justify-content: center; cursor: pointer;
   }
-  .nav-btn:disabled { color: #D6D1C6; cursor: default; }
-  .month-name { font-family: 'Fraunces', Georgia, serif; font-size: 19px; font-weight: 600; color: #0F222B; }
+  .nav-btn:disabled { color: var(--tx-d6d1c6); cursor: default; }
+  .month-name { font-family: 'Fraunces', Georgia, serif; font-size: 19px; font-weight: 600; color: var(--tx-0f222b); }
   .period-selects { display: flex; align-items: center; gap: 6px; }
   .period-select {
-    font-family: 'Fraunces', Georgia, serif; font-size: 15px; font-weight: 600; color: #0F222B;
-    border: 1px solid #E6E1D8; border-radius: 9px; background: #fff; padding: 7px 6px;
+    font-family: 'Fraunces', Georgia, serif; font-size: 15px; font-weight: 600; color: var(--tx-0f222b);
+    border: 1px solid var(--bd-e6e1d8); border-radius: 9px; background: var(--bg-ffffff); padding: 7px 6px;
     outline: none; cursor: pointer;
   }
   .card {
-    background: #fff; border-radius: 14px; padding: 14px;
+    background: var(--bg-ffffff); border-radius: 14px; padding: 14px;
     box-shadow: 0 1px 2px rgba(27,58,74,0.06), 0 8px 20px -10px rgba(27,58,74,0.1);
   }
   .meter-card { margin-bottom: 12px; }
   .meter-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-  .meter-name { font-weight: 700; font-size: 14.5px; color: #0F222B; }
+  .meter-name { font-weight: 700; font-size: 14.5px; color: var(--tx-0f222b); }
   .meter-consumption { font-size: 12.5px; font-weight: 700; }
   .fields { display: flex; gap: 8px; margin-bottom: 10px; }
   .field { flex: 1; }
-  .field label { font-size: 11px; color: #8A8578; display: block; margin-bottom: 3px; font-weight: 600; }
+  .field label { font-size: 11px; color: var(--tx-8a8578); display: block; margin-bottom: 3px; font-weight: 600; }
   .field input {
-    width: 100%; border: 1px solid #E6E1D8; border-radius: 9px; padding: 8px 10px;
-    font-size: 14.5px; outline: none; background: #FAF8F4; font-family: inherit;
+    width: 100%; border: 1px solid var(--bd-e6e1d8); border-radius: 9px; padding: 8px 10px;
+    font-size: 14.5px; outline: none; background: var(--bg-faf8f4); font-family: inherit;
   }
-  .field input:focus { border-color: #007991; }
-  .costs-row { display: flex; justify-content: space-between; font-size: 13px; color: #8A8578; }
+  .field input:focus { border-color: var(--bd-007991); }
+  .costs-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--tx-8a8578); }
   .total-row {
-    display: flex; justify-content: space-between; font-size: 15px; font-weight: 700; color: #0F222B;
-    margin-top: 6px; padding-top: 8px; border-top: 1px solid #F0EDE5;
+    display: flex; justify-content: space-between; font-size: 15px; font-weight: 700; color: var(--tx-0f222b);
+    margin-top: 6px; padding-top: 8px; border-top: 1px solid var(--bd-f0ede5);
   }
   .diff-row {
-    margin-top: 10px; padding-top: 10px; border-top: 1px dashed #E6E1D8;
-    font-size: 12.5px; color: #8A8578;
+    margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--bd-e6e1d8);
+    font-size: 12.5px; color: var(--tx-8a8578);
   }
-  .diff-row strong.pos { color: #007991; }
-  .diff-row strong.neg { color: #B0524A; }
+  .diff-row strong.pos { color: var(--tx-007991); }
+  .diff-row strong.neg { color: var(--tx-b0524a); }
   .overview-card { margin-bottom: 16px; }
-  .overview-title { font-size: 13px; font-weight: 700; color: #0F222B; margin-bottom: 8px; }
+  .overview-title { font-size: 13px; font-weight: 700; color: var(--tx-0f222b); margin-bottom: 8px; }
   .legend-row { display: flex; align-items: center; justify-content: space-between; padding: 6px 0; }
   .legend-left { display: flex; align-items: center; gap: 8px; }
   .dot { width: 8px; height: 8px; border-radius: 4px; display: inline-block; }
   .legend-name { font-size: 13.5px; font-weight: 600; }
-  .legend-total { font-size: 13.5px; font-weight: 700; color: #0F222B; text-align: right; }
-  .legend-sub { font-size: 11.5px; color: #8A8578; text-align: right; }
-  .status { font-size: 13px; color: #8A8578; margin-bottom: 12px; }
-  .status.err { color: #B0524A; }
-  .status.ok { color: #5E8B7E; }
+  .legend-total { font-size: 13.5px; font-weight: 700; color: var(--tx-0f222b); text-align: right; }
+  .legend-sub { font-size: 11.5px; color: var(--tx-8a8578); text-align: right; }
+  .status { font-size: 13px; color: var(--tx-8a8578); margin-bottom: 12px; }
+  .status.err { color: var(--tx-b0524a); }
+  .status.ok { color: var(--tx-5e8b7e); }
   .modal-overlay {
     position: fixed; inset: 0; background: rgba(27,58,74,0.35);
     display: none; align-items: flex-end; justify-content: center; z-index: 10000;
   }
   .modal-overlay.open { display: flex; }
   .modal {
-    background: #F5F3EE; border-radius: 18px 18px 0 0; padding: 20px;
+    background: var(--bg-f5f3ee); border-radius: 18px 18px 0 0; padding: 20px;
     width: 100%; max-width: 480px; max-height: 85vh; overflow-y: auto;
   }
   .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-  .modal-title { font-family: 'Fraunces', Georgia, serif; font-size: 19px; font-weight: 700; color: #0F222B; }
+  .modal-title { font-family: 'Fraunces', Georgia, serif; font-size: 19px; font-weight: 700; color: var(--tx-0f222b); }
   .section-label {
-    font-size: 12.5px; font-weight: 700; color: #8A8578; text-transform: uppercase;
+    font-size: 12.5px; font-weight: 700; color: var(--tx-8a8578); text-transform: uppercase;
     letter-spacing: 0.04em; margin-bottom: 8px;
   }
   .rate-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
   .rate-row input {
-    width: 90px; border: 1px solid #E6E1D8; border-radius: 8px; padding: 6px 8px;
-    text-align: right; background: #fff; font-family: inherit;
+    width: 90px; border: 1px solid var(--bd-e6e1d8); border-radius: 8px; padding: 6px 8px;
+    text-align: right; background: var(--bg-ffffff); font-family: inherit;
   }
   .label-input {
-    width: 100%; border: 1px solid #E6E1D8; border-radius: 8px; padding: 8px 10px;
-    background: #fff; margin-bottom: 8px; font-family: inherit;
+    width: 100%; border: 1px solid var(--bd-e6e1d8); border-radius: 8px; padding: 8px 10px;
+    background: var(--bg-ffffff); margin-bottom: 8px; font-family: inherit;
   }
   .save-btn {
-    width: 100%; background: #0F222B; color: #fff; border: none; border-radius: 10px;
+    width: 100%; background: var(--bg-0f222b); color: var(--tx-ffffff); border: none; border-radius: 10px;
     padding: 12px 0; font-weight: 700; font-size: 14.5px; cursor: pointer; font-family: inherit;
   }
-  .close-btn { background: none; border: none; cursor: pointer; color: #8A8578; }
+  .close-btn { background: none; border: none; cursor: pointer; color: var(--tx-8a8578); }
   svg { display: block; }
   #chart { width: 100%; height: 220px; }
 
@@ -140,22 +152,22 @@
   #loginScreen {
     min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;
   }
-  .login-card { width: 100%; max-width: 360px; background: #fff; border-radius: 16px; padding: 28px 22px;
+  .login-card { width: 100%; max-width: 360px; background: var(--bg-ffffff); border-radius: 16px; padding: 28px 22px;
     box-shadow: 0 1px 2px rgba(27,58,74,0.06), 0 8px 24px -8px rgba(27,58,74,0.12); }
   .login-logo { display: flex; justify-content: center; margin-bottom: 18px; }
   .login-logo img { height: 40px; width: auto; }
-  .login-title { font-family: 'Fraunces', Georgia, serif; font-size: 21px; font-weight: 700; color: #0F222B;
+  .login-title { font-family: 'Fraunces', Georgia, serif; font-size: 21px; font-weight: 700; color: var(--tx-0f222b);
     text-align: center; margin-bottom: 22px; }
   .login-field { margin-bottom: 14px; }
-  .login-field label { font-size: 12.5px; color: #8A8578; font-weight: 600; display: block; margin-bottom: 5px; }
-  .login-field input { width: 100%; border: 1px solid #E6E1D8; border-radius: 9px; padding: 11px 12px;
-    font-size: 15px; outline: none; background: #FAF8F4; font-family: inherit; }
-  .login-field input:focus { border-color: #007991; }
-  .login-btn { width: 100%; background: #0F222B; color: #fff; border: none; border-radius: 10px;
+  .login-field label { font-size: 12.5px; color: var(--tx-8a8578); font-weight: 600; display: block; margin-bottom: 5px; }
+  .login-field input { width: 100%; border: 1px solid var(--bd-e6e1d8); border-radius: 9px; padding: 11px 12px;
+    font-size: 15px; outline: none; background: var(--bg-faf8f4); font-family: inherit; }
+  .login-field input:focus { border-color: var(--bd-007991); }
+  .login-btn { width: 100%; background: var(--bg-0f222b); color: var(--tx-ffffff); border: none; border-radius: 10px;
     padding: 13px 0; font-weight: 700; font-size: 15px; cursor: pointer; font-family: inherit; margin-top: 6px; }
-  .login-error { color: #B0524A; font-size: 13px; margin-top: 10px; text-align: center; min-height: 18px; }
+  .login-error { color: var(--tx-b0524a); font-size: 13px; margin-top: 10px; text-align: center; min-height: 18px; }
   .logout-row { text-align: center; margin-top: 14px; }
-  .logout-btn { background: none; border: none; color: #8A8578; font-size: 12.5px; text-decoration: underline;
+  .logout-btn { background: none; border: none; color: var(--tx-8a8578); font-size: 12.5px; text-decoration: underline;
     cursor: pointer; font-family: inherit; }
 
   /* --- Desktop optimizacija (siri ekrani, npr. kad je bocna nav traka aktivna) --- */
@@ -169,9 +181,9 @@
 </head>
 <body>
 
-<div id="appLoading" style="position:fixed; inset:0; z-index:5; display:none; flex-direction:column; align-items:center; justify-content:center; gap:14px; background:#F5F3EE; font-family:'Public Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
-  <div style="width:34px; height:34px; border:3px solid #DDE7E4; border-top-color:#007991; border-radius:50%; animation:fhspin 0.8s linear infinite;"></div>
-  <div style="font-size:14px; font-weight:600; color:#5B6B70;">Učitavanje…</div>
+<div id="appLoading" style="position:fixed; inset:0; z-index:5; display:none; flex-direction:column; align-items:center; justify-content:center; gap:14px; background:var(--bg-f5f3ee); font-family:'Public Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
+  <div style="width:34px; height:34px; border:3px solid var(--bd-dde7e4); border-top-color:var(--bd-007991); border-radius:50%; animation:fhspin 0.8s linear infinite;"></div>
+  <div style="font-size:14px; font-weight:600; color:var(--tx-5b6b70);">Učitavanje…</div>
 </div>
 
 <div id="loginScreen" style="display:none">
@@ -197,11 +209,11 @@
   </div>
   <div class="header">
     <div class="header-left">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#007991" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/></svg>
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--tx-007991)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/></svg>
       <h1>Potrošnja vode</h1>
     </div>
     <button class="icon-btn" id="settingsBtn" aria-label="Podešavanja">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B6670" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--tx-5b6670)" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
     </button>
   </div>
 
@@ -344,9 +356,9 @@ function migrateLegacyMonths(months) {
 }
 
 const DEFAULT_METERS = [
-  { key: "glavni", label: "Glavni (4123315)", color: "#007991", isMain: true },
-  { key: "stan3", label: "Stan 3 (4123305)", color: "#5E8B7E", isMain: false },
-  { key: "stan4", label: "Stan 4 (4123011)", color: "#B8895E", isMain: false },
+  { key: "glavni", label: "Glavni (4123315)", color: "var(--tx-007991)", isMain: true },
+  { key: "stan3", label: "Stan 3 (4123305)", color: "var(--tx-5e8b7e)", isMain: false },
+  { key: "stan4", label: "Stan 4 (4123011)", color: "var(--tx-b8895e)", isMain: false },
 ];
 
 const DEFAULT_RATES = {
@@ -476,7 +488,7 @@ function renderUnos() {
 
   let html = `
     <div class="month-nav">
-      <button class="nav-btn" id="prevMonth" ${monthIdx === 0 ? "disabled" : ""}>${svgIcon("left", monthIdx === 0 ? "#D6D1C6" : "#0F222B")}</button>
+      <button class="nav-btn" id="prevMonth" ${monthIdx === 0 ? "disabled" : ""}>${svgIcon("left", monthIdx === 0 ? "var(--tx-d6d1c6)" : "var(--tx-0f222b)")}</button>
       <div class="period-selects">
         <select class="period-select" id="monthSelect">
           ${MONTHS.map((mn, i) => `<option value="${i}" ${i === monthIdx % 12 ? "selected" : ""}>${mn}</option>`).join("")}
@@ -485,7 +497,7 @@ function renderUnos() {
           ${yearOptions().map((y) => `<option value="${y}" ${y === info.year ? "selected" : ""}>${y}.</option>`).join("")}
         </select>
       </div>
-      <button class="nav-btn" id="nextMonth">${svgIcon("right", "#0F222B")}</button>
+      <button class="nav-btn" id="nextMonth">${svgIcon("right", "var(--tx-0f222b)")}</button>
     </div>
   `;
 
@@ -514,7 +526,7 @@ function renderUnos() {
           <span>Fiksni dio: ${fmt(r.fixedShare)} ${state.rates.currency}</span>
         </div>
         <div class="total-row"><span>Ukupno</span><span>${fmt(r.total)} ${state.rates.currency}</span></div>
-        ${m.isMain ? `<div class="diff-row">Razlika (glavno − podbrojila): <strong class="${computed.diff < 0 ? "neg" : "pos"}">${fmt(computed.diff)} ${state.rates.currency}</strong> <span style="color:#8A8578;">(${fmt(computed.diffConsumption, 1)} m³)</span></div>` : ""}
+        ${m.isMain ? `<div class="diff-row">Razlika (glavno − podbrojila): <strong class="${computed.diff < 0 ? "neg" : "pos"}">${fmt(computed.diff)} ${state.rates.currency}</strong> <span style="color:var(--tx-8a8578);">(${fmt(computed.diffConsumption, 1)} m³)</span></div>` : ""}
       </div>
     `;
   });
@@ -576,11 +588,11 @@ function renderGodisnje() {
 
   let html = `
     <div class="month-nav">
-      <button class="nav-btn" id="prevYear" ${overviewYear <= START_YEAR ? "disabled" : ""}>${svgIcon("left", overviewYear <= START_YEAR ? "#D6D1C6" : "#0F222B")}</button>
+      <button class="nav-btn" id="prevYear" ${overviewYear <= START_YEAR ? "disabled" : ""}>${svgIcon("left", overviewYear <= START_YEAR ? "var(--tx-d6d1c6)" : "var(--tx-0f222b)")}</button>
       <select class="period-select" id="yearSelectOverview">
         ${yearOptions().map((y) => `<option value="${y}" ${y === overviewYear ? "selected" : ""}>${y}.</option>`).join("")}
       </select>
-      <button class="nav-btn" id="nextYear">${svgIcon("right", "#0F222B")}</button>
+      <button class="nav-btn" id="nextYear">${svgIcon("right", "var(--tx-0f222b)")}</button>
     </div>
   `;
   html += `<div class="card overview-card"><div class="overview-title">Potrošnja kroz mjesece (m³)</div><div id="chart"></div></div>`;
@@ -659,8 +671,8 @@ function drawChart(rows) {
   for (let i = 0; i <= tickCount; i++) {
     const val = i * step;
     const y = scaleY(val);
-    svg += `<line x1="${padLeft}" y1="${y}" x2="${w - padRight}" y2="${y}" stroke="#E6E1D8" stroke-width="1" stroke-dasharray="3,3"/>`;
-    svg += `<text x="${padLeft - 8}" y="${y + 3}" font-size="9" fill="#8A8578" text-anchor="end">${Math.round(val * 10) / 10}</text>`;
+    svg += `<line x1="${padLeft}" y1="${y}" x2="${w - padRight}" y2="${y}" stroke="var(--bd-e6e1d8)" stroke-width="1" stroke-dasharray="3,3"/>`;
+    svg += `<text x="${padLeft - 8}" y="${y + 3}" font-size="9" fill="var(--bg-8a8578)" text-anchor="end">${Math.round(val * 10) / 10}</text>`;
   }
 
   // bars
@@ -671,9 +683,9 @@ function drawChart(rows) {
     const yBottom = scaleY(0);
     const rad = Math.min(4, barW / 2);
     if (v > 0) {
-      svg += `<path d="M ${x} ${yBottom} L ${x} ${yTop + rad} Q ${x} ${yTop} ${x + rad} ${yTop} L ${x + barW - rad} ${yTop} Q ${x + barW} ${yTop} ${x + barW} ${yTop + rad} L ${x + barW} ${yBottom} Z" fill="#007991"/>`;
+      svg += `<path d="M ${x} ${yBottom} L ${x} ${yTop + rad} Q ${x} ${yTop} ${x + rad} ${yTop} L ${x + barW - rad} ${yTop} Q ${x + barW} ${yTop} ${x + barW} ${yTop + rad} L ${x + barW} ${yBottom} Z" fill="var(--bg-007991)"/>`;
     }
-    svg += `<text x="${x + barW / 2}" y="${h - 6}" font-size="9" fill="#8A8578" text-anchor="middle">${r.month}</text>`;
+    svg += `<text x="${x + barW / 2}" y="${h - 6}" font-size="9" fill="var(--bg-8a8578)" text-anchor="middle">${r.month}</text>`;
   });
 
   svg += `</svg>`;

@@ -8,6 +8,12 @@
 <meta http-equiv="Expires" content="0" />
 <title>Recepti</title>
 <meta name="theme-color" content="#F5F3EE" />
+<script>
+  // Tamna tema Family Huba: izbor se pamti po uređaju (fhTheme). Postavlja se prije iscrtavanja da ne bljesne svijetla.
+  (function () { var r = document.documentElement; r.setAttribute('data-dark-ready', '');
+    try { if (localStorage.getItem('fhTheme') === 'dark') { r.setAttribute('data-theme', 'dark');
+      var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = '#0b1118'; } } catch (e) {} })();
+</script>
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="Recepti" />
@@ -17,8 +23,12 @@
 <link rel="manifest" href="manifest.json" />
 <meta name="mobile-web-app-capable" content="yes" />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style id="fh-theme-vars">
+:root{--bd-007991:#007991; --bd-9fc6c9:#9fc6c9; --bd-b3413e:#b3413e; --bd-cadee1:#cadee1; --bd-dde7e4:#dde7e4; --bd-e4dfd3:#e4dfd3; --bd-e6e1d8:#e6e1d8; --bd-e7e3d8:#e7e3d8; --bd-efeade:#efeade; --bd-f0ede4:#f0ede4; --bg-000000:#000000; --bg-007991:#007991; --bg-0f222b:#0f222b; --bg-1f7a52:#1f7a52; --bg-a9a398:#a9a398; --bg-b3413e:#b3413e; --bg-e5f0ed:#e5f0ed; --bg-e7e3d8:#e7e3d8; --bg-e8e4d9:#e8e4d9; --bg-eaf3f4:#eaf3f4; --bg-f0ede4:#f0ede4; --bg-f5dec0:#f5dec0; --bg-f5f3ee:#f5f3ee; --bg-faf7f0:#faf7f0; --bg-faf8f4:#faf8f4; --bg-fbfaf7:#fbfaf7; --bg-fffdf8:#fffdf8; --bg-ffffff:#ffffff; --tx-00707f:#00707f; --tx-007991:#007991; --tx-0f222b:#0f222b; --tx-3a362e:#3a362e; --tx-5a6b6e:#5a6b6e; --tx-5b6b70:#5b6b70; --tx-8a8578:#8a8578; --tx-a9a398:#a9a398; --tx-b3413e:#b3413e; --tx-c9c3b5:#c9c3b5; --tx-e0555a:#e0555a; --tx-ffffff:#ffffff;}
+:root[data-theme="dark"]{--bd-9fc6c9:#283435; --bd-cadee1:#2d393b; --bd-dde7e4:#27333b; --bd-e4dfd3:#263139; --bd-e6e1d8:#27323a; --bd-e7e3d8:#27323b; --bd-efeade:#28343c; --bd-f0ede4:#29353d; --bg-e5f0ed:#0e1317; --bg-e7e3d8:#0a0d10; --bg-e8e4d9:#0a0e11; --bg-eaf3f4:#10171c; --bg-f0ede4:#0d1317; --bg-f5dec0:#382b1a; --bg-f5f3ee:#12191e; --bg-faf7f0:#151d23; --bg-faf8f4:#162026; --bg-fbfaf7:#182229; --bg-fffdf8:#1b262e; --bg-ffffff:#1f2c35; --tx-00707f:#aadfe6; --tx-007991:#a2d9e4; --tx-0f222b:#cee3ee; --tx-3a362e:#c9d1d6; --tx-5a6b6e:#a7b4bd; --tx-5b6b70:#a6b3bc; --tx-8a8578:#92a2ad; --tx-b3413e:#d17c79; --tx-e0555a:#cd5357; color-scheme:dark;}
+</style>
 <style>
-  html, body { margin:0; padding:0; background:#F5F3EE; height:100%; overflow-x: hidden; }
+  html, body { margin:0; padding:0; background:var(--bg-f5f3ee); height:100%; overflow-x: hidden; }
   #root { min-height:100%; overflow-x: hidden; }
   * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
   @keyframes fhspin { to { transform: rotate(360deg); } }
@@ -57,11 +67,11 @@
     }
     .fh-slika  { grid-column:1; grid-row:1; }
     .fh-glava  { grid-column:1; grid-row:2; overflow-y:auto; padding:18px 20px 12px;
-                 background:#FAF7F0; }
-    .fh-akcije { grid-column:1; grid-row:3; background:#FAF7F0; border-top:1px solid #EFEADE;
+                 background:var(--bg-faf7f0); }
+    .fh-akcije { grid-column:1; grid-row:3; background:var(--bg-faf7f0); border-top:1px solid var(--bd-efeade);
                  padding:14px 20px 18px; }
     .fh-telo   { grid-column:2; grid-row:1 / -1; overflow-y:auto;
-                 padding:22px 26px 26px; border-left:1px solid #EFEADE; }
+                 padding:22px 26px 26px; border-left:1px solid var(--bd-efeade); }
   }
   @media (min-width: 1100px) {
     .fh-prozor { grid-template-columns: minmax(0, 400px) minmax(0, 1fr); }
@@ -907,13 +917,13 @@ function AutocompleteInput({ value, onChange, options, placeholder, style, onKey
         style={{ width: "100%", boxSizing: "border-box", ...style }}
       />
       {open && filtered.length > 0 && (
-        <div style={{ position: "absolute", top: "100%", left: 0, right: 0, zIndex: 30, background: "#fff", border: "1px solid #E6E1D8", borderRadius: 8, marginTop: 3, maxHeight: 190, overflowY: "auto", boxShadow: "0 8px 20px -8px rgba(27,58,74,0.3)" }}>
+        <div style={{ position: "absolute", top: "100%", left: 0, right: 0, zIndex: 30, background: "var(--bg-ffffff)", border: "1px solid var(--bd-e6e1d8)", borderRadius: 8, marginTop: 3, maxHeight: 190, overflowY: "auto", boxShadow: "0 8px 20px -8px rgba(27,58,74,0.3)" }}>
           {filtered.map((o) => (
             <div
               key={o}
               onMouseDown={(e) => { e.preventDefault(); onChange(o); setOpen(false); }}
-              style={{ padding: "8px 10px", fontSize: 13.5, color: "#0F222B", cursor: "pointer" }}
-              onMouseEnter={(e) => { e.currentTarget.style.background = "#FAF8F4"; }}
+              style={{ padding: "8px 10px", fontSize: 13.5, color: "var(--tx-0f222b)", cursor: "pointer" }}
+              onMouseEnter={(e) => { e.currentTarget.style.background = "var(--bg-faf8f4)"; }}
               onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; }}
             >
               {o}
@@ -967,20 +977,20 @@ function CategoryDropdown({ value, onChange, options, wrapperStyle }) {
         type="button"
         onClick={() => setOpen((o) => !o)}
         style={{
-          width: "100%", minWidth: 0, height: 40, boxSizing: "border-box", border: "1px solid #E6E1D8", borderRadius: 9,
-          padding: "0 10px", fontSize: 14, fontFamily: "inherit", background: "#fff", color: "#0F222B", outline: "none",
+          width: "100%", minWidth: 0, height: 40, boxSizing: "border-box", border: "1px solid var(--bd-e6e1d8)", borderRadius: 9,
+          padding: "0 10px", fontSize: 14, fontFamily: "inherit", background: "var(--bg-ffffff)", color: "var(--tx-0f222b)", outline: "none",
           cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 6,
         }}
       >
         <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{displayLabel}</span>
-        <span style={{ flexShrink: 0, color: "#8A8578", transform: open ? "rotate(180deg)" : "none", transition: "transform 0.15s" }}>{chevronDownIcon()}</span>
+        <span style={{ flexShrink: 0, color: "var(--tx-8a8578)", transform: open ? "rotate(180deg)" : "none", transition: "transform 0.15s" }}>{chevronDownIcon()}</span>
       </button>
 
       {open && (
         <div
           style={{
             position: "absolute", top: "calc(100% + 6px)", right: 0, minWidth: 210, maxWidth: "min(260px, calc(100vw - 28px))",
-            background: "#fff", borderRadius: 18, boxShadow: "0 12px 30px -8px rgba(15,34,43,0.28)", padding: 8,
+            background: "var(--bg-ffffff)", borderRadius: 18, boxShadow: "0 12px 30px -8px rgba(15,34,43,0.28)", padding: 8,
             maxHeight: 320, overflowY: "auto", zIndex: 40,
           }}
         >
@@ -993,11 +1003,11 @@ function CategoryDropdown({ value, onChange, options, wrapperStyle }) {
                 onMouseDown={(e) => { e.preventDefault(); onChange(c); setOpen(false); }}
                 style={{
                   padding: "12px 14px", borderRadius: 12, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "space-between",
-                  gap: 10, fontSize: 15, color: "#0F222B", background: selected ? "#F5DEC0" : "transparent", fontWeight: selected ? 700 : 500,
+                  gap: 10, fontSize: 15, color: "var(--tx-0f222b)", background: selected ? "var(--bg-f5dec0)" : "transparent", fontWeight: selected ? 700 : 500,
                 }}
               >
                 <span>{label}</span>
-                {selected && <span style={{ flexShrink: 0, color: "#0F222B" }}>{checkIcon()}</span>}
+                {selected && <span style={{ flexShrink: 0, color: "var(--tx-0f222b)" }}>{checkIcon()}</span>}
               </div>
             );
           })}
@@ -1032,19 +1042,19 @@ function UnitDropdown({ value, onChange }) {
         type="button"
         onClick={() => setOpen((o) => !o)}
         style={{
-          width: "100%", height: "100%", minHeight: 40, boxSizing: "border-box", border: "1px solid #E4DFD3", borderRadius: 9,
-          padding: "0 8px", fontSize: 13.5, fontFamily: "inherit", background: "#fff", color: value ? "#0F222B" : "#8A8578", outline: "none",
+          width: "100%", height: "100%", minHeight: 40, boxSizing: "border-box", border: "1px solid var(--bd-e4dfd3)", borderRadius: 9,
+          padding: "0 8px", fontSize: 13.5, fontFamily: "inherit", background: "var(--bg-ffffff)", color: value ? "var(--tx-0f222b)" : "var(--tx-8a8578)", outline: "none",
           cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 3,
         }}
       >
         <span>{value || "j."}</span>
-        <span style={{ flexShrink: 0, color: "#8A8578", transform: open ? "rotate(180deg)" : "none", transition: "transform 0.15s" }}>{chevronDownIcon()}</span>
+        <span style={{ flexShrink: 0, color: "var(--tx-8a8578)", transform: open ? "rotate(180deg)" : "none", transition: "transform 0.15s" }}>{chevronDownIcon()}</span>
       </button>
       {open && (
         <div
           style={{
             position: "absolute", top: "calc(100% + 4px)", left: 0, minWidth: 74,
-            background: "#fff", borderRadius: 12, boxShadow: "0 12px 30px -8px rgba(15,34,43,0.28)", padding: 6,
+            background: "var(--bg-ffffff)", borderRadius: 12, boxShadow: "0 12px 30px -8px rgba(15,34,43,0.28)", padding: 6,
             zIndex: 40,
           }}
         >
@@ -1053,8 +1063,8 @@ function UnitDropdown({ value, onChange }) {
               key={j}
               onMouseDown={(e) => { e.preventDefault(); onChange(j); setOpen(false); }}
               style={{
-                padding: "8px 10px", borderRadius: 8, cursor: "pointer", fontSize: 13.5, color: "#0F222B",
-                background: j === value ? "#F5DEC0" : "transparent", fontWeight: j === value ? 700 : 500,
+                padding: "8px 10px", borderRadius: 8, cursor: "pointer", fontSize: 13.5, color: "var(--tx-0f222b)",
+                background: j === value ? "var(--bg-f5dec0)" : "transparent", fontWeight: j === value ? 700 : 500,
               }}
             >
               {j}
@@ -1069,7 +1079,7 @@ function UnitDropdown({ value, onChange }) {
 function chefHatIcon(size) {
   const s = size || 40;
   return (
-    <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="#C9C3B5" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+    <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="var(--tx-c9c3b5)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
       <path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.042V20a1 1 0 0 0 1 1Z"/>
       <path d="M6 17h12"/>
     </svg>
@@ -1141,7 +1151,7 @@ function VideoRecepta({ url, naslov }) {
   if (!v) return null;
 
   const zaglavlje = naslov
-    ? <div style={{ fontWeight: 600, fontSize: 13, color: "#0F222B", marginBottom: 7 }}>{naslov}</div>
+    ? <div style={{ fontWeight: 600, fontSize: 13, color: "var(--tx-0f222b)", marginBottom: 7 }}>{naslov}</div>
     : null;
 
   const dugme = (
@@ -1149,7 +1159,7 @@ function VideoRecepta({ url, naslov }) {
       href={v.original}
       target="_blank"
       rel="noopener noreferrer"
-      style={{ display: "inline-flex", alignItems: "center", gap: 7, background: "#0F222B", color: "#fff", textDecoration: "none", padding: "8px 14px", borderRadius: 9, fontSize: 13, fontWeight: 600 }}
+      style={{ display: "inline-flex", alignItems: "center", gap: 7, background: "var(--bg-0f222b)", color: "var(--tx-ffffff)", textDecoration: "none", padding: "8px 14px", borderRadius: 9, fontSize: 13, fontWeight: 600 }}
     >
       {playIcon()} Pogledaj video
     </a>
@@ -1159,7 +1169,7 @@ function VideoRecepta({ url, naslov }) {
     return (
       <div style={{ marginBottom: 18 }}>
         {zaglavlje}
-        {pao && <div style={{ color: "#8A8578", fontSize: 12.5, marginBottom: 7 }}>Ovaj snimak ne može da se pusti ovdje.</div>}
+        {pao && <div style={{ color: "var(--tx-8a8578)", fontSize: 12.5, marginBottom: 7 }}>Ovaj snimak ne može da se pusti ovdje.</div>}
         {dugme}
       </div>
     );
@@ -1169,7 +1179,7 @@ function VideoRecepta({ url, naslov }) {
     return (
       <div style={{ marginBottom: 18 }}>
         {zaglavlje}
-        <div style={{ position: "relative", width: "100%", paddingTop: "56.25%", borderRadius: 12, overflow: "hidden", background: "#000" }}>
+        <div style={{ position: "relative", width: "100%", paddingTop: "56.25%", borderRadius: 12, overflow: "hidden", background: "var(--bg-000000)" }}>
           <iframe
             src={v.src}
             title="Video recepta"
@@ -1195,7 +1205,7 @@ function VideoRecepta({ url, naslov }) {
           if (v.rezerva && izvor !== v.rezerva) setIzvor(v.rezerva);
           else setPao(true);
         }}
-        style={{ width: "100%", maxHeight: 420, borderRadius: 12, background: "#000", display: "block" }}
+        style={{ width: "100%", maxHeight: 420, borderRadius: 12, background: "var(--bg-000000)", display: "block" }}
       />
     </div>
   );
@@ -1474,9 +1484,9 @@ function RecipeApp() {
   // da iskustvo bude jednoliko dok se ne poveže sa bazom.
   if (!loaded) {
     return (
-      <div style={{ position: "fixed", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 14, background: "#F5F3EE", fontFamily: "'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" }}>
-        <div style={{ width: 34, height: 34, border: "3px solid #DDE7E4", borderTopColor: "#007991", borderRadius: "50%", animation: "fhspin 0.8s linear infinite" }} />
-        <div style={{ fontSize: 14, fontWeight: 600, color: "#5B6B70" }}>Učitavanje…</div>
+      <div style={{ position: "fixed", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 14, background: "var(--bg-f5f3ee)", fontFamily: "'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" }}>
+        <div style={{ width: 34, height: 34, border: "3px solid var(--bd-dde7e4)", borderTopColor: "var(--bd-007991)", borderRadius: "50%", animation: "fhspin 0.8s linear infinite" }} />
+        <div style={{ fontSize: 14, fontWeight: 600, color: "var(--tx-5b6b70)" }}>Učitavanje…</div>
       </div>
     );
   }
@@ -1659,21 +1669,21 @@ function RecipeApp() {
   const detailRecipe = detailId ? recipes.find((r) => r.id === detailId) : null;
 
   return (
-    <div style={{ background: "#F5F3EE", minHeight: "100%", color: "#0F222B", fontFamily: "'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" }}>
+    <div style={{ background: "var(--bg-f5f3ee)", minHeight: "100%", color: "var(--tx-0f222b)", fontFamily: "'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" }}>
       <div style={{ width: "100%", maxWidth: 1120, margin: "0 auto", padding: "28px 14px 60px" }}>
         <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 10, marginBottom: 16, flexWrap: "wrap" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#007991" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--tx-007991)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.042V20a1 1 0 0 0 1 1Z"/>
               <path d="M6 17h12"/>
             </svg>
             <div>
-              <h1 style={{ fontFamily: "'Fraunces', Georgia, serif", fontSize: 26, fontWeight: 700, color: "#0F222B", letterSpacing: "-0.02em", margin: 0 }}>Recepti</h1>
-              <div style={{ color: "#8A8578", fontSize: 13.5, marginTop: 2, display: "flex", alignItems: "center", gap: 6 }}>
+              <h1 style={{ fontFamily: "'Fraunces', Georgia, serif", fontSize: 26, fontWeight: 700, color: "var(--tx-0f222b)", letterSpacing: "-0.02em", margin: 0 }}>Recepti</h1>
+              <div style={{ color: "var(--tx-8a8578)", fontSize: 13.5, marginTop: 2, display: "flex", alignItems: "center", gap: 6 }}>
                 <span>{recipes.length} {recipes.length === 1 ? "recept" : "recepta"}</span>
                 {syncing && (
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: 4, color: "#A9A398" }}>
-                    <span style={{ width: 5, height: 5, borderRadius: "50%", background: "#A9A398", animation: "fhpulse 1.2s ease-in-out infinite" }} />
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: 4, color: "var(--tx-a9a398)" }}>
+                    <span style={{ width: 5, height: 5, borderRadius: "50%", background: "var(--bg-a9a398)", animation: "fhpulse 1.2s ease-in-out infinite" }} />
                     <span style={{ fontSize: 11.5 }}>sinhronizuje se…</span>
                   </span>
                 )}
@@ -1687,7 +1697,7 @@ function RecipeApp() {
               onClick={() => setReorderMode((v) => !v)}
               title={reorderMode ? "Završi raspoređivanje" : "Rasporedi recepte po svom redu"}
               aria-label={reorderMode ? "Završi raspoređivanje" : "Rasporedi recepte"}
-              style={{ background: reorderMode ? "#E5F0ED" : "#fff", color: reorderMode ? "#00707F" : "#0F222B", border: "1px solid " + (reorderMode ? "#9FC6C9" : "#E4DFD3"), borderRadius: 9, height: 40, minWidth: 40, padding: reorderMode ? "0 12px" : 0, display: "flex", alignItems: "center", justifyContent: "center", gap: 6, cursor: "pointer", boxSizing: "border-box", fontFamily: "inherit", fontSize: 13.5, fontWeight: 700 }}
+              style={{ background: reorderMode ? "var(--bg-e5f0ed)" : "var(--bg-ffffff)", color: reorderMode ? "var(--tx-00707f)" : "var(--tx-0f222b)", border: "1px solid " + (reorderMode ? "var(--bd-9fc6c9)" : "var(--bd-e4dfd3)"), borderRadius: 9, height: 40, minWidth: 40, padding: reorderMode ? "0 12px" : 0, display: "flex", alignItems: "center", justifyContent: "center", gap: 6, cursor: "pointer", boxSizing: "border-box", fontFamily: "inherit", fontSize: 13.5, fontWeight: 700 }}
             >
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M8 8L5 5 2 8M5 5v14M16 16l3 3 3-3M19 19V5"/>
@@ -1699,7 +1709,7 @@ function RecipeApp() {
               onClick={() => setCjenovnikOpen(true)}
               title="Cjenovnik namirnica"
               aria-label="Cjenovnik namirnica"
-              style={{ background: "#fff", color: "#0F222B", border: "1px solid #E4DFD3", borderRadius: 9, width: 40, height: 40, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", boxSizing: "border-box" }}
+              style={{ background: "var(--bg-ffffff)", color: "var(--tx-0f222b)", border: "1px solid var(--bd-e4dfd3)", borderRadius: 9, width: 40, height: 40, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", boxSizing: "border-box" }}
             >
               {moneyIcon(27)}
             </button>
@@ -1708,7 +1718,7 @@ function RecipeApp() {
               type="button"
               onClick={openAddForm}
               // Širina 160 je ista kao kod polja "Sve kategorije" ispod, da im se ivice poklope.
-              style={{ background: "#007991", color: "#fff", border: "1px solid #007991", borderRadius: 9, padding: "0 12px", fontWeight: 700, fontSize: 13.5, cursor: "pointer", fontFamily: "inherit", flex: "0 0 160px", width: 160, height: 40, boxSizing: "border-box" }}
+              style={{ background: "var(--bg-007991)", color: "var(--tx-ffffff)", border: "1px solid var(--bd-007991)", borderRadius: 9, padding: "0 12px", fontWeight: 700, fontSize: 13.5, cursor: "pointer", fontFamily: "inherit", flex: "0 0 160px", width: 160, height: 40, boxSizing: "border-box" }}
             >
               + Dodaj recept
             </button>
@@ -1723,7 +1733,7 @@ function RecipeApp() {
             /* Osnova 120px (ne "auto"): sa "auto" se za osnovu uzima dužina teksta u polju, pa
                je polje kategorija ispadalo u NOVI red na telefonu. Ovako pretraga i kategorije
                uvijek stanu u isti red, a pretraga se rasteže na ono što ostane. */
-            style={{ flex: "1 1 120px", minWidth: 0, height: 40, boxSizing: "border-box", border: "1px solid #E6E1D8", borderRadius: 9, padding: "0 12px", fontSize: 14, fontFamily: "inherit", background: "#fff", outline: "none" }}
+            style={{ flex: "1 1 120px", minWidth: 0, height: 40, boxSizing: "border-box", border: "1px solid var(--bd-e6e1d8)", borderRadius: 9, padding: "0 12px", fontSize: 14, fontFamily: "inherit", background: "var(--bg-ffffff)", outline: "none" }}
           />
           <CategoryDropdown
             value={categoryFilter}
@@ -1736,7 +1746,7 @@ function RecipeApp() {
         </div>
 
         {visibleRecipes.length === 0 ? (
-          <div style={{ color: "#8A8578", fontSize: 14, padding: "30px 4px", textAlign: "center" }}>
+          <div style={{ color: "var(--tx-8a8578)", fontSize: 14, padding: "30px 4px", textAlign: "center" }}>
             {recipes.length === 0 ? "Još nema dodanih recepata." : "Nema recepata koji odgovaraju pretrazi."}
           </div>
         ) : (
@@ -1751,21 +1761,21 @@ function RecipeApp() {
                 onDrop={(e) => { e.preventDefault(); if (dragId && dragId !== r.id) moveRecipeTo(dragId, r.id); setDragId(null); }}
                 onDragEnd={() => setDragId(null)}
                 style={{
-                  background: "#fff", borderRadius: 14, overflow: "hidden",
+                  background: "var(--bg-ffffff)", borderRadius: 14, overflow: "hidden",
                   cursor: reorderMode ? "grab" : "pointer",
                   opacity: dragId === r.id ? 0.45 : 1,
-                  outline: reorderMode && dragId && dragId !== r.id ? "2px dashed #9FC6C9" : "none",
+                  outline: reorderMode && dragId && dragId !== r.id ? "2px dashed var(--bd-9fc6c9)" : "none",
                   outlineOffset: 2,
                   boxShadow: "0 1px 2px rgba(27,58,74,0.06), 0 8px 20px -10px rgba(27,58,74,0.1)",
                 }}
               >
-                <div style={{ position: "relative", width: "100%", aspectRatio: "1 / 1", background: "#F0EDE4", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden" }}>
+                <div style={{ position: "relative", width: "100%", aspectRatio: "1 / 1", background: "var(--bg-f0ede4)", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden" }}>
                   <RecipeImage url={r.slikaUrl} alt={r.naziv} iconSize={36} />
                   <button
                     type="button"
                     aria-label={r.omiljen ? "Ukloni iz omiljenih" : "Dodaj u omiljene"}
                     onClick={(e) => { e.stopPropagation(); toggleFavorite(r.id); }}
-                    style={{ position: "absolute", top: 8, right: 8, width: 30, height: 30, borderRadius: "50%", background: "rgba(255,255,255,0.9)", color: r.omiljen ? "#E0555A" : "#8A8578", border: "none", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", boxShadow: "0 1px 4px rgba(15,34,43,0.18)", padding: 0 }}
+                    style={{ position: "absolute", top: 8, right: 8, width: 30, height: 30, borderRadius: "50%", background: "rgba(255,255,255,0.9)", color: r.omiljen ? "var(--tx-e0555a)" : "var(--tx-8a8578)", border: "none", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", boxShadow: "0 1px 4px rgba(15,34,43,0.18)", padding: 0 }}
                   >
                     {heartIcon(r.omiljen, 16)}
                   </button>
@@ -1782,7 +1792,7 @@ function RecipeApp() {
                         aria-label={oznaka}
                         disabled={!aktivan}
                         onClick={(e) => { e.stopPropagation(); if (aktivan) moveRecipeTo(r.id, naSta.id); }}
-                        style={{ width: 30, height: 30, borderRadius: "50%", background: "rgba(255,255,255,0.94)", color: "#0F222B", border: "none", display: "flex", alignItems: "center", justifyContent: "center", cursor: aktivan ? "pointer" : "default", boxShadow: "0 1px 4px rgba(15,34,43,0.18)", padding: 0, opacity: aktivan ? 1 : 0.35 }}
+                        style={{ width: 30, height: 30, borderRadius: "50%", background: "rgba(255,255,255,0.94)", color: "var(--tx-0f222b)", border: "none", display: "flex", alignItems: "center", justifyContent: "center", cursor: aktivan ? "pointer" : "default", boxShadow: "0 1px 4px rgba(15,34,43,0.18)", padding: 0, opacity: aktivan ? 1 : 0.35 }}
                       >
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d={putanja} /></svg>
                       </button>
@@ -1796,14 +1806,14 @@ function RecipeApp() {
                   })()}
                 </div>
                 <div style={{ padding: "10px 12px 12px" }}>
-                  <div style={{ fontWeight: 700, fontSize: 14, color: "#0F222B", marginBottom: 6, lineHeight: 1.25 }}>{r.naziv}</div>
+                  <div style={{ fontWeight: 700, fontSize: 14, color: "var(--tx-0f222b)", marginBottom: 6, lineHeight: 1.25 }}>{r.naziv}</div>
                   <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 6 }}>
                     <CategoryTag label={r.kategorija} />
-                    <span style={{ color: "#8A8578", fontSize: 11.5 }}>{(r.sastojci || []).length} sastojaka</span>
+                    <span style={{ color: "var(--tx-8a8578)", fontSize: 11.5 }}>{(r.sastojci || []).length} sastojaka</span>
                     {(() => {
                       const c = receptCijena(r, cjenovnik);
                       return c ? (
-                        <span style={{ color: "#007991", fontSize: 11.5, fontWeight: 700 }}>
+                        <span style={{ color: "var(--tx-007991)", fontSize: 11.5, fontWeight: 700 }}>
                           {c.nepoznato > 0 ? "~" : ""}{fmtEUR(c.ukupno)}
                         </span>
                       ) : null;
@@ -1820,7 +1830,7 @@ function RecipeApp() {
         <div
           style={{
             position: "fixed", left: "50%", bottom: "calc(90px + env(safe-area-inset-bottom))", transform: "translateX(-50%)",
-            background: toast.type === "error" ? "#B3413E" : "#1F7A52", color: "#fff", padding: "12px 16px", borderRadius: 10,
+            background: toast.type === "error" ? "var(--bg-b3413e)" : "var(--bg-1f7a52)", color: "var(--tx-ffffff)", padding: "12px 16px", borderRadius: 10,
             fontSize: 13.5, fontWeight: 600, lineHeight: 1.4, textAlign: "center", boxShadow: "0 8px 20px -8px rgba(15,34,43,0.4)",
             zIndex: 10001, maxWidth: "calc(100vw - 32px)", boxSizing: "border-box",
             display: "flex", alignItems: "center", justifyContent: "center",
@@ -1831,7 +1841,7 @@ function RecipeApp() {
             <button
               type="button"
               onClick={() => { const f = toast.ponisti; setToast(null); if (toastTimer.current) clearTimeout(toastTimer.current); f(); }}
-              style={{ marginLeft: 12, background: "rgba(255,255,255,0.22)", color: "#fff", border: "1px solid rgba(255,255,255,0.5)", borderRadius: 8, padding: "5px 12px", fontWeight: 700, fontSize: 13, cursor: "pointer", fontFamily: "inherit", flexShrink: 0 }}
+              style={{ marginLeft: 12, background: "rgba(255,255,255,0.22)", color: "var(--tx-ffffff)", border: "1px solid rgba(255,255,255,0.5)", borderRadius: 8, padding: "5px 12px", fontWeight: 700, fontSize: 13, cursor: "pointer", fontFamily: "inherit", flexShrink: 0 }}
             >
               Poništi
             </button>
@@ -1890,22 +1900,22 @@ function RecipeDetailModal({ recipe, cjenovnik, onClose, onEdit, onDelete, onAdd
       <div
         onClick={(e) => e.stopPropagation()}
         className="fh-prozor"
-        style={{ background: "#FFFDF8", boxShadow: "0 -8px 30px rgba(15,34,43,0.25)" }}
+        style={{ background: "var(--bg-fffdf8)", boxShadow: "0 -8px 30px rgba(15,34,43,0.25)" }}
       >
-        <div className="fh-slika" style={{ position: "relative", width: "100%", aspectRatio: "4 / 3", background: "#F0EDE4", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden" }}>
+        <div className="fh-slika" style={{ position: "relative", width: "100%", aspectRatio: "4 / 3", background: "var(--bg-f0ede4)", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden" }}>
           <RecipeImage url={recipe.slikaUrl} alt={recipe.naziv} iconSize={48} />
           <button
             type="button"
             aria-label={recipe.omiljen ? "Ukloni iz omiljenih" : "Dodaj u omiljene"}
             onClick={onToggleFavorite}
-            style={{ position: "absolute", top: 12, left: 12, width: 36, height: 36, borderRadius: "50%", background: "rgba(255,255,255,0.92)", color: recipe.omiljen ? "#E0555A" : "#8A8578", border: "none", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", boxShadow: "0 1px 6px rgba(15,34,43,0.2)", padding: 0 }}
+            style={{ position: "absolute", top: 12, left: 12, width: 36, height: 36, borderRadius: "50%", background: "rgba(255,255,255,0.92)", color: recipe.omiljen ? "var(--tx-e0555a)" : "var(--tx-8a8578)", border: "none", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", boxShadow: "0 1px 6px rgba(15,34,43,0.2)", padding: 0 }}
           >
             {heartIcon(recipe.omiljen, 19)}
           </button>
           <button
             type="button"
             onClick={onClose}
-            style={{ position: "absolute", top: 12, right: 12, width: 32, height: 32, borderRadius: "50%", background: "rgba(15,34,43,0.55)", color: "#fff", border: "none", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}
+            style={{ position: "absolute", top: 12, right: 12, width: 32, height: 32, borderRadius: "50%", background: "rgba(15,34,43,0.55)", color: "var(--tx-ffffff)", border: "none", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}
           >
             {xIcon()}
           </button>
@@ -1913,37 +1923,37 @@ function RecipeDetailModal({ recipe, cjenovnik, onClose, onEdit, onDelete, onAdd
 
         <div className="fh-glava">
           <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 10, marginBottom: 8 }}>
-            <div style={{ fontFamily: "'Fraunces', serif", fontSize: 21, fontWeight: 600, color: "#0F222B", lineHeight: 1.25 }}>{recipe.naziv}</div>
+            <div style={{ fontFamily: "'Fraunces', serif", fontSize: 21, fontWeight: 600, color: "var(--tx-0f222b)", lineHeight: 1.25 }}>{recipe.naziv}</div>
           </div>
           <div style={{ marginBottom: 16, display: "flex", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
             <CategoryTag label={recipe.kategorija} />
-            {porcije && <span style={{ color: "#8A8578", fontSize: 12.5 }}>{porcije} {porcije === 1 ? "porcija" : "porcije"}</span>}
+            {porcije && <span style={{ color: "var(--tx-8a8578)", fontSize: 12.5 }}>{porcije} {porcije === 1 ? "porcija" : "porcije"}</span>}
           </div>
 
           {cijena && (
-            <div style={{ background: "#EAF3F4", border: "1px solid #CADEE1", borderRadius: 12, padding: "12px 14px", marginBottom: 16 }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 6, color: "#007991", marginBottom: 10 }}>
+            <div style={{ background: "var(--bg-eaf3f4)", border: "1px solid var(--bd-cadee1)", borderRadius: 12, padding: "12px 14px", marginBottom: 16 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 6, color: "var(--tx-007991)", marginBottom: 10 }}>
                 {moneyIcon(14)}
                 <span style={{ fontSize: 11.5, fontWeight: 700, textTransform: "uppercase", letterSpacing: 0.4 }}>Cijena recepta</span>
               </div>
               <div style={{ display: "flex", alignItems: "flex-end", gap: 22, flexWrap: "wrap" }}>
                 <div>
-                  <div style={{ fontSize: 21, fontWeight: 800, color: "#0F222B", lineHeight: 1 }}>
+                  <div style={{ fontSize: 21, fontWeight: 800, color: "var(--tx-0f222b)", lineHeight: 1 }}>
                     {cijena.nepoznato > 0 ? "~" : ""}{fmtEUR(cijena.ukupno)}
                   </div>
-                  <div style={{ fontSize: 11, color: "#8A8578", marginTop: 3 }}>ukupno</div>
+                  <div style={{ fontSize: 11, color: "var(--tx-8a8578)", marginTop: 3 }}>ukupno</div>
                 </div>
                 {porcije && (
                   <div>
-                    <div style={{ fontSize: 17, fontWeight: 700, color: "#007991", lineHeight: 1 }}>
+                    <div style={{ fontSize: 17, fontWeight: 700, color: "var(--tx-007991)", lineHeight: 1 }}>
                       {cijena.nepoznato > 0 ? "~" : ""}{fmtEUR(cijena.ukupno / porcije)}
                     </div>
-                    <div style={{ fontSize: 11, color: "#8A8578", marginTop: 3 }}>po porciji</div>
+                    <div style={{ fontSize: 11, color: "var(--tx-8a8578)", marginTop: 3 }}>po porciji</div>
                   </div>
                 )}
               </div>
               {cijena.nepoznato > 0 && (
-                <div style={{ color: "#8A8578", fontSize: 11.5, marginTop: 9, lineHeight: 1.4 }}>
+                <div style={{ color: "var(--tx-8a8578)", fontSize: 11.5, marginTop: 9, lineHeight: 1.4 }}>
                   {cijena.nepoznato} {cijena.nepoznato === 1 ? "sastojak nije uračunat" : "sastojka nisu uračunata"} (nema ih u Cjenovniku)
                 </div>
               )}
@@ -1958,9 +1968,9 @@ function RecipeDetailModal({ recipe, cjenovnik, onClose, onEdit, onDelete, onAdd
           ))}
 
           <div style={{ marginBottom: 20 }}>
-            <div style={{ fontWeight: 700, fontSize: 13.5, color: "#0F222B", marginBottom: 8, textTransform: "uppercase", letterSpacing: 0.3 }}>Sastojci</div>
+            <div style={{ fontWeight: 700, fontSize: 13.5, color: "var(--tx-0f222b)", marginBottom: 8, textTransform: "uppercase", letterSpacing: 0.3 }}>Sastojci</div>
             {(recipe.sastojci || []).length === 0 ? (
-              <div style={{ color: "#8A8578", fontSize: 13.5 }}>Nema unešenih sastojaka.</div>
+              <div style={{ color: "var(--tx-8a8578)", fontSize: 13.5 }}>Nema unešenih sastojaka.</div>
             ) : (
               <div>
                 {recipe.sastojci.map((s, i) => {
@@ -1971,15 +1981,15 @@ function RecipeDetailModal({ recipe, cjenovnik, onClose, onEdit, onDelete, onAdd
                       key={i}
                       style={{
                         display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 12,
-                        padding: "8px 0", borderBottom: i < recipe.sastojci.length - 1 ? "1px solid #F0EDE4" : "none",
+                        padding: "8px 0", borderBottom: i < recipe.sastojci.length - 1 ? "1px solid var(--bd-f0ede4)" : "none",
                       }}
                     >
-                      <span style={{ color: "#3A362E", fontSize: 14, lineHeight: 1.4 }}>
-                        {kolicinaText && <span style={{ color: "#8A8578", fontWeight: 600 }}>{kolicinaText} </span>}
+                      <span style={{ color: "var(--tx-3a362e)", fontSize: 14, lineHeight: 1.4 }}>
+                        {kolicinaText && <span style={{ color: "var(--tx-8a8578)", fontWeight: 600 }}>{kolicinaText} </span>}
                         {s.naziv}
                       </span>
                       {cijenaSastojka !== null && (
-                        <span style={{ color: "#5B6B70", fontSize: 12.5, fontWeight: 700, flexShrink: 0, whiteSpace: "nowrap" }}>{fmtEUR(cijenaSastojka)}</span>
+                        <span style={{ color: "var(--tx-5b6b70)", fontSize: 12.5, fontWeight: 700, flexShrink: 0, whiteSpace: "nowrap" }}>{fmtEUR(cijenaSastojka)}</span>
                       )}
                     </div>
                   );
@@ -1990,8 +2000,8 @@ function RecipeDetailModal({ recipe, cjenovnik, onClose, onEdit, onDelete, onAdd
 
           {recipe.priprema && (
             <div style={{ marginBottom: 22 }}>
-              <div style={{ fontWeight: 700, fontSize: 13.5, color: "#0F222B", marginBottom: 8, textTransform: "uppercase", letterSpacing: 0.3 }}>Priprema</div>
-              <div style={{ color: "#3A362E", fontSize: 14, lineHeight: 1.65, whiteSpace: "pre-wrap" }}>{recipe.priprema}</div>
+              <div style={{ fontWeight: 700, fontSize: 13.5, color: "var(--tx-0f222b)", marginBottom: 8, textTransform: "uppercase", letterSpacing: 0.3 }}>Priprema</div>
+              <div style={{ color: "var(--tx-3a362e)", fontSize: 14, lineHeight: 1.65, whiteSpace: "pre-wrap" }}>{recipe.priprema}</div>
             </div>
           )}
 
@@ -2002,7 +2012,7 @@ function RecipeDetailModal({ recipe, cjenovnik, onClose, onEdit, onDelete, onAdd
             type="button"
             onClick={onAddToCart}
             disabled={addingToCart}
-            style={{ width: "100%", background: "#007991", color: "#fff", border: "none", borderRadius: 10, padding: "13px 16px", fontWeight: 700, fontSize: 14.5, cursor: addingToCart ? "default" : "pointer", opacity: addingToCart ? 0.7 : 1, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, fontFamily: "inherit", marginBottom: 12 }}
+            style={{ width: "100%", background: "var(--bg-007991)", color: "var(--tx-ffffff)", border: "none", borderRadius: 10, padding: "13px 16px", fontWeight: 700, fontSize: 14.5, cursor: addingToCart ? "default" : "pointer", opacity: addingToCart ? 0.7 : 1, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, fontFamily: "inherit", marginBottom: 12 }}
           >
             {cartIcon()} {addingToCart ? "Dodavanje..." : "Dodaj sve sastojke u kupovinu"}
           </button>
@@ -2011,7 +2021,7 @@ function RecipeDetailModal({ recipe, cjenovnik, onClose, onEdit, onDelete, onAdd
             <button
               type="button"
               onClick={onEdit}
-              style={{ flex: 1, background: "#fff", color: "#0F222B", border: "1px solid #E4DFD3", borderRadius: 10, padding: "10px 12px", fontWeight: 600, fontSize: 13.5, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 6, fontFamily: "inherit" }}
+              style={{ flex: 1, background: "var(--bg-ffffff)", color: "var(--tx-0f222b)", border: "1px solid var(--bd-e4dfd3)", borderRadius: 10, padding: "10px 12px", fontWeight: 600, fontSize: 13.5, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 6, fontFamily: "inherit" }}
             >
               {pencilIcon()} Izmijeni
             </button>
@@ -2019,7 +2029,7 @@ function RecipeDetailModal({ recipe, cjenovnik, onClose, onEdit, onDelete, onAdd
               <button
                 type="button"
                 onClick={() => setConfirmDelete(true)}
-                style={{ flex: 1, background: "#fff", color: "#B3413E", border: "1px solid #E4DFD3", borderRadius: 10, padding: "10px 12px", fontWeight: 600, fontSize: 13.5, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 6, fontFamily: "inherit" }}
+                style={{ flex: 1, background: "var(--bg-ffffff)", color: "var(--tx-b3413e)", border: "1px solid var(--bd-e4dfd3)", borderRadius: 10, padding: "10px 12px", fontWeight: 600, fontSize: 13.5, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 6, fontFamily: "inherit" }}
               >
                 {trashIcon()} Obriši
               </button>
@@ -2027,7 +2037,7 @@ function RecipeDetailModal({ recipe, cjenovnik, onClose, onEdit, onDelete, onAdd
               <button
                 type="button"
                 onClick={onDelete}
-                style={{ flex: 1, background: "#B3413E", color: "#fff", border: "1px solid #B3413E", borderRadius: 10, padding: "10px 12px", fontWeight: 700, fontSize: 13.5, cursor: "pointer", fontFamily: "inherit" }}
+                style={{ flex: 1, background: "var(--bg-b3413e)", color: "var(--tx-ffffff)", border: "1px solid var(--bd-b3413e)", borderRadius: 10, padding: "10px 12px", fontWeight: 700, fontSize: 13.5, cursor: "pointer", fontFamily: "inherit" }}
               >
                 Potvrdi brisanje
               </button>
@@ -2342,8 +2352,8 @@ function RecipeFormModal({ form, setForm, onSave, onCancel, knownCategories, cje
     setForm((prev) => ({ ...prev, sastojci: prev.sastojci.concat([{ naziv: "", kolicina: "", jedinica: "" }]) }));
   }
 
-  const inputStyle = { width: "100%", boxSizing: "border-box", padding: "10px 12px", borderRadius: 9, border: "1px solid #E4DFD3", fontSize: 14, fontFamily: "inherit", color: "#0F222B", background: "#fff" };
-  const labelStyle = { fontWeight: 700, fontSize: 12.5, color: "#0F222B", marginBottom: 6, display: "block", textTransform: "uppercase", letterSpacing: 0.3 };
+  const inputStyle = { width: "100%", boxSizing: "border-box", padding: "10px 12px", borderRadius: 9, border: "1px solid var(--bd-e4dfd3)", fontSize: 14, fontFamily: "inherit", color: "var(--tx-0f222b)", background: "var(--bg-ffffff)" };
+  const labelStyle = { fontWeight: 700, fontSize: 12.5, color: "var(--tx-0f222b)", marginBottom: 6, display: "block", textTransform: "uppercase", letterSpacing: 0.3 };
   const cjenovnikNames = Array.from(new Set((cjenovnik || []).map((c) => c.naziv).filter(Boolean))).sort((a, b) => a.localeCompare(b, "sr"));
   const receptCijenaForm = receptCijena(form, cjenovnik);
   const porcijeForm = Number(form.brojPorcija) > 0 ? Number(form.brojPorcija) : null;
@@ -2355,41 +2365,41 @@ function RecipeFormModal({ form, setForm, onSave, onCancel, knownCategories, cje
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        style={{ background: "#FFFDF8", width: "100%", maxWidth: 480, maxHeight: "90dvh", overflowY: "auto", borderRadius: "18px 18px 0 0", boxShadow: "0 -8px 30px rgba(15,34,43,0.25)", padding: "20px 20px 26px" }}
+        style={{ background: "var(--bg-fffdf8)", width: "100%", maxWidth: 480, maxHeight: "90dvh", overflowY: "auto", borderRadius: "18px 18px 0 0", boxShadow: "0 -8px 30px rgba(15,34,43,0.25)", padding: "20px 20px 26px" }}
       >
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 18 }}>
-          <div style={{ fontFamily: "'Fraunces', serif", fontSize: 19, fontWeight: 600, color: "#0F222B" }}>{isNew ? "Dodaj recept" : "Izmijeni recept"}</div>
+          <div style={{ fontFamily: "'Fraunces', serif", fontSize: 19, fontWeight: 600, color: "var(--tx-0f222b)" }}>{isNew ? "Dodaj recept" : "Izmijeni recept"}</div>
           <button
             type="button"
             onClick={onCancel}
-            style={{ width: 30, height: 30, borderRadius: "50%", background: "#F0EDE4", color: "#0F222B", border: "none", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}
+            style={{ width: 30, height: 30, borderRadius: "50%", background: "var(--bg-f0ede4)", color: "var(--tx-0f222b)", border: "none", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}
           >
             {xIcon()}
           </button>
         </div>
 
-        <div style={{ marginBottom: 16, padding: "12px 14px", background: "#EAF3F4", border: "1px solid #CADEE1", borderRadius: 12 }}>
+        <div style={{ marginBottom: 16, padding: "12px 14px", background: "var(--bg-eaf3f4)", border: "1px solid var(--bd-cadee1)", borderRadius: 12 }}>
           {scanning ? (
-            <div style={{ width: "100%", boxSizing: "border-box", background: "#007991", color: "#fff", borderRadius: 9, padding: "11px 12px", fontWeight: 700, fontSize: 14, opacity: 0.75, fontFamily: "inherit", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
+            <div style={{ width: "100%", boxSizing: "border-box", background: "var(--bg-007991)", color: "var(--tx-ffffff)", borderRadius: 9, padding: "11px 12px", fontWeight: 700, fontSize: 14, opacity: 0.75, fontFamily: "inherit", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
               {uploadIcon()} Čitam recept sa slike...
             </div>
           ) : (
             <div style={{ display: "flex", gap: 8 }}>
-              <label style={{ position: "relative", overflow: "hidden", flex: 1, boxSizing: "border-box", background: "#007991", color: "#fff", borderRadius: 9, padding: "11px 10px", fontWeight: 700, fontSize: 13.5, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", justifyContent: "center", gap: 7, WebkitTapHighlightColor: "transparent" }}>
+              <label style={{ position: "relative", overflow: "hidden", flex: 1, boxSizing: "border-box", background: "var(--bg-007991)", color: "var(--tx-ffffff)", borderRadius: 9, padding: "11px 10px", fontWeight: 700, fontSize: 13.5, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", justifyContent: "center", gap: 7, WebkitTapHighlightColor: "transparent" }}>
                 {cameraIcon()} Slikaj
                 <input type="file" accept="image/*" capture="environment" onChange={handleScanSelected} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: 0, border: 0, padding: 0, margin: 0, cursor: "pointer" }} />
               </label>
-              <label style={{ position: "relative", overflow: "hidden", flex: 1, boxSizing: "border-box", background: "#007991", color: "#fff", borderRadius: 9, padding: "11px 10px", fontWeight: 700, fontSize: 13.5, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", justifyContent: "center", gap: 7, WebkitTapHighlightColor: "transparent" }}>
+              <label style={{ position: "relative", overflow: "hidden", flex: 1, boxSizing: "border-box", background: "var(--bg-007991)", color: "var(--tx-ffffff)", borderRadius: 9, padding: "11px 10px", fontWeight: 700, fontSize: 13.5, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", justifyContent: "center", gap: 7, WebkitTapHighlightColor: "transparent" }}>
                 {uploadIcon()} Galerija
                 <input ref={scanInputRef} type="file" accept="image/*" onChange={handleScanSelected} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: 0, border: 0, padding: 0, margin: 0, cursor: "pointer" }} />
               </label>
             </div>
           )}
-          <div style={{ color: "#5A6B6E", fontSize: 12, marginTop: 8, lineHeight: 1.4 }}>
+          <div style={{ color: "var(--tx-5a6b6e)", fontSize: 12, marginTop: 8, lineHeight: 1.4 }}>
 „Slikaj" — fotografiši recept kamerom. „Galerija" — izaberi postojeću sliku ili screenshot. Polja se popune sama; provjeri prije nego sačuvaš.
           </div>
-          {scanError && <div style={{ color: "#B3413E", fontSize: 12.5, marginTop: 8 }}>{scanError}</div>}
-          {scanNotice && <div style={{ color: "#007991", fontSize: 12.5, marginTop: 8, lineHeight: 1.4 }}>{scanNotice}</div>}
+          {scanError && <div style={{ color: "var(--tx-b3413e)", fontSize: 12.5, marginTop: 8 }}>{scanError}</div>}
+          {scanNotice && <div style={{ color: "var(--tx-007991)", fontSize: 12.5, marginTop: 8, lineHeight: 1.4 }}>{scanNotice}</div>}
         </div>
 
         <div style={{ marginBottom: 14 }}>
@@ -2417,17 +2427,17 @@ function RecipeFormModal({ form, setForm, onSave, onCancel, knownCategories, cje
               type="button"
               onClick={() => fileInputRef.current && fileInputRef.current.click()}
               disabled={uploading}
-              style={{ background: "#F0EDE4", color: "#0F222B", border: "none", borderRadius: 9, padding: "8px 12px", fontWeight: 600, fontSize: 13, cursor: uploading ? "default" : "pointer", fontFamily: "inherit", opacity: uploading ? 0.7 : 1, display: "flex", alignItems: "center", gap: 6 }}
+              style={{ background: "var(--bg-f0ede4)", color: "var(--tx-0f222b)", border: "none", borderRadius: 9, padding: "8px 12px", fontWeight: 600, fontSize: 13, cursor: uploading ? "default" : "pointer", fontFamily: "inherit", opacity: uploading ? 0.7 : 1, display: "flex", alignItems: "center", gap: 6 }}
             >
               {uploadIcon()} {uploading ? "Otpremanje..." : "Otpremi sliku"}
             </button>
             {form.slikaUrl && (
-              <div style={{ width: 44, height: 44, borderRadius: 8, overflow: "hidden", background: "#F0EDE4", flexShrink: 0 }}>
+              <div style={{ width: 44, height: 44, borderRadius: 8, overflow: "hidden", background: "var(--bg-f0ede4)", flexShrink: 0 }}>
                 <img src={form.slikaUrl} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} onError={(e) => { e.target.style.display = "none"; }} />
               </div>
             )}
           </div>
-          {uploadError && <div style={{ color: "#B3413E", fontSize: 12.5, marginTop: 6 }}>{uploadError}</div>}
+          {uploadError && <div style={{ color: "var(--tx-b3413e)", fontSize: 12.5, marginTop: 6 }}>{uploadError}</div>}
         </div>
 
         <div style={{ marginBottom: 14 }}>
@@ -2435,28 +2445,28 @@ function RecipeFormModal({ form, setForm, onSave, onCancel, knownCategories, cje
           <input ref={videoInputRef} type="file" accept="video/*" onChange={handleVideoSelected} style={{ display: "none" }} />
 
           {(form.videos || []).map((v, i) => (
-            <div key={i} style={{ border: "1px solid #E7E3D8", borderRadius: 10, padding: "10px 11px", marginBottom: 8, background: "#FBFAF7" }}>
+            <div key={i} style={{ border: "1px solid var(--bd-e7e3d8)", borderRadius: 10, padding: "10px 11px", marginBottom: 8, background: "var(--bg-fbfaf7)" }}>
               <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                <span style={{ width: 24, height: 24, borderRadius: 7, display: "flex", alignItems: "center", justifyContent: "center", flex: "0 0 auto", background: v.fajl ? "#E8E4D9" : "#0F222B", color: v.fajl ? "#0F222B" : "#fff" }}>
+                <span style={{ width: 24, height: 24, borderRadius: 7, display: "flex", alignItems: "center", justifyContent: "center", flex: "0 0 auto", background: v.fajl ? "var(--bg-e8e4d9)" : "var(--bg-0f222b)", color: v.fajl ? "var(--tx-0f222b)" : "var(--tx-ffffff)" }}>
                   {v.fajl ? uploadIcon() : playIcon()}
                 </span>
-                <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: 0.5, textTransform: "uppercase", color: "#8A8578" }}>
+                <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: 0.5, textTransform: "uppercase", color: "var(--tx-8a8578)" }}>
                   {oznakaVidea(v)}
                 </span>
                 <button
                   type="button"
                   onClick={() => ukloniVideo(i)}
                   aria-label="Ukloni ovaj snimak"
-                  style={{ marginLeft: "auto", border: "none", background: "none", color: "#8A8578", fontSize: 17, lineHeight: 1, cursor: "pointer", padding: "2px 5px", borderRadius: 6, fontFamily: "inherit" }}
+                  style={{ marginLeft: "auto", border: "none", background: "none", color: "var(--tx-8a8578)", fontSize: 17, lineHeight: 1, cursor: "pointer", padding: "2px 5px", borderRadius: 6, fontFamily: "inherit" }}
                 >
                   ✕
                 </button>
               </div>
 
               {v.fajl ? (
-                <div style={{ marginTop: 8, fontSize: 13.5, color: "#0F222B", wordBreak: "break-all" }}>
+                <div style={{ marginTop: 8, fontSize: 13.5, color: "var(--tx-0f222b)", wordBreak: "break-all" }}>
                   {v.fajl}
-                  <span style={{ color: "#8A8578", fontSize: 12.5 }}>
+                  <span style={{ color: "var(--tx-8a8578)", fontSize: 12.5 }}>
                     {veliMB(v.bajtova) ? " · " + veliMB(v.bajtova) : ""} · otpremljeno
                   </span>
                 </div>
@@ -2482,13 +2492,13 @@ function RecipeFormModal({ form, setForm, onSave, onCancel, knownCategories, cje
           ))}
 
           {videoOtprema && (
-            <div style={{ border: "1px solid #E7E3D8", borderRadius: 10, padding: "10px 11px", marginBottom: 8, background: "#FBFAF7" }}>
-              <div style={{ fontSize: 13.5, color: "#0F222B", wordBreak: "break-all" }}>
+            <div style={{ border: "1px solid var(--bd-e7e3d8)", borderRadius: 10, padding: "10px 11px", marginBottom: 8, background: "var(--bg-fbfaf7)" }}>
+              <div style={{ fontSize: 13.5, color: "var(--tx-0f222b)", wordBreak: "break-all" }}>
                 {videoIme}
-                <span style={{ color: "#8A8578", fontSize: 12.5 }}> · otpremanje {videoProgress}%</span>
+                <span style={{ color: "var(--tx-8a8578)", fontSize: 12.5 }}> · otpremanje {videoProgress}%</span>
               </div>
-              <div style={{ height: 4, borderRadius: 4, background: "#E7E3D8", marginTop: 8, overflow: "hidden" }}>
-                <div style={{ height: "100%", width: videoProgress + "%", background: "#0F222B", transition: "width .2s" }} />
+              <div style={{ height: 4, borderRadius: 4, background: "var(--bg-e7e3d8)", marginTop: 8, overflow: "hidden" }}>
+                <div style={{ height: "100%", width: videoProgress + "%", background: "var(--bg-0f222b)", transition: "width .2s" }} />
               </div>
             </div>
           )}
@@ -2498,7 +2508,7 @@ function RecipeFormModal({ form, setForm, onSave, onCancel, knownCategories, cje
               type="button"
               onClick={dodajLinkVidea}
               disabled={videoOtprema}
-              style={{ flex: "1 1 auto", justifyContent: "center", background: "#F0EDE4", color: "#0F222B", border: "none", borderRadius: 9, padding: "9px 12px", fontWeight: 600, fontSize: 13, cursor: videoOtprema ? "default" : "pointer", fontFamily: "inherit", opacity: videoOtprema ? 0.6 : 1, display: "flex", alignItems: "center", gap: 6 }}
+              style={{ flex: "1 1 auto", justifyContent: "center", background: "var(--bg-f0ede4)", color: "var(--tx-0f222b)", border: "none", borderRadius: 9, padding: "9px 12px", fontWeight: 600, fontSize: 13, cursor: videoOtprema ? "default" : "pointer", fontFamily: "inherit", opacity: videoOtprema ? 0.6 : 1, display: "flex", alignItems: "center", gap: 6 }}
             >
               + Zalijepi link
             </button>
@@ -2506,15 +2516,15 @@ function RecipeFormModal({ form, setForm, onSave, onCancel, knownCategories, cje
               type="button"
               onClick={otpremiNoviSnimak}
               disabled={videoOtprema}
-              style={{ flex: "1 1 auto", justifyContent: "center", background: "#F0EDE4", color: "#0F222B", border: "none", borderRadius: 9, padding: "9px 12px", fontWeight: 600, fontSize: 13, cursor: videoOtprema ? "default" : "pointer", fontFamily: "inherit", opacity: videoOtprema ? 0.6 : 1, display: "flex", alignItems: "center", gap: 6 }}
+              style={{ flex: "1 1 auto", justifyContent: "center", background: "var(--bg-f0ede4)", color: "var(--tx-0f222b)", border: "none", borderRadius: 9, padding: "9px 12px", fontWeight: 600, fontSize: 13, cursor: videoOtprema ? "default" : "pointer", fontFamily: "inherit", opacity: videoOtprema ? 0.6 : 1, display: "flex", alignItems: "center", gap: 6 }}
             >
               {uploadIcon()} + Otpremi snimak
             </button>
           </div>
 
-          {videoGreska && <div style={{ color: "#B3413E", fontSize: 12.5, marginTop: 8 }}>{videoGreska}</div>}
+          {videoGreska && <div style={{ color: "var(--tx-b3413e)", fontSize: 12.5, marginTop: 8 }}>{videoGreska}</div>}
 
-          <div style={{ color: "#8A8578", fontSize: 12, marginTop: 8, lineHeight: 1.45 }}>
+          <div style={{ color: "var(--tx-8a8578)", fontSize: 12, marginTop: 8, lineHeight: 1.45 }}>
             Recept može imati više snimaka — prikazuju se jedan ispod drugog, istim redom. Otpremljen
             snimak, YouTube i Vimeo se puštaju u samom receptu; Facebook, Instagram i OneDrive ne
             dozvoljavaju puštanje na tuđoj stranici, pa se takav link otvara kod njih.
@@ -2536,13 +2546,13 @@ function RecipeFormModal({ form, setForm, onSave, onCancel, knownCategories, cje
 
         <div style={{ marginBottom: 14 }}>
           <label style={labelStyle}>Sastojci</label>
-          <div style={{ color: "#8A8578", fontSize: 12, marginBottom: 8, lineHeight: 1.4 }}>
+          <div style={{ color: "var(--tx-8a8578)", fontSize: 12, marginBottom: 8, lineHeight: 1.4 }}>
             Količina i jedinica su opcione - unesi ih da bi se cijena sastojka sama izračunala (ako je namirnica u Cjenovniku).
           </div>
           {form.sastojci.map((s, i) => {
             const cijenaSastojka = sastojakCijena(s, cjenovnik);
             return (
-              <div key={i} style={{ marginBottom: 10, paddingBottom: 10, borderBottom: i < form.sastojci.length - 1 ? "1px solid #F0EDE4" : "none" }}>
+              <div key={i} style={{ marginBottom: 10, paddingBottom: 10, borderBottom: i < form.sastojci.length - 1 ? "1px solid var(--bd-f0ede4)" : "none" }}>
                 <div style={{ display: "flex", gap: 8, marginBottom: 6 }}>
                   <AutocompleteInput
                     value={s.naziv}
@@ -2554,7 +2564,7 @@ function RecipeFormModal({ form, setForm, onSave, onCancel, knownCategories, cje
                   <button
                     type="button"
                     onClick={() => removeSastojak(i)}
-                    style={{ flexShrink: 0, width: 38, borderRadius: 9, border: "1px solid #E4DFD3", background: "#fff", color: "#8A8578", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}
+                    style={{ flexShrink: 0, width: 38, borderRadius: 9, border: "1px solid var(--bd-e4dfd3)", background: "var(--bg-ffffff)", color: "var(--tx-8a8578)", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}
                   >
                     {xIcon()}
                   </button>
@@ -2570,7 +2580,7 @@ function RecipeFormModal({ form, setForm, onSave, onCancel, knownCategories, cje
                   />
                   <UnitDropdown value={s.jedinica} onChange={(v) => updateSastojak(i, "jedinica", v)} />
                   {cijenaSastojka !== null && (
-                    <div style={{ color: "#007991", fontSize: 12.5, fontWeight: 700, whiteSpace: "nowrap", marginLeft: "auto", paddingLeft: 8 }}>≈ {fmtEUR(cijenaSastojka)}</div>
+                    <div style={{ color: "var(--tx-007991)", fontSize: 12.5, fontWeight: 700, whiteSpace: "nowrap", marginLeft: "auto", paddingLeft: 8 }}>≈ {fmtEUR(cijenaSastojka)}</div>
                   )}
                 </div>
               </div>
@@ -2579,26 +2589,26 @@ function RecipeFormModal({ form, setForm, onSave, onCancel, knownCategories, cje
           <button
             type="button"
             onClick={addSastojak}
-            style={{ background: "#F0EDE4", color: "#0F222B", border: "none", borderRadius: 9, padding: "8px 12px", fontWeight: 600, fontSize: 13, cursor: "pointer", fontFamily: "inherit" }}
+            style={{ background: "var(--bg-f0ede4)", color: "var(--tx-0f222b)", border: "none", borderRadius: 9, padding: "8px 12px", fontWeight: 600, fontSize: 13, cursor: "pointer", fontFamily: "inherit" }}
           >
             + Dodaj sastojak
           </button>
           {receptCijenaForm && (
-            <div style={{ marginTop: 12, background: "#EAF3F4", border: "1px solid #CADEE1", borderRadius: 10, padding: "10px 12px" }}>
+            <div style={{ marginTop: 12, background: "var(--bg-eaf3f4)", border: "1px solid var(--bd-cadee1)", borderRadius: 10, padding: "10px 12px" }}>
               <div style={{ display: "flex", alignItems: "baseline", gap: 16, flexWrap: "wrap" }}>
-                <div style={{ fontSize: 15, fontWeight: 800, color: "#0F222B" }}>
+                <div style={{ fontSize: 15, fontWeight: 800, color: "var(--tx-0f222b)" }}>
                   {receptCijenaForm.nepoznato > 0 ? "~" : ""}{fmtEUR(receptCijenaForm.ukupno)}
-                  <span style={{ fontSize: 11, fontWeight: 600, color: "#8A8578", marginLeft: 4 }}>ukupno</span>
+                  <span style={{ fontSize: 11, fontWeight: 600, color: "var(--tx-8a8578)", marginLeft: 4 }}>ukupno</span>
                 </div>
                 {porcijeForm && (
-                  <div style={{ fontSize: 13.5, fontWeight: 700, color: "#007991" }}>
+                  <div style={{ fontSize: 13.5, fontWeight: 700, color: "var(--tx-007991)" }}>
                     {receptCijenaForm.nepoznato > 0 ? "~" : ""}{fmtEUR(receptCijenaForm.ukupno / porcijeForm)}
-                    <span style={{ fontSize: 11, fontWeight: 600, color: "#8A8578", marginLeft: 4 }}>po porciji</span>
+                    <span style={{ fontSize: 11, fontWeight: 600, color: "var(--tx-8a8578)", marginLeft: 4 }}>po porciji</span>
                   </div>
                 )}
               </div>
               {receptCijenaForm.nepoznato > 0 && (
-                <div style={{ fontSize: 11.5, color: "#8A8578", marginTop: 5 }}>
+                <div style={{ fontSize: 11.5, color: "var(--tx-8a8578)", marginTop: 5 }}>
                   {receptCijenaForm.nepoznato} {receptCijenaForm.nepoznato === 1 ? "sastojak nije" : "sastojka nisu"} u cjenovniku
                 </div>
               )}
@@ -2615,7 +2625,7 @@ function RecipeFormModal({ form, setForm, onSave, onCancel, knownCategories, cje
               style={{
                 display: "flex", alignItems: "center", gap: 6, border: "none", borderRadius: 999,
                 padding: "5px 11px", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: "inherit",
-                background: listening ? "#B3413E" : "#EAF3F4", color: listening ? "#fff" : "#007991",
+                background: listening ? "var(--bg-b3413e)" : "var(--bg-eaf3f4)", color: listening ? "var(--tx-ffffff)" : "var(--tx-007991)",
               }}
             >
               {micIcon(14)} {listening ? "Zaustavi" : "Izdiktiraj"}
@@ -2629,25 +2639,25 @@ function RecipeFormModal({ form, setForm, onSave, onCancel, knownCategories, cje
             style={{ ...inputStyle, resize: "vertical", fontFamily: "inherit" }}
           />
           {listening && (
-            <div style={{ color: "#007991", fontSize: 12, marginTop: 6, fontWeight: 600, display: "flex", alignItems: "center", gap: 6 }}>
+            <div style={{ color: "var(--tx-007991)", fontSize: 12, marginTop: 6, fontWeight: 600, display: "flex", alignItems: "center", gap: 6 }}>
               {micIcon(13)} Slušam... izgovori korake pripreme.
             </div>
           )}
-          {speechError && <div style={{ color: "#B3413E", fontSize: 12.5, marginTop: 6 }}>{speechError}</div>}
+          {speechError && <div style={{ color: "var(--tx-b3413e)", fontSize: 12.5, marginTop: 6 }}>{speechError}</div>}
         </div>
 
         <div style={{ display: "flex", gap: 10 }}>
           <button
             type="button"
             onClick={onCancel}
-            style={{ flex: 1, background: "#fff", color: "#0F222B", border: "1px solid #E4DFD3", borderRadius: 10, padding: "12px 12px", fontWeight: 600, fontSize: 14, cursor: "pointer", fontFamily: "inherit" }}
+            style={{ flex: 1, background: "var(--bg-ffffff)", color: "var(--tx-0f222b)", border: "1px solid var(--bd-e4dfd3)", borderRadius: 10, padding: "12px 12px", fontWeight: 600, fontSize: 14, cursor: "pointer", fontFamily: "inherit" }}
           >
             Otkaži
           </button>
           <button
             type="button"
             onClick={onSave}
-            style={{ flex: 1, background: "#007991", color: "#fff", border: "none", borderRadius: 10, padding: "12px 12px", fontWeight: 700, fontSize: 14, cursor: "pointer", fontFamily: "inherit" }}
+            style={{ flex: 1, background: "var(--bg-007991)", color: "var(--tx-ffffff)", border: "none", borderRadius: 10, padding: "12px 12px", fontWeight: 700, fontSize: 14, cursor: "pointer", fontFamily: "inherit" }}
           >
             Sačuvaj
           </button>
@@ -2674,7 +2684,7 @@ function CjenovnikModal({ cjenovnik, setCjenovnik, onClose, showToast }) {
     ).concat([{ naziv: "", kolicina: 1, jedinica: "kg", cijena: "" }])
   );
 
-  const inputStyle = { width: "100%", boxSizing: "border-box", padding: "9px 11px", borderRadius: 9, border: "1px solid #E4DFD3", fontSize: 13.5, fontFamily: "inherit", color: "#0F222B", background: "#fff" };
+  const inputStyle = { width: "100%", boxSizing: "border-box", padding: "9px 11px", borderRadius: 9, border: "1px solid var(--bd-e4dfd3)", fontSize: 13.5, fontFamily: "inherit", color: "var(--tx-0f222b)", background: "var(--bg-ffffff)" };
 
   // Cijena po jedinici mjere za jedan red (npr. "10 jaja = 2,20€" -> 0,22 €/kom), samo za prikaz -
   // ne čuva se posebno, uvijek se računa iz kolicina+cijena kad zatreba (ovdje i pri računanju
@@ -2740,26 +2750,26 @@ function CjenovnikModal({ cjenovnik, setCjenovnik, onClose, showToast }) {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        style={{ background: "#FFFDF8", width: "100%", maxWidth: 480, maxHeight: "90dvh", overflowY: "auto", borderRadius: "18px 18px 0 0", boxShadow: "0 -8px 30px rgba(15,34,43,0.25)", padding: "20px 20px 26px" }}
+        style={{ background: "var(--bg-fffdf8)", width: "100%", maxWidth: 480, maxHeight: "90dvh", overflowY: "auto", borderRadius: "18px 18px 0 0", boxShadow: "0 -8px 30px rgba(15,34,43,0.25)", padding: "20px 20px 26px" }}
       >
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10 }}>
-          <div style={{ fontFamily: "'Fraunces', serif", fontSize: 19, fontWeight: 600, color: "#0F222B" }}>Cjenovnik</div>
+          <div style={{ fontFamily: "'Fraunces', serif", fontSize: 19, fontWeight: 600, color: "var(--tx-0f222b)" }}>Cjenovnik</div>
           <button
             type="button"
             onClick={onClose}
-            style={{ width: 30, height: 30, borderRadius: "50%", background: "#F0EDE4", color: "#0F222B", border: "none", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}
+            style={{ width: 30, height: 30, borderRadius: "50%", background: "var(--bg-f0ede4)", color: "var(--tx-0f222b)", border: "none", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}
           >
             {xIcon()}
           </button>
         </div>
-        <div style={{ color: "#8A8578", fontSize: 12.5, marginBottom: 16, lineHeight: 1.45 }}>
+        <div style={{ color: "var(--tx-8a8578)", fontSize: 12.5, marginBottom: 16, lineHeight: 1.45 }}>
           Unesi kako si stvarno kupio/la - npr. 10 jaja = 2,20 €, ili 1 kg brašna = 0,55 €. Cijena po jedinici mjere se sama izračuna. Naziv mora biti isti kao naziv sastojka u receptu da bi se cijena prepoznala.
         </div>
 
         {rows.map((r, i) => {
           const jc = jedinicnaCijena(r);
           return (
-            <div key={i} style={{ marginBottom: 12, paddingBottom: 12, borderBottom: i < rows.length - 1 ? "1px solid #F0EDE4" : "none" }}>
+            <div key={i} style={{ marginBottom: 12, paddingBottom: 12, borderBottom: i < rows.length - 1 ? "1px solid var(--bd-f0ede4)" : "none" }}>
               <div style={{ display: "flex", gap: 8, marginBottom: 6 }}>
                 <input
                   type="text"
@@ -2771,7 +2781,7 @@ function CjenovnikModal({ cjenovnik, setCjenovnik, onClose, showToast }) {
                 <button
                   type="button"
                   onClick={() => removeRow(i)}
-                  style={{ flexShrink: 0, width: 36, borderRadius: 9, border: "1px solid #E4DFD3", background: "#fff", color: "#8A8578", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}
+                  style={{ flexShrink: 0, width: 36, borderRadius: 9, border: "1px solid var(--bd-e4dfd3)", background: "var(--bg-ffffff)", color: "var(--tx-8a8578)", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}
                 >
                   {xIcon()}
                 </button>
@@ -2786,7 +2796,7 @@ function CjenovnikModal({ cjenovnik, setCjenovnik, onClose, showToast }) {
                   style={{ ...inputStyle, flex: "1 1 0", minWidth: 0, padding: "9px 10px" }}
                 />
                 <UnitDropdown value={r.jedinica} onChange={(v) => updateRow(i, "jedinica", v)} />
-                <span style={{ color: "#8A8578", fontSize: 13.5, flexShrink: 0 }}>=</span>
+                <span style={{ color: "var(--tx-8a8578)", fontSize: 13.5, flexShrink: 0 }}>=</span>
                 <input
                   type="text"
                   inputMode="decimal"
@@ -2795,10 +2805,10 @@ function CjenovnikModal({ cjenovnik, setCjenovnik, onClose, showToast }) {
                   placeholder="cijena"
                   style={{ ...inputStyle, flex: "1 1 0", minWidth: 0, padding: "9px 10px" }}
                 />
-                <span style={{ color: "#0F222B", fontSize: 16, fontWeight: 400, flexShrink: 0 }}>€</span>
+                <span style={{ color: "var(--tx-0f222b)", fontSize: 16, fontWeight: 400, flexShrink: 0 }}>€</span>
               </div>
               {jc !== null && (
-                <div style={{ color: "#007991", fontSize: 12.5, marginTop: 5, fontWeight: 700 }}>
+                <div style={{ color: "var(--tx-007991)", fontSize: 12.5, marginTop: 5, fontWeight: 700 }}>
                   = {fmtEUR(jc)} / {r.jedinica}
                 </div>
               )}
@@ -2808,7 +2818,7 @@ function CjenovnikModal({ cjenovnik, setCjenovnik, onClose, showToast }) {
         <button
           type="button"
           onClick={addRow}
-          style={{ background: "#F0EDE4", color: "#0F222B", border: "none", borderRadius: 9, padding: "8px 12px", fontWeight: 600, fontSize: 13, cursor: "pointer", fontFamily: "inherit", marginBottom: 20 }}
+          style={{ background: "var(--bg-f0ede4)", color: "var(--tx-0f222b)", border: "none", borderRadius: 9, padding: "8px 12px", fontWeight: 600, fontSize: 13, cursor: "pointer", fontFamily: "inherit", marginBottom: 20 }}
         >
           + Dodaj namirnicu
         </button>
@@ -2817,14 +2827,14 @@ function CjenovnikModal({ cjenovnik, setCjenovnik, onClose, showToast }) {
           <button
             type="button"
             onClick={onClose}
-            style={{ flex: 1, background: "#fff", color: "#0F222B", border: "1px solid #E4DFD3", borderRadius: 10, padding: "12px 12px", fontWeight: 600, fontSize: 14, cursor: "pointer", fontFamily: "inherit" }}
+            style={{ flex: 1, background: "var(--bg-ffffff)", color: "var(--tx-0f222b)", border: "1px solid var(--bd-e4dfd3)", borderRadius: 10, padding: "12px 12px", fontWeight: 600, fontSize: 14, cursor: "pointer", fontFamily: "inherit" }}
           >
             Otkaži
           </button>
           <button
             type="button"
             onClick={handleSave}
-            style={{ flex: 1, background: "#007991", color: "#fff", border: "none", borderRadius: 10, padding: "12px 12px", fontWeight: 700, fontSize: 14, cursor: "pointer", fontFamily: "inherit" }}
+            style={{ flex: 1, background: "var(--bg-007991)", color: "var(--tx-ffffff)", border: "none", borderRadius: 10, padding: "12px 12px", fontWeight: 700, fontSize: 14, cursor: "pointer", fontFamily: "inherit" }}
           >
             Sačuvaj
           </button>
