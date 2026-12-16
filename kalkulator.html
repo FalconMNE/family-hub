@@ -248,6 +248,29 @@ tfoot td{font-weight:800; background:var(--soft)}
 .act button:hover{background:var(--soft); color:var(--text)}
 .act button.del:hover{color:var(--red); background:rgba(244,63,94,.12)}
 .empty{text-align:center; color:var(--muted); padding:34px 14px !important; cursor:default}
+/* Slika i link proizvoda */
+.media{display:flex; gap:14px; align-items:center; padding:12px; border-radius:16px; border:1px dashed var(--line2); background:var(--soft); transition:border-color .2s,background .2s}
+.media.drag{border-color:var(--accent); background:var(--accent-soft)}
+.thumb{flex:none; width:96px; height:96px; padding:0; border-radius:14px; border:1px solid var(--line); background:var(--field); display:grid; place-items:center; color:var(--faint); overflow:hidden; cursor:pointer; transition:.2s}
+.thumb:hover{border-color:var(--accent); color:var(--accent-text)}
+.thumb img{width:100%; height:100%; object-fit:cover; display:block}
+.thumb .ic{width:28px; height:28px}
+.media-body{flex:1; min-width:0; display:flex; flex-direction:column; gap:9px}
+.m-actions{display:flex; gap:8px; flex-wrap:wrap}
+.url-row{display:flex; gap:8px; align-items:center}
+.url-row input{flex:1}
+.url-row .btn{flex:none; height:42px; text-decoration:none; color:var(--accent-text)}
+.pcell{display:flex; gap:11px; align-items:center}
+.pcell>div{min-width:0}
+.pthumb{flex:none; width:46px; height:46px; padding:0; border-radius:11px; border:1px solid var(--line); background:var(--field); object-fit:cover; display:grid; place-items:center; color:var(--faint); opacity:1}
+.pthumb.none{opacity:.55} .pthumb.none .ic{width:18px; height:18px}
+img.pthumb{cursor:zoom-in}
+.act a{width:32px; height:32px; border-radius:9px; display:grid; place-items:center; color:var(--faint); transition:.2s}
+.act a:hover{background:var(--soft); color:var(--accent-text)}
+.lightbox{position:fixed; inset:0; z-index:10002; background:rgba(4,8,14,.84); display:grid; place-items:center; align-content:center; gap:12px; padding:20px; cursor:zoom-out}
+.lightbox img{max-width:min(92vw,900px); max-height:80vh; border-radius:16px; background:#fff; box-shadow:0 30px 80px -20px #000}
+.lightbox p{color:#E8EEF4; font-weight:650; font-size:14px; text-align:center}
+#print-area img.pi{width:44px; height:44px; object-fit:cover; display:block}
 .mat-table input{height:36px; padding:0 9px; font-size:13px}
 .mat-table th,.mat-table td{padding:8px 6px}
 .mat-table{min-width:520px}
@@ -300,6 +323,7 @@ tfoot td{font-weight:800; background:var(--soft)}
   .help-btn{padding:0}
   .help summary{padding:14px 15px; font-size:14px} .help .body{padding:2px 15px 16px}
   .grid.name-qty{grid-template-columns:minmax(0,1fr) 100px}
+  .media{flex-direction:column; align-items:stretch} .thumb{width:100%; height:150px}
   .grid.mat{grid-template-columns:minmax(0,1fr)}
   #view-list .grid{grid-template-columns:minmax(0,1fr)}
   .mat-table{min-width:0}
@@ -357,6 +381,8 @@ tfoot td{font-weight:800; background:var(--soft)}
   <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 2 5.500L19.500 10.500 14 12.500 12 18l-2-5.500L4.500 10.500 10 8.500zM19 17v4M17 19h4"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2.500"/><circle cx="8.500" cy="8.500" r="1.500"/><path d="m21 15-5-5L5 21"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.500.5l3-3a5 5 0 0 0-7-7l-1.700 1.700M14 11a5 5 0 0 0-7.500-.5l-3 3a5 5 0 0 0 7 7l1.700-1.700"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
   <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9M16.500 3.500a2.100 2.100 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
@@ -542,6 +568,7 @@ tfoot td{font-weight:800; background:var(--soft)}
 
 <ul>
 <li><strong>Sačuvaj proizvod</strong> dodaje proizvod u cjenovnik.</li>
+<li><strong>Slika i link:</strong> ispod naziva možeš dodati sliku proizvoda (odaberi fajl, prevuci je ili zalijepi sa Ctrl+V) i link na model ili oglas. Slika se smanjuje i čuva uz proizvod, vidi se u cjenovniku (klik je uvećava), na ispisu, a link se otvara dugmetom sa lancem. Slika nije u CSV-u.</li>
 <li>Klik na red učitava proizvod u kalkulator. Poslije izmjene klikni <strong>Sačuvaj izmjene</strong> ili <strong>Sačuvaj kao novi</strong>.</li>
 <li>Olovka mijenja naziv (Enter potvrđuje, Esc odustaje). <strong>X</strong> briše, a kratko poslije toga možeš kliknuti <strong>Vrati</strong>.</li>
 <li>Filter <strong>Svi / X2D / xTool F1</strong> i pretraga po nazivu sužavaju listu.</li>
@@ -619,7 +646,9 @@ Neto = naplaćeno ÷ (1 + PDV) − naplaćeno × provizija − proizvodna − mo
   <svg class="ic" style="color:#34d399"><use href="#i-check"/></svg><span id="toast-msg"></span>
   <button type="button" id="toast-undo" hidden>Vrati</button>
 </div>
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Slika proizvoda" hidden><img alt=""><p id="lb-cap"></p></div>
 <div id="print-area"></div>
+<input type="file" id="img-file" accept="image/*" hidden>
 <input type="file" id="import-file" accept=".json,application/json" hidden>
 <script>
 'use strict';
@@ -650,7 +679,7 @@ const DEFAULT_SETTINGS = {
 const COMMON_BLANK = {
   name: '', qty: '1', risk: '', vat: '', fee: '', ship: '', shipBy: 'buyer', disc: '', discType: 'pct',
   mode: 'factor', factor: '2,20', marginPct: '50', fixed: '5', round: false, roundType: 'x90',
-  extras: '', laborMins: ''
+  extras: '', laborMins: '', url: '', img: ''
 };
 const BLANK = {
   x2d: Object.assign({}, COMMON_BLANK, { mat1: 'pla', w1: '', mat2: 'none', w2: '', perPlate: '', hours: '', mins: '', plates: [] }),
@@ -741,6 +770,18 @@ function sanitizeSettings(raw) {
   });
   return out;
 }
+const IMG_RE = /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/;
+const IMG_MAX = 300000;      // znakova (oko 220 KB slike)
+const safeImg = v => (typeof v === 'string' && v.length <= IMG_MAX && IMG_RE.test(v)) ? v : '';
+// Link: samo http i https. Adresa bez šeme (npr. makerworld.com/...) dobija https://.
+function safeUrl(v) {
+  let t = String(v == null ? '' : v).trim();
+  if (!t || /\s/.test(t)) return '';
+  if (!/^[a-z][a-z0-9+.-]*:/i.test(t)) t = 'https://' + t;
+  try { const u = new URL(t); return ((u.protocol === 'https:' || u.protocol === 'http:') && u.hostname.includes('.')) ? u.href : ''; } catch (e) { return ''; }
+}
+const imgHash = d => { let h = 5381; for (let i = 0; i < d.length; i++) h = ((h << 5) + h + d.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + '-' + d.length.toString(36); };
+const imgPending = { x2d: false, f1: false };   // slika proizvoda se tek učitava (Hub)
 const MAX_PLATES = 12;   // ukupno ploča po modelu (prva + dodatne)
 function sanitizePlate(p) {
   const o = { mat1: 'pla', w1: '', mat2: 'none', w2: '', hours: '', mins: '', perPlate: '' };
@@ -754,7 +795,9 @@ function sanitizeInputs(dev, raw) {
   if (dev === 'x2d') out.plates = Array.isArray(raw.plates) ? raw.plates.slice(0, MAX_PLATES - 1).map(sanitizePlate) : [];
   Object.keys(out).forEach(k => {
     if (k === 'plates' || !(k in raw)) return;
-    out[k] = typeof out[k] === 'boolean' ? raw[k] === true : str(raw[k]);
+    if (k === 'img') out.img = safeImg(raw.img);
+    else if (k === 'url') out.url = str(raw.url, 500);
+    else out[k] = typeof out[k] === 'boolean' ? raw[k] === true : str(raw[k]);
   });
   const allowed = { shipBy: ['buyer', 'me'], discType: ['pct', 'eur'], mode: ['factor', 'margin', 'fixed'], roundType: ['x90', 'x99', 'x50', 'eur'], laser: ['diode', 'ir', 'both'], priceMode: ['piece', 'sheet', 'area'], prepPer: ['series', 'piece'] };
   Object.keys(allowed).forEach(k => { if (k in out && !allowed[k].includes(out[k])) out[k] = BLANK[dev][k]; });
@@ -779,7 +822,8 @@ function sanitizeProducts(dev, list) {
     seen.add(id);
     const inputs = sanitizeInputs(dev, p.inputs);
     inputs.name = str(p.name) || inputs.name;
-    return { id, device: dev, name: inputs.name || 'Bez naziva', inputs, snap: sanitizeSnap(p.snap), ts: Number.isFinite(p.ts) ? p.ts : now - i };
+    return { id, device: dev, name: inputs.name || 'Bez naziva', inputs, snap: sanitizeSnap(p.snap), ts: Number.isFinite(p.ts) ? p.ts : now - i,
+      ih: inputs.img ? imgHash(inputs.img) : (typeof p.ih === 'string' && /^[\w-]{1,24}$/.test(p.ih) ? p.ih : '') };
   });
 }
 // Preuzimanje podataka iz stare verzije (Bambu-Lab-X2D-Kalkulator.html).
@@ -814,7 +858,34 @@ const saveDrafts = () => lsSet('kalk_drafts', { x2d: drafts.x2d, f1: drafts.f1, 
    Upisuje se samo ono što se promijenilo, pa dva uređaja ne prepisuju jedan drugome cijeli cjenovnik. */
 const cloud = { ready: false, ref: null, products: {}, settings: {}, timers: {}, last: '' };
 DEVS.forEach(d => { cloud.settings[d] = JSON.stringify(settings[d]); });
-const packProduct = p => JSON.stringify({ device: p.device, name: p.name, inputs: p.inputs, snap: p.snap, ts: p.ts });
+// Slika se ne upisuje u glavni dokument (ograničenje 1 MiB), nego u poseban zapis kalkulator/img_<id>; ovdje ostaje samo njen otisak (ih).
+const packProduct = p => JSON.stringify({ device: p.device, name: p.name, inputs: Object.assign({}, p.inputs, { img: '' }), snap: p.snap, ts: p.ts, ih: p.ih || '' });
+const imgCache = {}, pendingImg = new Map();
+cloud.imgs = {};
+const imgDoc = id => firebase.firestore().collection('kalkulator').doc('img_' + id);
+function fetchImg(id, h, retried) {
+  const key = id + ':' + h;
+  if (pendingImg.has(key)) return pendingImg.get(key);
+  const done = ok => {
+    DEVS.forEach(dev => { if (editing[dev] === id && imgPending[dev]) { imgPending[dev] = false; if (ok && !drafts[dev].img) { drafts[dev].img = ok; renderMedia(dev); } } });
+  };
+  const pr = imgDoc(id).get().then(snap => {
+    const data = snap.exists ? snap.data() : null;
+    const d = data && data.h === h ? safeImg(data.d) : '';
+    if (!d) {
+      if (!retried) setTimeout(() => { if (products.x2d.concat(products.f1).some(p => p.id === id && p.ih === h)) fetchImg(id, h, true); }, 3000);
+      else done('');
+      return;
+    }
+    imgCache[id] = { h, d };
+    let hit = false;
+    DEVS.forEach(dev => products[dev].forEach(p => { if (p.id === id && p.ih === h) { p.inputs.img = d; hit = true; } }));
+    done(d);
+    if (hit && !renaming) renderList();
+  }).catch(() => { if (retried) done(''); }).then(() => { pendingImg.delete(key); });
+  pendingImg.set(key, pr);
+  return pr;
+}
 const sortProducts = () => DEVS.forEach(d => products[d].sort((a, b) => b.ts - a.ts));
 
 function cloudError(e) {
@@ -829,13 +900,25 @@ function cloudWrite(data) { cloud.ref.set(data, { merge: true }).catch(cloudErro
 
 function saveProducts() {
   if (!cloud.ready) return;
-  const now = {}, patch = {};
-  DEVS.forEach(d => products[d].forEach(p => { now[p.id] = packProduct(p); }));
+  const now = {}, patch = {}, jobs = [];
+  DEVS.forEach(d => products[d].forEach(p => {
+    now[p.id] = packProduct(p);
+    const img = p.inputs.img;
+    if (img && cloud.imgs[p.id] !== p.ih) {            // nova ili izmijenjena slika
+      cloud.imgs[p.id] = p.ih; imgCache[p.id] = { h: p.ih, d: img };
+      jobs.push(imgDoc(p.id).set({ d: img, h: p.ih, ts: Date.now() }));
+    } else if (!p.ih && cloud.imgs[p.id]) {            // slika uklonjena
+      delete cloud.imgs[p.id];
+      jobs.push(imgDoc(p.id).delete());
+    }
+  }));
+  Object.keys(cloud.imgs).forEach(id => { if (!(id in now)) { delete cloud.imgs[id]; delete imgCache[id]; jobs.push(imgDoc(id).delete()); } });
   Object.keys(now).forEach(id => { if (cloud.products[id] !== now[id]) patch[id] = now[id]; });
   Object.keys(cloud.products).forEach(id => { if (!(id in now)) patch[id] = firebase.firestore.FieldValue.delete(); });
-  if (!Object.keys(patch).length) return;
   cloud.products = now;
-  cloudWrite({ products: patch });
+  const write = () => { if (Object.keys(patch).length) cloudWrite({ products: patch }); };
+  // Slika se upisuje prije proizvoda, da drugi uređaj ne vidi proizvod bez slike.
+  if (jobs.length) Promise.all(jobs).then(write, cloudError); else write();
 }
 // Kratka odgoda da se ne upisuje u bazu pri svakom pritisku tastera.
 function saveSettings() {
@@ -857,7 +940,7 @@ function flushSettings(dev) {
 
 function applyRemote(data) {
   const map = isObj(data.products) ? data.products : {};
-  const lists = { x2d: [], f1: [] }, known = {};
+  const lists = { x2d: [], f1: [] }, known = {}, imgs = {}, toFetch = [];
   Object.keys(map).forEach(id => {
     try {
       const raw = JSON.parse(map[id]);
@@ -865,11 +948,15 @@ function applyRemote(data) {
       const p = sanitizeProducts(raw.device, [Object.assign(raw, { id })])[0];
       lists[p.device].push(p);
       known[id] = packProduct(p);
+      imgs[id] = p.ih;
+      if (p.ih) { const c = imgCache[id]; if (c && c.h === p.ih) p.inputs.img = c.d; else toFetch.push([id, p.ih]); }
     } catch (e) { /* neispravan zapis se preskače i ne dira */ }
   });
   products = lists;
   cloud.products = known;
+  cloud.imgs = imgs;
   sortProducts();
+  toFetch.forEach(x => fetchImg(x[0], x[1]));
 
   const stored = isObj(data.settings) ? data.settings : {}, raw = {};
   DEVS.forEach(d => { try { if (stored[d]) raw[d] = JSON.parse(stored[d]); } catch (e) {} });
@@ -1090,7 +1177,19 @@ function cardHead(ic, title, sub, extra = '') {
 const formButtons = `<div class="row"><button class="btn" data-action="example">Primjer</button><button class="btn" data-action="blank">Očisti</button></div>`;
 const nameQty = ph => `<div class="grid name-qty">
   <label class="f"><span>Naziv proizvoda</span><input type="text" data-k="name" maxlength="120" placeholder="${ph}"></label>
-  ${fNum('qty', 'Količina', 'kom', '1')}</div>`;
+  ${fNum('qty', 'Količina', 'kom', '1')}</div>
+  <div class="media" data-media>
+    <button type="button" class="thumb" data-action="thumb" data-thumb aria-label="Slika proizvoda"></button>
+    <div class="media-body">
+      <div class="m-actions">
+        <button type="button" class="btn sm" data-action="pick-img">${icon('image')}<span data-pick-label>Dodaj sliku</span></button>
+        <button type="button" class="btn sm danger" data-action="del-img" hidden>${icon('x')}Ukloni sliku</button>
+      </div>
+      <label class="f"><span>Link proizvoda (opciono)</span>
+        <span class="url-row"><input type="text" inputmode="url" data-k="url" maxlength="500" placeholder="https://…" autocomplete="off" spellcheck="false"><a class="btn sm" data-link target="_blank" rel="noopener noreferrer" hidden>${icon('link')}Otvori</a></span></label>
+      <p class="hint">Sliku odaberi, prevuci ovdje ili zalijepi (Ctrl+V). Čuva se smanjena, uz proizvod.</p>
+    </div>
+  </div>`;
 
 function x2dFields() {
   return `<div class="card stack">
@@ -1296,6 +1395,61 @@ function writeForm(dev) {
     else if (el.type === 'radio') el.checked = el.value === v;
     else el.value = v == null ? '' : v;
   });
+  renderMedia(dev);
+}
+function renderMedia(dev) {
+  const v = view(dev), inp = drafts[dev], img = safeImg(inp.img), box = $('[data-thumb]', v);
+  box.textContent = '';
+  if (img) { const im = new Image(); im.alt = 'Slika proizvoda'; im.src = img; box.appendChild(im); box.title = 'Uvećaj sliku'; }
+  else { box.innerHTML = icon('image'); box.title = 'Dodaj sliku'; }
+  $('[data-action="del-img"]', v).hidden = !img;
+  $('[data-pick-label]', v).textContent = img ? 'Zamijeni sliku' : 'Dodaj sliku';
+  const url = safeUrl(inp.url), a = $('[data-link]', v);
+  a.hidden = !url;
+  if (url) a.href = url; else a.removeAttribute('href');
+  $('[data-k="url"]', v).classList.toggle('bad', String(inp.url || '').trim() !== '' && !url);
+}
+// Slika se smanjuje u pregledaču (JPEG), da cjenovnik ostane lagan.
+function loadPicture(file) {
+  return new Promise((res, rej) => {
+    const u = URL.createObjectURL(file), im = new Image();
+    im.onload = () => { URL.revokeObjectURL(u); res(im); };
+    im.onerror = () => { URL.revokeObjectURL(u); rej(new Error('decode')); };
+    im.src = u;
+  });
+}
+async function compressImage(file) {
+  const im = await loadPicture(file), w = im.naturalWidth, h = im.naturalHeight;
+  if (!w || !h) throw new Error('size');
+  let out = '';
+  for (const [max, q] of [[640, 0.8], [560, 0.72], [480, 0.64], [360, 0.6]]) {
+    const k = Math.min(1, max / Math.max(w, h)), cv = document.createElement('canvas');
+    cv.width = Math.max(1, Math.round(w * k)); cv.height = Math.max(1, Math.round(h * k));
+    const ctx = cv.getContext('2d');
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);   // prozirna pozadina postaje bijela
+    ctx.drawImage(im, 0, 0, cv.width, cv.height);
+    out = cv.toDataURL('image/jpeg', q);
+    if (out.length <= 150000) break;
+  }
+  if (!safeImg(out)) throw new Error('format');
+  return out;
+}
+async function addImageFile(dev, file) {
+  if (!file || !/^image\//.test(file.type)) return toast('Odaberi sliku (JPG, PNG ili WebP).');
+  if (file.size > 30e6) return toast('Slika je prevelika (najviše 30 MB).');
+  try {
+    drafts[dev].img = await compressImage(file);
+    imgPending[dev] = false;
+    renderMedia(dev); saveDrafts();
+    toast('Slika je dodata. Sačuvaj proizvod da ostane u cjenovniku.');
+  } catch (e) { toast('Slika se ne može učitati. Probaj JPG ili PNG.'); }
+}
+function openLightbox(src, caption) {
+  const img = safeImg(src); if (!img) return;
+  const lb = $('#lightbox');
+  $('img', lb).src = img;
+  $('#lb-cap').textContent = caption || '';
+  lb.hidden = false;
 }
 function readForm(dev) {
   const inp = drafts[dev];
@@ -1590,11 +1744,13 @@ function renderList() {
     if (ok) { sum.price += r.price * r.qty; sum.net += r.priceNet * r.qty; sum.profit += r.profitBatch; }
     const m = v => ok ? fmtEur(v) : '—';
     const cls = ok && r.profit < -0.005 ? 'neg' : 'pos';
+    const pic = safeImg(p.inputs.img), link = safeUrl(p.inputs.url);
+    const thumb = pic ? `<img class="pthumb" src="${pic}" alt="" data-action="zoom" title="Uvećaj sliku">` : `<span class="pthumb none">${icon('image')}</span>`;
     const name = renaming === p.id
       ? `<input type="text" class="rename" maxlength="120" value="${esc(p.name)}" aria-label="Novi naziv">`
       : `<span class="pname">${esc(p.name)}</span>`;
     return `<tr data-id="${p.id}" data-dev-id="${p.device}" tabindex="0">
-      <td data-l="Proizvod"><span class="tag ${p.device}">${p.device === 'x2d' ? 'X2D' : 'xTool F1'}</span> ${name}<div class="meta">${esc(productMeta(p, r))}</div></td>
+      <td data-l="Proizvod"><div class="pcell">${thumb}<div><span class="tag ${p.device}">${p.device === 'x2d' ? 'X2D' : 'xTool F1'}</span> ${name}<div class="meta">${esc(productMeta(p, r))}</div></div></div></td>
       <td data-l="Količina" class="num">${r.qty}</td>
       <td data-l="Proizvodna" class="num">${fmtEur(r.prod)}</td>
       <td data-l="Prodajna (s PDV)" class="num"><strong>${m(r.price)}</strong></td>
@@ -1602,6 +1758,7 @@ function renderList() {
       <td data-l="Neto / kom" class="num ${cls}">${m(r.profit)}</td>
       <td data-l="Neto serija" class="num ${cls}">${m(r.profitBatch)}</td>
       <td data-l=""><div class="act">
+        ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer" title="Otvori link proizvoda" aria-label="Otvori link proizvoda">${icon('link')}</a>` : ''}
         <button data-action="rename" title="Uredi naziv" aria-label="Uredi naziv">${icon('edit')}</button>
         <button data-action="delete" class="del" title="Obriši" aria-label="Obriši">${icon('x')}</button>
       </div></td></tr>`;
@@ -1647,11 +1804,11 @@ function buildCSV(rows) {
   const text = s => { let t = String(s); if (/^[=+\-@\t\r]/.test(t)) t = "'" + t; return '"' + t.replace(/"/g, '""') + '"'; };
   const n = v => v === null ? '' : clean0(v).toFixed(2).replace('.', ',');
   const head = ['Uređaj', 'Naziv', 'Količina', 'Materijal / laser', 'Težina po kom (g)', 'Vrijeme po kom (h)', 'Proizvodna cijena (EUR)',
-    'Prodajna sa PDV (EUR)', 'Prodajna bez PDV (EUR)', 'PDV %', 'Provizija %', 'Neto zarada po kom (EUR)', 'Neto zarada serije (EUR)', 'Minimalna cijena (EUR)'];
+    'Prodajna sa PDV (EUR)', 'Prodajna bez PDV (EUR)', 'PDV %', 'Provizija %', 'Neto zarada po kom (EUR)', 'Neto zarada serije (EUR)', 'Minimalna cijena (EUR)', 'Link proizvoda'];
   const lines = rows.map(({ p, r }) => {
     const ok = r.reachable;
     return [text(DEV_NAME[p.device]), text(p.name), r.qty, text(r.d.matLabel), p.device === 'x2d' ? n(r.d.weight) : '', n(r.d.hours), n(r.prod),
-      n(ok ? r.price : null), n(ok ? r.priceNet : null), n(r.v * 100), n(r.p * 100), n(ok ? r.profit : null), n(ok ? r.profitBatch : null), n(r.minPrice)].join(';');
+      n(ok ? r.price : null), n(ok ? r.priceNet : null), n(r.v * 100), n(r.p * 100), n(ok ? r.profit : null), n(ok ? r.profitBatch : null), n(r.minPrice), text(safeUrl(p.inputs.url))].join(';');
   });
   return '﻿' + [head.join(';'), ...lines].join('\r\n');
 }
@@ -1665,10 +1822,10 @@ function exportCSV() {
 function buildPrint() {
   const rows = visibleProducts();
   const costs = $('#print-costs').checked;
-  const anyVat = rows.some(x => x.r.v > 0);
+  const anyVat = rows.some(x => x.r.v > 0), anyPic = rows.some(x => safeImg(x.p.inputs.img));
   $('#print-area').innerHTML = `<h1>Cjenovnik</h1><p>Datum: ${new Date().toLocaleDateString('sr-Latn-ME')} · Cijene po komadu${anyVat ? ', PDV uračunat gdje je naveden' : ''}${costs ? ' · INTERNI PRIMJERAK' : ''}</p>
-    <table><thead><tr><th>R.br.</th><th>Naziv</th><th>Vrsta</th>${costs ? '<th class="num">Proizvodna</th><th class="num">Neto zarada</th>' : ''}<th class="num">Cijena</th></tr></thead>
-    <tbody>${rows.map(({ p, r }, i) => `<tr><td>${i + 1}</td><td>${esc(p.name)}</td><td>${p.device === 'x2d' ? '3D štampa' : 'Laserska obrada'}</td>
+    <table><thead><tr><th>R.br.</th>${anyPic ? '<th>Slika</th>' : ''}<th>Naziv</th><th>Vrsta</th>${costs ? '<th class="num">Proizvodna</th><th class="num">Neto zarada</th>' : ''}<th class="num">Cijena</th></tr></thead>
+    <tbody>${rows.map(({ p, r }, i) => `<tr><td>${i + 1}</td>${anyPic ? `<td>${safeImg(p.inputs.img) ? `<img class="pi" src="${safeImg(p.inputs.img)}" alt="">` : ''}</td>` : ''}<td>${esc(p.name)}</td><td>${p.device === 'x2d' ? '3D štampa' : 'Laserska obrada'}</td>
       ${costs ? `<td class="num">${fmtEur(r.prod)}</td><td class="num">${fmtEur(r.reachable ? r.profit : null)}</td>` : ''}
       <td class="num"><strong>${fmtEur(r.reachable ? r.price : null)}</strong></td></tr>`).join('')}</tbody></table>`;
 }
@@ -1770,7 +1927,8 @@ function refreshSnaps() {
   saveProducts();
 }
 
-function exportJSON() {
+async function exportJSON() {
+  await Promise.all([...pendingImg.values()]);
   const data = { app: 'radionica-kalkulator', version: 1, exportedAt: new Date().toISOString(), settings, products };
   download(`Kalkulator-backup-${today()}.json`, JSON.stringify(data, null, 2), 'application/json');
   toast('Backup je preuzet.');
@@ -1833,6 +1991,7 @@ function loadProduct(dev, id) {
   drafts[dev] = clone(p.inputs);
   draftSnap[dev] = clone(p.snap);
   editing[dev] = id;
+  imgPending[dev] = !!p.ih && !p.inputs.img;
   writeForm(dev);
   $$('input[inputmode=decimal]', view(dev)).forEach(markBad);
   saveDrafts();
@@ -1841,6 +2000,7 @@ function loadProduct(dev, id) {
   toast(`Učitan proizvod: ${p.name}`);
 }
 function saveProduct(dev, update) {
+  if (imgPending[dev]) return toast('Slika se još učitava. Pokušaj za nekoliko sekundi.');
   readForm(dev);
   const inputs = clone(drafts[dev]);
   const name = inputs.name.trim() || 'Bez naziva';
@@ -1848,6 +2008,7 @@ function saveProduct(dev, update) {
   const record = { id: update && editing[dev] ? editing[dev] : newId(), device: dev, name, inputs, snap: dev === 'x2d' ? snapshotMaterials(inputs) : {} };
   const i = products[dev].findIndex(p => p.id === record.id);
   record.ts = i >= 0 ? products[dev][i].ts : Date.now();
+  record.ih = inputs.img ? imgHash(inputs.img) : '';
   if (i >= 0) products[dev][i] = record; else products[dev].unshift(record);
   editing[dev] = record.id;
   saveProducts();
@@ -1874,6 +2035,7 @@ function resetForm(dev, source, msg) {
   drafts[dev] = clone(source[dev]);
   draftSnap[dev] = {};
   editing[dev] = null;
+  imgPending[dev] = false;
   writeForm(dev);
   $$('input', view(dev)).forEach(el => el.classList.remove('bad'));
   recalc(dev);
@@ -1892,6 +2054,7 @@ function changePlates(el, what) {
   saveDrafts();
   if (what === 'add') { const last = $$('[data-pi]', view('x2d')).pop(); const f = last && $('input[data-pk="w1"]', last); if (f) f.focus(); }
 }
+let imgTarget = 'x2d';
 function onAction(el) {
   const action = el.dataset.action;
   const viewEl = el.closest('.view');
@@ -1904,6 +2067,13 @@ function onAction(el) {
   else if (action === 'blank') resetForm(dev, BLANK, 'Polja su očišćena.');
   else if (action === 'add-plate') changePlates(el, 'add')
   else if (action === 'del-plate') changePlates(el, 'del')
+  else if (action === 'pick-img') { imgTarget = dev; $('#img-file').click(); }
+  else if (action === 'thumb') { if (safeImg(drafts[dev].img)) openLightbox(drafts[dev].img, drafts[dev].name); else { imgTarget = dev; $('#img-file').click(); } }
+  else if (action === 'del-img') { drafts[dev].img = ''; imgPending[dev] = false; renderMedia(dev); saveDrafts(); toast('Slika je uklonjena. Sačuvaj proizvod da se promjena primijeni.'); }
+  else if (action === 'zoom') {
+    const p = row && products[row.dataset.devId] && products[row.dataset.devId].find(x => x.id === row.dataset.id);
+    if (p) openLightbox(p.inputs.img, p.name);
+  }
   else if (action === 'save') saveProduct(dev, false);
   else if (action === 'update') saveProduct(dev, true);
   else if (action === 'load') loadProduct(el.dataset.devId, el.dataset.id);
@@ -1987,6 +2157,7 @@ function onInput(ev) {
   } else if (el.dataset.k) {
     if (el.getAttribute('inputmode') === 'decimal') markBad(el);
     readForm(dev);
+    if (el.dataset.k === 'url') renderMedia(dev);
     if (el.dataset.k === 'mat1' || el.dataset.k === 'mat2') {
       const m = settings.x2d.materials.find(x => x.id === el.value);
       if (m) draftSnap.x2d[el.dataset.k] = clone(m);
@@ -2013,10 +2184,12 @@ function init() {
     if (tab) return showTab(tab.dataset.tab);
     const act = ev.target.closest('[data-action]');
     if (act) return onAction(act);
+    if (ev.target.closest('#list-body a')) return;
     const row = ev.target.closest('#list-body tr[data-id]');
     if (row && !ev.target.closest('input')) loadProduct(row.dataset.devId, row.dataset.id);
   });
   document.addEventListener('keydown', ev => {
+    if (ev.key === 'Escape' && !$('#lightbox').hidden) { $('#lightbox').hidden = true; return; }
     if (ev.target.classList.contains('rename')) {
       if (ev.key === 'Enter') { ev.preventDefault(); finishRename(true); }
       else if (ev.key === 'Escape') finishRename(false);
@@ -2028,6 +2201,25 @@ function init() {
   document.addEventListener('focusout', ev => {
     if (ev.target.classList.contains('rename')) setTimeout(() => { if (renaming && !document.activeElement.classList.contains('rename')) finishRename(true); }, 120);
   });
+  $('#lightbox').addEventListener('click', () => { $('#lightbox').hidden = true; });
+  $('#img-file').addEventListener('change', ev => { const f = ev.target.files[0]; ev.target.value = ''; addImageFile(imgTarget, f); });
+  document.addEventListener('paste', ev => {
+    const v = $('.view.on'), dev = v && v.dataset.dev;
+    if (!DEVS.includes(dev) || !ev.clipboardData) return;
+    const f = Array.from(ev.clipboardData.files || []).find(x => /^image\//.test(x.type));
+    if (!f) return;
+    ev.preventDefault();
+    addImageFile(dev, f);
+  });
+  ['dragover', 'dragleave', 'drop'].forEach(type => document.addEventListener(type, ev => {
+    const box = ev.target.closest && ev.target.closest('[data-media]');
+    if (!box) return;
+    ev.preventDefault();
+    box.classList.toggle('drag', type === 'dragover');
+    if (type !== 'drop') return;
+    const f = Array.from(ev.dataTransfer.files || []).find(x => /^image\//.test(x.type));
+    if (f) addImageFile(box.closest('.view').dataset.dev, f); else toast('Prevuci fajl sa slikom.');
+  }));
   $('#toast-undo').addEventListener('click', () => { const f = undoFn; undoFn = null; $('#toast').classList.remove('show'); if (f) f(); });
   $('#import-file').addEventListener('change', ev => {
     const file = ev.target.files[0];
